@@ -1,0 +1,28 @@
+# macOS
+.DS_Store
+# Xcode / SwiftPM build products
+build/
+Build/
+DerivedData/
+.build/
+.swiftpm/
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+*.xcuserstate
+xcuserdata/
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+# Package caches written beside the project by xcodebuild -clonedSourcePackagesDirPath
+SourcePackages/
+CompilationCache.noindex/
+Index.noindex/
+ModuleCache.noindex/
+SDKStatCaches.noindex/
+SDKExplicitPrecompiledModules/
+Logs/
+# Local secrets and environment
+*.xcconfig.local
+.env
