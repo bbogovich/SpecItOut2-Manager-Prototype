@@ -1,0 +1,47 @@
+import SwiftUI
+import "sio/shell"
+@Screen(title: "Add projects", id: "DLG-SET-02", device: .fit, chrome: "none")
+
+struct FoundRow: View {
+  var name: String
+  var kind: String
+  var plugin: String
+  var pin: String = ""
+  var tint: String = "#2f9e44"
+  var on: Bool = true
+  var body: some View {
+    HStack(spacing: 8) {
+      Checkbox("", isOn: on).frame(width: 24)
+      Text(name).font(.callout).frame(width: 190, alignment: .leading)
+      Text(kind).font(.caption).frame(width: 120, alignment: .leading)
+      Pill(text: plugin, tint: tint)
+      Spacer()
+      Text(pin).font(.caption).foregroundStyle(.secondary)
+    }
+    .padding(.vertical, 3)
+  }
+}
+
+VStack(alignment: .leading, spacing: 10) {
+  Text("Add projects").font(.title3)
+  HStack { Text("~/Projects").font(.callout); Spacer(); Button("Choose another folder…"); Button("Rescan", systemImage: "arrow.clockwise") }.id("E1")
+  Text("Found 5 repositories with .specitout/sdd.json").font(.caption).foregroundStyle(.secondary)
+  List {
+    FoundRow(name: "CallSheet-Definition", kind: "definition", plugin: "specitout ok")
+    FoundRow(name: "CallSheet-Spec", kind: "specification", plugin: "specitout ok", pin: "pin: Definition 0.4.0")
+    FoundRow(name: "CallSheet-macOS", kind: "implementation", plugin: "specitout ok", pin: "pin: Spec 1.2.0")
+    FoundRow(name: "ShotList-Prototype", kind: "prototype", plugin: "vibeitout ok")
+    FoundRow(name: "RunOfShow-Prototype", kind: "prototype", plugin: "wrong plugin", tint: "#e03131", pin: "enables specitout")
+  }
+  .frame(height: 210)
+  .id("E2")
+  .ref("F-SET-2.AC2")
+  HStack {
+    Text("1 project needs its plugin fixed.").font(.caption).foregroundStyle("#e03131")
+    Button("Fix…").id("E3")
+    Spacer()
+    Button("Cancel"); Button("Add 5 projects").buttonStyle(.borderedProminent).id("E4")
+  }
+}
+.padding(16)
+.frame(width: 700)

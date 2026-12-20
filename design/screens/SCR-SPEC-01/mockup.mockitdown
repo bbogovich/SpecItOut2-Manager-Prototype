@@ -1,0 +1,39 @@
+import SwiftUI
+import "sio/shell"
+@Screen(title: "Specification document — SpecItOut", id: "SCR-SPEC-01", device: .desktop, chrome: "none")
+
+SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["Define", "Specify", "Release", "Trace"], view: "Specify", role: "Specification Maintainer", selection: "  Specification 1.2.0", inbox: 2) content: {
+  VStack(alignment: .leading, spacing: 8) {
+    HStack(spacing: 8) {
+      Text("Specification 1.2.0 ▸ Calendar ▸ Call times").font(.caption).foregroundStyle(.secondary)
+      Spacer()
+      Pill(text: "1.2.0", tint: "#868e96")
+      Button("Annotations", systemImage: "bubble.left")
+    }.id("E1")
+    VStack(alignment: .leading, spacing: 8) {
+      HStack { IDChip(id: "R-CAL-004"); Text("Call time per department").font(.title3) }
+      Text("The calendar stores one call time for each department on a shoot day.").font(.callout)
+      Text("A call time is a time of day in the shoot's time zone; it applies to every crew member of the department, including night shoots.").font(.callout).background("#fff3bf").id("E2").ref("F-SPEC-3.AC1")
+      Text("TC-CAL-011  A department with no call time inherits the day's default.").font(.caption).foregroundStyle(.secondary)
+    }.padding(10).border(.separator).cornerRadius(6)
+    Text("Rendered from the specification site at version 1.2.0. Select text to annotate.").font(.caption).foregroundStyle(.secondary)
+  }
+  .padding(12)
+} inspector: {
+  VStack(alignment: .leading, spacing: 8) {
+    SegmentedControl(items: ["Annotations", "History", "Cited by"], selected: "Annotations")
+    VStack(alignment: .leading, spacing: 4) {
+      HStack { Pill(text: "unfiled", tint: "#f08c00"); Text("ana").font(.caption) }
+      Text("\"including night shoots\" — is a night shoot's time local to the location?").font(.caption)
+      Button("File as clarification").buttonStyle(.borderedProminent)
+    }.padding(8).border(.separator).cornerRadius(6)
+    VStack(alignment: .leading, spacing: 4) {
+      HStack { Pill(text: "filed", tint: "#2f9e44"); IDChip(id: "#63") }
+      Text("\"every crew member\" — includes freelancers?").font(.caption)
+    }.padding(8).border(.separator).cornerRadius(6)
+    Text("History: 1.2.0 revision · 1.0.0 added").font(.caption).foregroundStyle(.secondary)
+  }
+  .padding(10).frame(width: 280).id("E3")
+} terminal: {
+  AgentDock(tabs: ["Terminal"], lines: ["⏺ sio notes add --page specification/calendar/R-CAL-004 --body \"…\"", "⏺ sio issues create --type clarification --anchor-json …"])
+}

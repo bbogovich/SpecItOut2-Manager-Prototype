@@ -1,0 +1,17 @@
+import SwiftUI
+import "sio/shell"
+@Screen(title: "New issue", id: "DLG-SHELL-05", device: .fit, chrome: "none")
+
+VStack(alignment: .leading, spacing: 10) {
+  Text("New issue").font(.title3)
+  Form {
+    Picker("Project", selection: "CallSheet-Spec") { Text("CallSheet-Spec"); Text("CallSheet-macOS") }.id("E1")
+    Picker("Type", selection: "Question") { Text("Question"); Text("Defect"); Text("Need") }.id("E2")
+    TextField("Title", text: "R-CAL-004 does not say what happens at midnight").id("E3")
+    TextEditor(text: "Does a call time after 23:55 round to 00:00 of the next day?")
+  }
+  HStack(alignment: .top, spacing: 6) { Icon("doc.text"); Text("\"Call times are rounded to the nearest five minutes.\"  CallSheet-Spec · R-CAL-004").font(.caption) }.id("E4")
+  HStack { Text("Intake: an unclear passage belongs to CallSheet-Spec").font(.caption); Spacer(); Button("Check where it belongs") }.id("E5")
+  HStack { Spacer(); Button("Cancel"); Button("File").buttonStyle(.borderedProminent).id("E6") }
+}
+.padding(16).frame(width: 560)

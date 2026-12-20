@@ -1,0 +1,1 @@
+The first-launch path: tools, workspace, projects, plugins, forge. Each decision has a fix with the person's consent, so the path always ends in a working workspace or in a known list of what is unavailable.

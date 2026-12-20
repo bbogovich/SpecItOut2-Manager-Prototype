@@ -1,0 +1,36 @@
+import SwiftUI
+import "sio/shell"
+@Screen(title: "As-built site with changes", id: "SCR-VIBE-03", device: .desktop, chrome: "none")
+
+SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Run", "Site", "Health"], view: "Site", role: "Prototyper", selection: "ShotList-Prototype", inbox: 1) content: {
+  VStack(alignment: .leading, spacing: 8) {
+    HStack(spacing: 8) {
+      Picker("Tier", selection: "Specification") { Text("Definition"); Text("Design"); Text("Specification"); Text("Implementation") }.pickerStyle(.segmented)
+      Spacer()
+      Pill(text: "7 changed since 09:40", tint: "#e8590c").id("E2")
+      Button("Compare versions…", systemImage: "arrow.triangle.2.circlepath")
+      Button("Mark all as seen")
+    }
+    VStack(alignment: .leading, spacing: 8) {
+      Text("R-SHOT-004 Sort shots by scene").font(.title3)
+      HStack(spacing: 6) { Pill(text: "changed", tint: "#e8590c"); Text("0.8.0 → 0.9.0").font(.caption).foregroundStyle(.secondary) }
+      Text("C1: The list is sorted by scene number, then by shot number.")
+      Text("C2: A drag handle on each row reorders shots inside a scene.").background("#fff3bf")
+      HStack { Button("Prompt about this", systemImage: "bubble.left").buttonStyle(.borderedProminent).id("E3"); Text("⌥⌘A").font(.caption).foregroundStyle(.secondary) }
+      Text("TC-12 Reordering keeps scene numbers unchanged.").font(.callout)
+    }
+    .padding(12).border(.separator).cornerRadius(6).id("E1")
+    Spacer()
+  }
+  .padding(12)
+} inspector: {
+  VStack(alignment: .leading, spacing: 6) {
+    Text("Changed since last look").font(.headline)
+    Row("R-SHOT-004", subtitle: "changed · C2 added")
+    Row("UC-LIST-02", subtitle: "new")
+    Row("SCR-LIST-01", subtitle: "changed · E4 added")
+  }
+  .padding(10).frame(width: 260).id("E4")
+} terminal: {
+  AgentDock(tabs: ["Chat · vibe-change"], lines: ["Waiting for a prompt."])
+}

@@ -1,0 +1,1 @@
+A window of its own that opens before any workspace, because nothing else works until the tools are in place. Each prerequisite is one row; the fix for a row is shown as the exact command and runs only when the person clicks Run.

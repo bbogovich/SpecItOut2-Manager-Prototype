@@ -1,0 +1,19 @@
+import SwiftUI
+import "sio/shell"
+@Screen(title: "Comment and reply", id: "DLG-CMN-02", device: .fit, chrome: "none")
+
+VStack(alignment: .leading, spacing: 8) {
+  HStack { Text("Comments on").font(.caption); IDChip(id: "F-12.AC2") }
+  VStack(alignment: .leading, spacing: 4) {
+    Text("ana as Product Owner · 2 days ago").font(.caption).foregroundStyle(.secondary)
+    Text("Does this apply to day players?").font(.callout)
+    Text("   agent definition-author · 2 days ago").font(.caption).foregroundStyle(.secondary)
+    Text("   Yes; added AC4 for day players.").font(.callout)
+  }.id("E1")
+  TextEditor(text: "Reply…").frame(height: 54).id("E2")
+  HStack {
+    SegmentedControl(items: ["Feedback to agent", "Comment"], selected: 1).id("E3")
+    Spacer(); Button("Cancel"); Button("Send  ⌘↩").buttonStyle(.borderedProminent).id("E4")
+  }
+}
+.padding(12).frame(width: 440)

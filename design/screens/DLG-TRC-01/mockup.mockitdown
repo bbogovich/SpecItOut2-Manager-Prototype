@@ -1,0 +1,12 @@
+import SwiftUI
+import "sio/shell"
+@Screen(title: "Confirm suspect", id: "DLG-TRC-01", device: .fit, chrome: "none")
+
+VStack(alignment: .leading, spacing: 10) {
+  Text("Confirm that UC-DEF-05 still holds").font(.title3).bold()
+  HStack { IDChip(id: "UC-DEF-05"); Text("cites"); IDChip(id: "F-12.AC2"); Text("changed in definition 0.4.0").font(.caption).foregroundStyle(.secondary) }.id("E1")
+  VStack(alignment: .leading, spacing: 2) { Text("Why nothing needs to change"); TextEditor(text: "The use case does not state the notification time; the AC change is within its wording.").frame(height: 70) }.id("E2")
+  Text("This repins UC-DEF-05 to definition 0.4.0 and posts the reason on issue #44, as Product Owner (ana).").font(.caption).foregroundStyle(.secondary).id("E3")
+  HStack { Spacer(); Button("Cancel"); Button("Confirm").buttonStyle(.borderedProminent).id("E4") }
+}
+.padding(16).frame(width: 520)

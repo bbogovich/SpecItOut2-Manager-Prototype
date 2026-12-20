@@ -1,0 +1,29 @@
+import SwiftUI
+import "sio/shell"
+@Screen(title: "Inspector: trace and decisions", id: "SCR-SHELL-04", device: .fit, chrome: "none")
+
+VStack(alignment: .leading, spacing: 10) {
+  HStack { IDChip(id: "F-12"); Text("Call times per department").font(.headline) }
+  HStack(spacing: 6) { Pill(text: "ready", tint: "#f08c00"); Pill(text: "1 suspect", tint: "#e8590c") }.id("E1")
+  Divider()
+  VStack(alignment: .leading, spacing: 4) {
+    Text("Trace").font(.subheadline)
+    HStack(spacing: 4) { Text("Upstream").font(.caption).foregroundStyle(.secondary); IDChip(id: "SRC-2") }
+    HStack(spacing: 4) { Text("Downstream").font(.caption).foregroundStyle(.secondary); IDChip(id: "UC-DEF-05"); IDChip(id: "R-CAL-004"); IDChip(id: "#41") }
+    Text("AC3 has no covering test").font(.caption).foregroundStyle("#e8590c")
+  }.id("E2")
+  Divider()
+  VStack(alignment: .leading, spacing: 4) {
+    Text("Decisions").font(.subheadline)
+    Text("Request changes · ben as Product Owner · 5 days ago").font(.caption)
+    Text("Resubmitted by agent definition-author · 4 days ago").font(.caption)
+  }.id("E3")
+  Divider()
+  VStack(alignment: .leading, spacing: 4) {
+    Text("Evidence").font(.subheadline)
+    Text("Review report · 4 checks passed").font(.caption)
+    Button("Diff against 0.4.0  ⌘D", systemImage: "plus.forwardslash.minus")
+  }.id("E4")
+  Button("Decide…  ⌘↩").buttonStyle(.borderedProminent).id("E5")
+}
+.padding(12).frame(width: 320)

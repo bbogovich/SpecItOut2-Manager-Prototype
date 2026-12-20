@@ -1,0 +1,29 @@
+import SwiftUI
+import "sio/shell"
+@Screen(title: "Architect queue", id: "SCR-ARC-01", device: .desktop, chrome: "none")
+
+SIOWindow(app: "ArchItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["Queue", "Review", "Architecture", "Watch"], view: "Queue", role: "Architect", selection: "Inbox", inbox: 4) content: {
+  VStack(alignment: .leading, spacing: 8) {
+    Text("Waiting on you as Architect").font(.title2)
+    List {
+      Row("Verdict · SCR-CALL-02 Department list", subtitle: "design · 1 day · feasible drafted", detail: "verdict").selected()
+      Row("Review · F-12 Call times per department", subtitle: "flagged · impact analysis not run · 3 specification issues pending", detail: "review")
+      Row("Evaluate · F-15 Shot list import", subtitle: "optional · advisory", detail: "evaluate")
+      Row("Spec-ready · F-09 Crew roster", subtitle: "applied in 1 of 2 targets", detail: "spec-ready")
+      Row("Draft · A-DATA-3 Roster model", subtitle: "architecture item · drafted", detail: "item")
+    }
+    .id("E1")
+    Text("Open in SpecItOut for Product Owner gates").font(.caption).foregroundStyle(.secondary).id("E3")
+  }
+  .padding(12)
+} inspector: {
+  VStack(alignment: .leading, spacing: 6) {
+    Text("Evidence").font(.headline)
+    IDChip(id: "SCR-CALL-02")
+    Text("Feasible, drafted by verdict-drafter").font(.caption)
+    Button("Give verdict…").buttonStyle(.borderedProminent)
+  }
+  .padding(10).frame(width: 280).id("E2")
+} terminal: {
+  AgentDock(tabs: ["verdict-drafter · SCR-CALL-02"], lines: ["⏺ draft verdict: feasible; owner M-ROSTER"])
+}

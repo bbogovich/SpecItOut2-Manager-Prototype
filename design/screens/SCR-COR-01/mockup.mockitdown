@@ -1,0 +1,41 @@
+import SwiftUI
+import "sio/shell"
+@Screen(title: "Bug triage and diagnosis — BuildItOut", id: "SCR-COR-01", device: .desktop, chrome: "none")
+
+SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["Queue", "Sessions", "Review", "Verify", "Bugs", "Ledger"], view: "Bugs", role: "Developer", selection: "CallSheet-macOS") content: {
+  HStack(alignment: .top, spacing: 0) {
+    VStack(alignment: .leading, spacing: 6) {
+      Text("Bugs").font(.headline)
+      List {
+        Section("triage · 2") {
+          Row("#58 Camera call time blank after reopen", subtitle: "high · found by V-7 · 3 h").selected()
+          Row("#62 Crew photo upload fails", subtitle: "medium · exploratory · 1 day")
+        }
+        Section("diagnosed · 1") { Row("#55 Roster import drops last row", subtitle: "high · code") }
+        Section("spec-gap · 1") { Row("#49 Overtime rule ambiguous", subtitle: "medium · specification") }
+      }
+    }.padding(10).frame(width: 300).id("E1")
+    VStack(alignment: .leading, spacing: 8) {
+      HStack { IDChip(id: "#58"); Text("Camera call time blank after reopen").font(.title3); Pill(text: "triage", tint: "#868e96") }
+      HStack { IDChip(id: "V-7"); IDChip(id: "F-12"); IDChip(id: "R-CAL-004"); IDChip(id: "TC-CAL-004.2") }
+      Text("Entering 07:30 for Camera and reopening the show leaves the Camera call time blank. Grip keeps 09:00.").font(.callout)
+      HStack { Chip("reopen-camera-blank.png"); Chip("run-0412.log") }
+    }.padding(10).frame(maxWidth: .infinity).id("E2")
+  }
+} inspector: {
+  VStack(alignment: .leading, spacing: 10) {
+    VStack(alignment: .leading, spacing: 6) {
+      Text("Triage").font(.headline)
+      LabeledContent("Priority", value: "high")
+      LabeledContent("Work item", value: "F-12")
+      HStack { Button("Confirm").buttonStyle(.borderedProminent); Button("Reject…"); Button("Triage with agent") }
+    }.id("E3")
+    VStack(alignment: .leading, spacing: 4) {
+      Text("Diagnosis").font(.headline)
+      Text("None yet.").font(.caption).foregroundStyle(.secondary)
+    }.id("E4")
+    Button("Diagnose…").buttonStyle(.borderedProminent).id("E5")
+  }.padding(10).frame(width: 300)
+} terminal: {
+  AgentDock(tabs: ["Terminal"], lines: ["$ "])
+}

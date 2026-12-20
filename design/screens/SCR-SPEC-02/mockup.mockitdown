@@ -1,0 +1,34 @@
+import SwiftUI
+import "sio/shell"
+@Screen(title: "Incoming batches — SpecItOut", id: "SCR-SPEC-02", device: .desktop, chrome: "none")
+
+SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["Define", "Specify", "Release", "Trace"], view: "Specify", role: "Specification Maintainer", selection: "  Specification 1.2.0", inbox: 2) content: {
+  VStack(alignment: .leading, spacing: 8) {
+    Text("Incoming").font(.title2)
+    Text("Batches from the definition").font(.headline)
+    List {
+      Row("F-12 · Call times per department", subtitle: "4 requirements · from definition 0.4.0 · 2 hours", detail: "ready to draft").selected()
+      Row("F-14 · Export a call sheet as PDF", subtitle: "3 requirements · from definition 0.5.0 · 1 day", detail: "held for architect")
+      Row("F-9 · Shoot day calendar", subtitle: "2 requirements · drafting · spec-author working", detail: "drafting")
+    }.id("E1").ref("F-SPEC-1.AC1")
+    Text("Other incoming issues").font(.headline)
+    List {
+      Row("#63 clarification · every crew member includes freelancers?", subtitle: "annotation on R-CAL-004 · ana", detail: "triage")
+      Row("#61 test case · edge test found a gap in R-CAL-002", subtitle: "from CallSheet-macOS", detail: "triage")
+    }.id("E2")
+  }
+  .padding(12)
+} inspector: {
+  VStack(alignment: .leading, spacing: 6) {
+    Text("F-12 batch").font(.headline)
+    HStack { IDChip(id: "F-12"); Pill(text: "def 0.4.0", tint: "#868e96") }
+    Text("R-CAL-004 call time per department (revision)").font(.caption)
+    Text("R-CAL-009 default call time (new)").font(.caption)
+    Text("R-CAL-010 night shoot call time (new)").font(.caption)
+    Text("R-CAL-011 call time copy (new)").font(.caption)
+    Button("Take into drafting").buttonStyle(.borderedProminent).id("E3")
+  }
+  .padding(10).frame(width: 280)
+} terminal: {
+  AgentDock(tabs: ["Spec author · F-9", "Terminal"], lines: ["⏺ sdd-specify F-9", "⏺ sio change validate 58  ok"])
+}

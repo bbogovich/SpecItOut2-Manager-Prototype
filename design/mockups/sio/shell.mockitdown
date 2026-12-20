@@ -1,0 +1,136 @@
+// Shared parts of every SpecItOut mockup (SwiftUI pack, macOS), so all screens draw the same window,
+// sidebar, chips, pills and agent dock. Screens import "sio/shell" and fill the content slots.
+import SwiftUI
+
+// An ID chip (IDChip), coloured by layer: F/AC green, UC/SCR purple, R blue, #issue amber, TC teal, bug red, release gray.
+struct IDChip: View {
+  var id: String
+  var body: some View {
+    let c = id.hasPrefix("F-") ? "#2f9e44" : id.hasPrefix("UC-") || id.hasPrefix("SCR-") || id.hasPrefix("DLG-") ? "#7048e8" : id.hasPrefix("R-") || id.hasPrefix("A-") || id.hasPrefix("M-") ? "#1c7ed6" : id.hasPrefix("#") ? "#e8590c" : id.hasPrefix("TC-") ? "#0c8599" : id.hasPrefix("bug") ? "#e03131" : "#868e96"
+    Text(id).font(.caption).monospaced().foregroundStyle(c).padding(.horizontal, 5).border(c).cornerRadius(6)
+  }
+}
+
+// A label or state pill (derived status, never set by hand).
+struct Pill: View {
+  var text: String
+  var tint: String = "#868e96"
+  var body: some View {
+    Text(text).font(.caption).foregroundStyle("#ffffff").padding(.horizontal, 7).background(tint).cornerRadius(9)
+  }
+}
+
+// An agent session row: a coloured dot (working green, waiting amber, idle gray, failed red) and its task.
+struct SessionRow: View {
+  var name: String
+  var task: String = ""
+  var state: String = "idle"
+  var body: some View {
+    let c = state == "working" ? "#2f9e44" : state == "waiting" ? "#f08c00" : state == "failed" ? "#e03131" : "#adb5bd"
+    HStack(spacing: 6) {
+      Circle().fill(c).frame(width: 8, height: 8)
+      Text(name).font(.callout)
+      Spacer()
+      Text(task).font(.caption).foregroundStyle(.secondary)
+    }
+  }
+}
+
+// The workspace sidebar: Inbox, the projects of the workspace by kind, running agents, and the Library.
+struct WorkspaceSidebar: View {
+  var selection: String = "Inbox"
+  var inbox: Int = 3
+  var body: some View {
+    List(selection: selection) {
+      Section("Workspace") {
+        Label("Inbox", systemImage: "tray").badge(inbox)
+        Label("Activity", systemImage: "bell")
+      }
+      Section("Products") {
+        Label("CallSheet", systemImage: "shippingbox")
+        Label("  Definition 0.4.0", systemImage: "doc.text")
+        Label("  Design 0.3.1", systemImage: "square.on.square")
+        Label("  Specification 1.2.0", systemImage: "list.bullet.rectangle")
+        Label("  CallSheet-macOS", systemImage: "hammer").badge(2)
+      }
+      Section("Prototypes") {
+        Label("ShotList-Prototype", systemImage: "bolt.horizontal").badge(1)
+        Label("mockitdown", systemImage: "bolt.horizontal")
+      }
+      Section("Agents") {
+        SessionRow(name: "Implementer", task: "#41", state: "working")
+        SessionRow(name: "Run · ShotList", task: "needs answer", state: "waiting")
+      }
+      Section("Library") {
+        Label("Docs", systemImage: "book")
+        Label("Vault", systemImage: "lightbulb")
+        Label("Reports", systemImage: "chart.bar")
+      }
+    }
+    .listStyle(.sidebar)
+    .frame(width: 230)
+  }
+}
+
+// The main window: sidebar, unified toolbar (context, view picker, Acting as, search), content, optional
+// inspector and the agent dock along the bottom. `app` names the suite app drawn; `numbered` tags the
+// shell's own parts (E1 sidebar, E2 context, E3 views, E4 Acting as, E5 search and inspector, E7 dock).
+struct SIOWindow: View {
+  var app: String = "SpecItOut"
+  var context: String = "CallSheet ▸ CallSheet-macOS"
+  var views: [String] = ["Define", "Specify", "Release", "Trace"]
+  var view: String = "Define"
+  var role: String = "Product Owner"
+  var selection: String = "Inbox"
+  var inbox: Int = 3
+  var dock: Bool = true
+  var numbered: Bool = false
+  @ViewBuilder var content: some View
+  @ViewBuilder var inspector: some View
+  @ViewBuilder var terminal: some View
+  var body: some View {
+    NavigationSplitView {
+      WorkspaceSidebar(selection: selection, inbox: inbox).id(numbered ? "E1" : "sidebar")
+    } detail: {
+      VStack(alignment: .leading, spacing: 0) {
+        Toolbar {
+          Text(app).font(.headline)
+          Button(context, systemImage: "folder").id(numbered ? "E2" : "context")
+          if numbered { Callout(2) }
+          Spacer()
+          Picker("View", selection: view) { ForEach(views) { v in Text(v) } }.pickerStyle(.segmented).id(numbered ? "E3" : "views")
+          if numbered { Callout(3) }
+          Spacer()
+          Button("Acting as \(role)", systemImage: "person.crop.circle").id(numbered ? "E4" : "role")
+          if numbered { Callout(4) }
+          ControlGroup { Button("Search", systemImage: "magnifyingglass"); Button("Inspector", systemImage: "panel.left") }.id(numbered ? "E5" : "search")
+          if numbered { Callout(5) }
+        }
+        HStack(alignment: .top, spacing: 0) {
+          VStack(alignment: .leading, spacing: 0) { content }.frame(maxWidth: .infinity, maxHeight: .infinity)
+          inspector
+        }
+        .frame(maxHeight: .infinity)
+        if dock {
+          Divider()
+          VStack(alignment: .leading, spacing: 0) { terminal }.frame(height: 170).id(numbered ? "E7" : "dock")
+          if numbered { Callout(7) }
+        }
+      }
+    }
+    .frame(width: 1280, height: 800)
+  }
+}
+
+// A terminal tab strip and a few lines of an agent session, for the dock.
+struct AgentDock: View {
+  var tabs: [String] = ["Implementer · #41", "Terminal"]
+  var lines: [String] = ["⏺ Running tests: swift test --filter IssueQueueTests", "  ✓ 14 passed", "⏺ vio commit 41 --summary …"]
+  var body: some View {
+    VStack(alignment: .leading, spacing: 4) {
+      HStack(spacing: 8) { ForEach(tabs) { t in Text(t).font(.caption).padding(.horizontal, 8).border(.separator).cornerRadius(5) }; Spacer(); Text("⌃`").font(.caption).foregroundStyle(.secondary) }
+      Terminal(lines: lines)
+    }
+    .padding(6)
+  }
+}

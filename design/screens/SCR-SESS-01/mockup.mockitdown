@@ -1,0 +1,40 @@
+import SwiftUI
+import "sio/shell"
+@Screen(title: "Agent dock", id: "SCR-SESS-01", device: .fit, chrome: "none")
+
+VStack(alignment: .leading, spacing: 0) {
+  HStack(spacing: 6) {
+    HStack(spacing: 5) { Circle().fill("#2f9e44").frame(width: 8, height: 8); Text("Implementer · #41").font(.caption) }.padding(.horizontal, 8).padding(.vertical, 3).border("#2f9e44").cornerRadius(5)
+    HStack(spacing: 5) { Circle().fill("#f08c00").frame(width: 8, height: 8); Text("Run · ShotList").font(.caption).bold() }.padding(.horizontal, 8).padding(.vertical, 3).background("#fff4e0").border("#f08c00").cornerRadius(5)
+    HStack(spacing: 5) { Circle().fill("#adb5bd").frame(width: 8, height: 8); Text("Reviewer · F-12").font(.caption) }.padding(.horizontal, 8).padding(.vertical, 3).border(.separator).cornerRadius(5)
+    HStack(spacing: 5) { Circle().fill("#e03131").frame(width: 8, height: 8); Text("Spec author · F-14").font(.caption) }.padding(.horizontal, 8).padding(.vertical, 3).border(.separator).cornerRadius(5)
+    Button("New session", systemImage: "plus")
+    Spacer()
+    Text("⌃`").font(.caption).foregroundStyle(.secondary)
+  }
+  .padding(6)
+  .id("E1")
+  Divider()
+  HStack(spacing: 8) {
+    Text("Run · ShotList").font(.headline)
+    IDChip(id: "#12")
+    Text("ShotList-Prototype").font(.caption).foregroundStyle(.secondary)
+    Text("opus").font(.caption).foregroundStyle(.secondary)
+    Text("elapsed 18 min").font(.caption).foregroundStyle(.secondary)
+    Text("84k tokens · $1.42").font(.caption).foregroundStyle(.secondary)
+    Spacer()
+    Button("Stop", systemImage: "stop.fill")
+  }
+  .padding(8)
+  .id("E2")
+  HStack(spacing: 8) {
+    Icon(name: "exclamationmark.triangle.fill").foregroundStyle("#f08c00")
+    Text("Waiting for you. Claude asks for permission to run a command; answer in the terminal below.").font(.callout)
+    Spacer()
+  }
+  .padding(8).background("#fff4e0")
+  .id("E4")
+  Terminal(lines: ["⏺ vio run play --issue 12", "  Do you want to run this command?", "  │ vio commit 12 --summary \"Add shot grid\"", "  ❯ 1. Yes   2. Yes, and don't ask again   3. No", "", "  (answer here — the app never types into this prompt)"])
+    .id("E3")
+}
+.frame(width: 900)

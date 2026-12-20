@@ -1,0 +1,18 @@
+import SwiftUI
+import "sio/shell"
+@Screen(title: "Answer a parked question", id: "DLG-VIBE-01", device: .fit, chrome: "none")
+
+VStack(alignment: .leading, spacing: 10) {
+  HStack { Text("Answer #44").font(.title3); IDChip(id: "#44"); Pill(text: "needs-clarification", tint: "#f08c00") }
+  Text("Filter by crew member").font(.headline)
+  VStack(alignment: .leading, spacing: 4) {
+    Text("Question from the implementer, 14:51").font(.caption).foregroundStyle(.secondary)
+    Text("R-SHOT-009 says \"filter by crew\" but the model has no crew field. Should I add a crew list to each shot, or filter on the department name?")
+  }
+  .padding(8).border(.separator).cornerRadius(6).id("E1")
+  RadioGroup("Options offered") { RadioButton("Add a crew list to each shot", selected: true); RadioButton("Filter on the department name") }.id("E2")
+  TextField("Add detail", text: "Crew is a list of handles, shown as chips.").id("E3")
+  Text("Waiting behind it: #45 Crew call list").font(.caption).foregroundStyle(.secondary)
+  HStack { Button("Open R-SHOT-009"); Spacer(); Button("Cancel"); Button("Answer and re-queue").buttonStyle(.borderedProminent).id("E4") }
+}
+.padding(16).frame(width: 520)

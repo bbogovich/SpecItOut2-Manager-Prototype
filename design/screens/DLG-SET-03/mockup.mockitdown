@@ -1,0 +1,18 @@
+import SwiftUI
+@Screen(title: "Enable plugin for project", id: "DLG-SET-03", device: .fit, chrome: "none")
+
+VStack(alignment: .leading, spacing: 10) {
+  Text("Enable the right plugin for RunOfShow-Prototype").font(.title3)
+  VStack(alignment: .leading, spacing: 3) {
+    Text("This project is a prototype (kind: prototype), so it must use vibeitout@specitout-plugins and not specitout@specitout-plugins.").font(.callout)
+    Text("Today it enables: specitout@specitout-plugins.").font(.caption).foregroundStyle(.secondary)
+  }
+  .id("E1")
+  Text("Change to .claude/settings.json").font(.headline)
+  CodeBlock("  \"enabledPlugins\": {\n-   \"specitout@specitout-plugins\": true\n+   \"vibeitout@specitout-plugins\": true\n  }").id("E2").ref("F-SET-2.AC5")
+  Text("Takes effect in a new agent session. Sessions already running keep their plugin.").font(.caption).foregroundStyle(.secondary).id("E3")
+  Checkbox("I agree to this change", isOn: true).id("E4")
+  HStack { Spacer(); Button("Cancel"); Button("Apply").buttonStyle(.borderedProminent).id("E5") }
+}
+.padding(16)
+.frame(width: 560)

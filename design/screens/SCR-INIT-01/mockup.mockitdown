@@ -1,0 +1,56 @@
+import SwiftUI
+import "sio/shell"
+@Screen(title: "Initialize wizard and dry run", id: "SCR-INIT-01", device: .fit, chrome: "none")
+
+struct PlanRepo: View {
+  var name: String
+  var branches: String
+  var files: [String]
+  var body: some View {
+    VStack(alignment: .leading, spacing: 2) {
+      HStack { Label(name, systemImage: "folder"); Spacer(); Text(branches).font(.caption).foregroundStyle(.secondary) }
+      ForEach(files) { f in Text("  + " + f).font(.caption).monospaced().foregroundStyle("#2f9e44") }
+    }
+    .padding(.vertical, 3)
+  }
+}
+
+HStack(alignment: .top, spacing: 0) {
+  VStack(alignment: .leading, spacing: 10) {
+    Text("New product").font(.headline)
+    Label("1  Product and layout", systemImage: "checkmark.circle")
+    Label("2  Kind, language, platform, template", systemImage: "checkmark.circle")
+    Label("3  Design tier", systemImage: "checkmark.circle")
+    Label("4  Plan", systemImage: "circle.fill").foregroundStyle("#1c7ed6")
+    Label("5  Forge", systemImage: "circle")
+  }
+  .padding(14).frame(width: 230).id("E1")
+  Divider()
+  VStack(alignment: .leading, spacing: 10) {
+    Text("Plan: nothing is written until you confirm").font(.title3)
+    Form {
+      LabeledContent("Product") { Text("CallSheet") }
+      LabeledContent("Layout") { Picker("Layout", selection: "federated") { Text("federated") } }
+      LabeledContent("Design tier") { Picker("Design", selection: "yes") { Text("yes") } }
+      LabeledContent("Implementation") { Text("app · swift · macos · template swift-app") }
+    }
+    .id("E2").ref("F-INIT-1.AC3")
+    Text("sio init --name CallSheet --layout federated --dir ~/Projects/CallSheet --design yes --impl-kind app --lang swift --platform macos --template swift-app").font(.caption).monospaced().foregroundStyle(.secondary)
+    Banner(title: "1 warning", message: "~/Projects/CallSheet exists and is empty; it will be used.")
+    List {
+      PlanRepo(name: "CallSheet-Definition", branches: "main · docs · issues", files: [".specitout/sdd.json", ".specitout/docs.json", "definition/areas.md", "site.yml"])
+      PlanRepo(name: "CallSheet-Design", branches: "main · issues", files: [".specitout/sdd.json", "design/areas.md"])
+      PlanRepo(name: "CallSheet-Spec", branches: "main · issues", files: [".specitout/sdd.json", "specification/areas.md"])
+      PlanRepo(name: "CallSheet-macOS", branches: "main · issues", files: [".specitout/sdd.json", "Package.swift", ".claude/settings.json"])
+    }
+    .frame(height: 220).id("E3").ref("F-INIT-1.AC2")
+    HStack {
+      Text("4 repositories · 14 files · 7 branches").font(.caption).foregroundStyle(.secondary)
+      Spacer()
+      Button("Back").id("E4")
+      Button("Confirm and apply…").buttonStyle(.borderedProminent).id("E5").ref("F-INIT-1.AC1")
+    }
+  }
+  .padding(14).frame(width: 650)
+}
+.frame(width: 880)

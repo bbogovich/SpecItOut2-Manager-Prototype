@@ -1,0 +1,16 @@
+import SwiftUI
+import "sio/shell"
+@Screen(title: "Confirm a consequential action", id: "DLG-CMN-03", device: .fit, chrome: "none")
+
+VStack(alignment: .leading, spacing: 10) {
+  HStack { Text("Withdraw").font(.title3); IDChip(id: "F-14"); Text("Paper call sheets").font(.headline) }.id("E1")
+  VStack(alignment: .leading, spacing: 3) {
+    Text("· 2 downstream issues close as not planned (#52, #53)").font(.caption)
+    Text("· merged code for #52 stays; the developer is told").font(.caption)
+    Text("· the feature stays in the definition as withdrawn").font(.caption)
+    Text("This cannot be undone; a new feature would have to be filed.").font(.caption).foregroundStyle("#e03131")
+  }.id("E2")
+  TextEditor(text: "Reason (required)").frame(height: 48).id("E3")
+  HStack { Spacer(); Button("Cancel").id("E5"); Button("Withdraw F-14").foregroundStyle("#e03131").id("E4") }
+}
+.padding(16).frame(width: 480)

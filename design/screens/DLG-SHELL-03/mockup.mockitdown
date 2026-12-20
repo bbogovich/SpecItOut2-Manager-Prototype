@@ -1,0 +1,21 @@
+import SwiftUI
+import "sio/shell"
+@Screen(title: "Workspace and project", id: "DLG-SHELL-03", device: .fit, chrome: "none")
+
+VStack(alignment: .leading, spacing: 8) {
+  Text("WORKSPACES").font(.caption).foregroundStyle(.secondary)
+  List {
+    Row("✓ CallSheet", subtitle: "~/Projects/CallSheet", detail: "5").selected()
+    Row("Side projects", subtitle: "~/Projects/Side", detail: "2")
+  }.id("E1")
+  Text("PROJECTS IN CALLSHEET").font(.caption).foregroundStyle(.secondary)
+  List {
+    Row("CallSheet-Definition", subtitle: "definition 0.4.0", detail: "1")
+    Row("CallSheet-Spec", subtitle: "specification 1.2.0")
+    Row("CallSheet-macOS", subtitle: "implementation · pin 1.2.0", detail: "Open in BuildItOut")
+    Row("ShotList-Prototype", subtitle: "prototype", detail: "Open in VibeItOut")
+  }.id("E2")
+  Divider()
+  VStack(alignment: .leading, spacing: 4) { Text("Open in New Window"); Text("Add Projects…"); Text("Manage Workspaces…") }.id("E3")
+}
+.padding(12).frame(width: 420)

@@ -1,0 +1,41 @@
+import SwiftUI
+import "sio/shell"
+@Screen(title: "Health and audit", id: "SCR-VIBE-04", device: .desktop, chrome: "none")
+
+SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Run", "Site", "Health"], view: "Health", role: "Prototyper", selection: "ShotList-Prototype", inbox: 1) content: {
+  VStack(alignment: .leading, spacing: 10) {
+    Text("Health").font(.title2)
+    HStack(spacing: 12) {
+      VStack(alignment: .leading) { Text("Status").font(.caption); Pill(text: "yellow", tint: "#f08c00") }
+      VStack(alignment: .leading) { Text("Code").font(.caption); Pill(text: "yellow", tint: "#f08c00") }
+      VStack(alignment: .leading) { Text("Audit").font(.caption); Pill(text: "due · 11 since audit", tint: "#e03131") }
+      Spacer()
+      Button("Run tests", systemImage: "checkmark.seal")
+    }
+    .id("E1")
+    VStack(alignment: .leading, spacing: 4) {
+      Text("Files changed most often").font(.headline)
+      List {
+        Row("Sources/ShotList/ShotStore.swift", subtitle: "9 of the last 11 issues")
+        Row("Sources/ShotList/ListView.swift", subtitle: "6 of the last 11 issues")
+      }
+    }
+    .id("E2")
+    HStack(spacing: 8) {
+      Button("Run audit", systemImage: "magnifyingglass").buttonStyle(.borderedProminent).id("E3")
+      Text("Files an audit issue, corrects documents, queues refactors.").font(.caption).foregroundStyle(.secondary)
+      Spacer()
+      Button("Graduate…", systemImage: "flag")
+    }
+    Spacer()
+  }
+  .padding(12)
+} inspector: {
+  VStack(alignment: .leading, spacing: 6) {
+    Text("Advice").font(.headline)
+    Text("Code is yellow: two files change in most issues. An audit is due; refactor issues will be queued at high priority.").font(.caption)
+  }
+  .padding(10).frame(width: 260).id("E4")
+} terminal: {
+  AgentDock(tabs: ["Chat · vibe-change", "Audit"], lines: ["⏺ vio health", "  status: yellow · code_status: yellow · audit_due: true · since_audit: 11"])
+}

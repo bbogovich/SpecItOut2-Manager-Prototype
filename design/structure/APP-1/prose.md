@@ -1,0 +1,1 @@
+SpecItOut is the hub of the suite (UXD-2): it is where a workspace is set up and where the Product Owner and the Spec Maintainer work. Its sidebar lists every project of the workspace, including those whose stages belong to other apps.

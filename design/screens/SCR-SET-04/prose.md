@@ -1,0 +1,1 @@
+A sheet over the Workspace manager for one project: who holds which role by handle, which upstream version the project pins to and what moving the pin would change, and the audience of its documentation site. The change to `sdd.json` is always shown before it is saved.

@@ -1,0 +1,60 @@
+import SwiftUI
+import "sio/shell"
+@Screen(title: "Main window — SpecItOut", id: "SCR-SHELL-01", device: .desktop, chrome: "none")
+
+struct AnatomyWindow: View {
+  @ViewBuilder var content: some View
+  @ViewBuilder var inspector: some View
+  @ViewBuilder var terminal: some View
+  var body: some View {
+    NavigationSplitView {
+      WorkspaceSidebar(selection: "Inbox", inbox: 3).id("E1")
+    } detail: {
+      VStack(alignment: .leading, spacing: 0) {
+        Toolbar {
+          Text("SpecItOut").font(.headline)
+          Button("CallSheet ▸ CallSheet-Definition", systemImage: "folder").id("E2")
+          Spacer()
+          Picker("View", selection: "Define") { ForEach(["Define", "Specify", "Release", "Trace"]) { v in Text(v) } }.pickerStyle(.segmented).id("E3")
+          Spacer()
+          Button("Acting as Product Owner", systemImage: "person.crop.circle").id("E4")
+          ControlGroup { Button("Search", systemImage: "magnifyingglass"); Button("Inspector", systemImage: "panel.left") }.id("E5")
+        }
+        HStack(alignment: .top, spacing: 0) {
+          VStack(alignment: .leading, spacing: 0) { content }.frame(maxWidth: .infinity, maxHeight: .infinity).id("E6")
+          inspector.id("E7")
+        }
+        .frame(maxHeight: .infinity)
+        Divider()
+        VStack(alignment: .leading, spacing: 0) { terminal }.frame(height: 170).id("E8")
+      }
+    }
+    .frame(width: 1280, height: 800)
+  }
+}
+
+AnatomyWindow() content: {
+  VStack(alignment: .leading, spacing: 8) {
+    HStack { Text("Define").font(.caption).foregroundStyle(.secondary); Text("›").font(.caption); Text("Board").font(.caption); Spacer(); Button("New feature…").buttonStyle(.borderedProminent) }
+    HStack(alignment: .top, spacing: 10) {
+      VStack(alignment: .leading, spacing: 6) { Text("New").font(.headline); Row("F-14 · Paper call sheets", subtitle: "proposed"); Row("F-15 · Offline mode", subtitle: "proposed") }.frame(width: 220)
+      VStack(alignment: .leading, spacing: 6) { Text("Defined").font(.headline); Row("F-12 · Call times per department", subtitle: "defined 2 days ago") }.frame(width: 220)
+      VStack(alignment: .leading, spacing: 6) { Text("Designing").font(.headline); Row("F-11 · Crew roster import", subtitle: "design 0.3.1") }.frame(width: 220)
+    }
+  }
+  .padding(12)
+} inspector: {
+  VStack(alignment: .leading, spacing: 8) {
+    Text("F-12 · Call times per department").font(.headline)
+    HStack { Pill(text: "defined", tint: "#7048e8"); IDChip(id: "F-12") }
+    Divider()
+    Text("Trace").font(.subheadline)
+    HStack { IDChip(id: "UC-DEF-05"); IDChip(id: "R-CAL-004"); IDChip(id: "#41") }
+    Divider()
+    Text("Decisions").font(.subheadline)
+    Text("Approved by ana as Product Owner · 2 days ago").font(.caption)
+  }
+  .padding(10).frame(width: 300)
+} terminal: {
+  AgentDock()
+}

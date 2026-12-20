@@ -1,0 +1,32 @@
+import SwiftUI
+import "sio/shell"
+@Screen(title: "Agents and session detail — SpecItOut", id: "SCR-SESS-02", device: .desktop, chrome: "none")
+
+SIOWindow(app: "SpecItOut", views: ["Define", "Specify", "Release", "Trace"], view: "Define", role: "Solo", selection: "Agents") content: {
+  VStack(alignment: .leading, spacing: 8) {
+    HStack { Text("Agents in this workspace").font(.title2); Spacer(); Picker("State", selection: "All") { Text("All"); Text("Waiting for you"); Text("Working") }.pickerStyle(.segmented); Button("Start agent…", systemImage: "plus").buttonStyle(.borderedProminent) }
+    Table {
+      TableRow { Text("State").bold(); Text("App").bold(); Text("Project").bold(); Text("Task").bold(); Text("Since").bold(); Text("Tokens").bold() }
+      TableRow { SessionRow(name: "Waiting", state: "waiting"); Text("VibeItOut"); Text("ShotList-Prototype"); Text("Run · #12 shot grid"); Text("2 min"); Text("84k") }
+      TableRow { SessionRow(name: "Working", state: "working"); Text("BuildItOut"); Text("CallSheet-macOS"); Text("Implementer · #41"); Text("18 min"); Text("212k") }
+      TableRow { SessionRow(name: "Idle", state: "idle"); Text("SpecItOut"); Text("CallSheet Definition"); Text("Reviewer · F-12"); Text("6 min"); Text("31k") }
+      TableRow { SessionRow(name: "Failed", state: "failed"); Text("SpecItOut"); Text("CallSheet-Spec"); Text("Spec author · F-14"); Text("1 h"); Text("57k") }
+    }
+    .id("E1")
+    HStack { Button("Show", systemImage: "arrow.right").buttonStyle(.borderedProminent); Button("Stop", systemImage: "stop.fill"); Button("Transcript", systemImage: "doc.text"); Spacer(); Text("Hosted by VibeItOut · started 14:02 · hooks reporting").font(.caption).foregroundStyle(.secondary) }
+    .id("E3")
+  }
+  .padding(12)
+} inspector: {
+  VStack(alignment: .leading, spacing: 6) {
+    Text("Run · #12 shot grid").font(.headline)
+    HStack { IDChip(id: "#12"); Pill(text: "waiting for you", tint: "#f08c00") }
+    Text("Last events").font(.subheadline)
+    Text("14:19 PreToolUse Bash vio commit 12").font(.caption).monospaced()
+    Text("14:19 Notification permission_prompt").font(.caption).monospaced()
+    Text("Model opus · 84k tokens · $1.42").font(.caption).foregroundStyle(.secondary)
+  }
+  .padding(10).frame(width: 300).id("E2")
+} terminal: {
+  AgentDock(tabs: ["Run · ShotList", "Implementer · #41"], lines: ["⏺ Waiting for permission to run: vio commit 12 …"])
+}

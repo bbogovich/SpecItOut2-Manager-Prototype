@@ -1,0 +1,74 @@
+import SwiftUI
+import "sio/shell"
+@Screen(title: "Feature board — SpecItOut", id: "SCR-DEF-01", device: .desktop, chrome: "none")
+
+struct BoardCard: View {
+  var id: String
+  var title: String
+  var pills: [String] = []
+  var tint: String = "#868e96"
+  var body: some View {
+    VStack(alignment: .leading, spacing: 4) {
+      HStack(spacing: 4) { IDChip(id: id) }
+      Text(title).font(.caption)
+      HStack(spacing: 3) { ForEach(pills) { p in Pill(text: p, tint: tint) } }
+    }
+    .padding(6).border(.separator).cornerRadius(6).frame(maxWidth: .infinity, alignment: .leading)
+  }
+}
+
+SIOWindow(app: "SpecItOut", context: "CallSheet ▸ Definition", views: ["Define", "Specify", "Release", "Trace"], view: "Define", role: "Product Owner", selection: "  Definition 0.4.0", inbox: 3) content: {
+  VStack(alignment: .leading, spacing: 8) {
+    HStack(spacing: 8) {
+      Text("Features").font(.title2)
+      Spacer()
+      SearchField("Filter by ID or title")
+      Picker("Priority", selection: "All") { Text("All"); Text("High") }.pickerStyle(.menu)
+      Button("New feature…", systemImage: "plus").buttonStyle(.borderedProminent)
+    }.id("E1")
+    HStack(alignment: .top, spacing: 6) {
+      VStack(alignment: .leading, spacing: 6) {
+        Text("New · 2").font(.caption).foregroundStyle(.secondary)
+        BoardCard(id: "F-14", title: "Export a call sheet as PDF", pills: ["drafting"], tint: "#868e96")
+        BoardCard(id: "F-12.CR-2", title: "Call times per department", pills: ["ready"], tint: "#f08c00")
+      }.frame(maxWidth: .infinity, alignment: .topLeading)
+      VStack(alignment: .leading, spacing: 6) {
+        Text("Defined · 1").font(.caption).foregroundStyle(.secondary)
+        BoardCard(id: "F-13", title: "Weather on the sheet", pills: ["on hold"], tint: "#868e96")
+      }.frame(maxWidth: .infinity, alignment: .topLeading)
+      VStack(alignment: .leading, spacing: 6) {
+        Text("Designing · 1").font(.caption).foregroundStyle(.secondary)
+        BoardCard(id: "F-11", title: "Crew contact list", pills: ["suspect"], tint: "#e8590c")
+      }.frame(maxWidth: .infinity, alignment: .topLeading)
+      VStack(alignment: .leading, spacing: 6) {
+        Text("Specifying · 1").font(.caption).foregroundStyle(.secondary)
+        BoardCard(id: "F-12", title: "Call times per department", pills: ["architect review"], tint: "#7048e8")
+      }.frame(maxWidth: .infinity, alignment: .topLeading)
+      VStack(alignment: .leading, spacing: 6) {
+        Text("Implementing · 2").font(.caption).foregroundStyle(.secondary)
+        BoardCard(id: "F-9", title: "Shoot day calendar", pills: ["2 bugs"], tint: "#e03131")
+        BoardCard(id: "F-10", title: "Share a sheet by link", pills: ["blocked"], tint: "#e03131")
+      }.frame(maxWidth: .infinity, alignment: .topLeading)
+      VStack(alignment: .leading, spacing: 6) {
+        Text("Accepted · 3").font(.caption).foregroundStyle(.secondary)
+        BoardCard(id: "F-7", title: "Location notes", pills: ["v1.2.0"], tint: "#868e96")
+        BoardCard(id: "F-8", title: "Cast and crew roster", pills: ["accepted"], tint: "#2f9e44")
+      }.frame(maxWidth: .infinity, alignment: .topLeading)
+    }
+    .id("E2").ref("F-DEF-3.AC1")
+    Text("Status follows the work: a card moves when its issue, queue entry or commit changes, never by dragging.").font(.caption).foregroundStyle(.secondary).id("E3").ref("F-DEF-3.AC2")
+  }
+  .padding(12)
+} inspector: {
+  VStack(alignment: .leading, spacing: 6) {
+    Text("Why F-10 is here").font(.headline)
+    HStack { IDChip(id: "F-10"); Pill(text: "blocked", tint: "#e03131") }
+    Text("Implementing: issue #38 in-progress").font(.caption)
+    Text("Blocked by #41 (in-review)").font(.caption).foregroundStyle(.secondary)
+    Text("Next: review approved, then verified").font(.caption).foregroundStyle(.secondary)
+    Button("Open feature").buttonStyle(.borderedProminent)
+  }
+  .padding(10).frame(width: 240).id("E4")
+} terminal: {
+  AgentDock(tabs: ["Definition author · F-14", "Terminal"], lines: ["⏺ sdd-define F-14  drafting criteria", "⏺ sio change record 47 --kind additive --summary \"PDF export\"", "  waiting for definition-reviewer"])
+}

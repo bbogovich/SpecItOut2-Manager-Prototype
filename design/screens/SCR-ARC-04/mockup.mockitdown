@@ -1,0 +1,39 @@
+import SwiftUI
+import "sio/shell"
+@Screen(title: "Architect review", id: "SCR-ARC-04", device: .desktop, chrome: "none")
+
+SIOWindow(app: "ArchItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["Queue", "Review", "Architecture", "Watch"], view: "Review", role: "Architect", selection: "Inbox", inbox: 4) content: {
+  VStack(alignment: .leading, spacing: 8) {
+    HStack { Text("F-12 Call times per department").font(.title3); Pill(text: "architect review", tint: "#7048e8"); Spacer(); Button("Run review", systemImage: "play.fill") }
+    VStack(alignment: .leading, spacing: 4) {
+      Text("Impact on architecture and data model").font(.headline)
+      Row("M-CALL added", subtitle: "data model · CallTime, Department link")
+      Row("A-SCHED changed", subtitle: "component · adds notify-affected")
+    }
+    .id("E1")
+    VStack(alignment: .leading, spacing: 4) {
+      Text("Integrity checks").font(.headline)
+      Label("References resolve", systemImage: "checkmark.circle.fill")
+      Label("Layer rule: no UI-to-data call", systemImage: "exclamationmark.triangle.fill")
+    }
+    .id("E2")
+    VStack(alignment: .leading, spacing: 4) {
+      Text("Requirements mapped onto architecture").font(.headline)
+      Row("R-CAL-004 call time per department", subtitle: "→ M-CALL, A-SCHED")
+      Row("R-CAL-005 affected crew shown", subtitle: "→ A-SCHED")
+    }
+    .id("E3")
+    HStack { Button("Open in Architecture"); Spacer(); Button("Send feedback…"); Button("Approve requirements…").buttonStyle(.borderedProminent).id("E4") }
+    Spacer()
+  }
+  .padding(12)
+} inspector: {
+  VStack(alignment: .leading, spacing: 6) {
+    Text("Parent issue").font(.headline)
+    IDChip(id: "#61")
+    Text("3 requirement sub-issues").font(.caption)
+  }
+  .padding(10).frame(width: 260).id("E5")
+} terminal: {
+  AgentDock(tabs: ["architecture-reviewer · F-12"], lines: ["⏺ integrity: 1 warning (layer rule)"])
+}

@@ -1,0 +1,31 @@
+import SwiftUI
+import "sio/shell"
+@Screen(title: "Graduate wizard", id: "DLG-VIBE-02", device: .fit, chrome: "none")
+
+VStack(alignment: .leading, spacing: 10) {
+  HStack { Text("Graduate ShotList-Prototype").font(.title3); Spacer(); Text("Step 1 of 5 · Check").font(.caption).foregroundStyle(.secondary) }
+  VStack(alignment: .leading, spacing: 3) {
+    Label("Worktrees clean", systemImage: "checkmark.circle.fill")
+    Label("Documents check passes, no drafts or suspects", systemImage: "checkmark.circle.fill")
+    Label("Acceptance criteria and test cases present", systemImage: "checkmark.circle.fill")
+    Label("Design coverage: 2 screens have no mockup", systemImage: "exclamationmark.triangle.fill")
+    Label("No open questions", systemImage: "checkmark.circle.fill")
+    Label("Health is yellow, not red", systemImage: "checkmark.circle.fill")
+  }
+  .id("E1")
+  VStack(alignment: .leading, spacing: 4) {
+    Text("Known gaps").font(.headline)
+    TextField("Gap", text: "Two screens have no mockup; the export screen is drawn in the next project.")
+    Button("Add gap", systemImage: "plus")
+  }
+  .id("E2")
+  Text("Freezing stops the run, tags main, docs and issues as proto-v0.9.0, and makes the prototype read-only.").font(.caption).foregroundStyle(.secondary).id("E3")
+  Form {
+    TextField("Layout", text: "federated")
+    TextField("Projects", text: "ShotList (definition), ShotList-Design, ShotList-Spec, ShotList-macOS")
+  }
+  .id("E4")
+  Text("The prototype stays frozen and is never converted.").font(.caption)
+  HStack { Button("Cancel"); Spacer(); Button("Back"); Button("Graduate…").buttonStyle(.borderedProminent).id("E5") }
+}
+.padding(16).frame(width: 560)

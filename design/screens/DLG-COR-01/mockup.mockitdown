@@ -1,0 +1,31 @@
+import SwiftUI
+import "sio/shell"
+@Screen(title: "Diagnosis — BuildItOut", id: "DLG-COR-01", device: .fit, chrome: "none")
+
+VStack(alignment: .leading, spacing: 10) {
+  HStack { Text("Diagnose").font(.headline); IDChip(id: "#58") }
+  VStack(alignment: .leading, spacing: 4) {
+    Text("Layer at fault").font(.subheadline)
+    RadioGroup("Layer", selection: "code") {
+      RadioButton("Code: the specification is right and the code is wrong")
+      RadioButton("Specification: the requirement is wrong or missing")
+      RadioButton("Architecture")
+      RadioButton("Design")
+      RadioButton("Definition")
+    }
+  }.id("E1")
+  VStack(alignment: .leading, spacing: 4) {
+    HStack { Text("Analysis").font(.subheadline); Spacer(); Button("Suggest", systemImage: "sparkles") }
+    TextField("Analysis", text: "CallTimeGrid.rowFor(department:) drops a nil call time when the show is decoded; R-CAL-004 requires a call time to survive reopening.").frame(height: 64)
+  }.id("E2")
+  VStack(alignment: .leading, spacing: 4) {
+    Text("Requirements involved").font(.subheadline)
+    HStack { IDChip(id: "R-CAL-004"); IDChip(id: "TC-CAL-004.2"); Button("Add…") }
+  }.id("E3")
+  HStack {
+    Spacer()
+    Button("Cancel")
+    Button("Record diagnosis").buttonStyle(.borderedProminent).id("E4")
+  }
+}
+.padding(16).frame(width: 560)

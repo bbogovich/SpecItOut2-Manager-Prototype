@@ -1,0 +1,24 @@
+import SwiftUI
+import "sio/shell"
+@Screen(title: "Accept batch — BuildItOut", id: "DLG-IMPL-01", device: .fit, chrome: "none")
+
+VStack(alignment: .leading, spacing: 10) {
+  Text("Accept batch for F-12").font(.headline)
+  Text("Planning these issues puts them in the queue. It does not approve them.").font(.caption).foregroundStyle(.secondary)
+  VStack(alignment: .leading, spacing: 6) {
+    Checkbox("#40 Add call-time model · R-CAL-004 · high · wave 1", isOn: true)
+    Checkbox("#41 Add call-time grid · R-CAL-004, R-CAL-006 · high · wave 2 · after #40", isOn: true)
+    Checkbox("#57 Departments without a call time · R-CAL-007 · medium · wave 2", isOn: true)
+    Checkbox("#58 Export the call sheet to PDF · R-CAL-010 · medium · wave 3 · after #41", isOn: true)
+  }.id("E1")
+  VStack(alignment: .leading, spacing: 4) {
+    Text("queue-analyst: open questions").font(.subheadline)
+    Text("None. All four issues cite their requirements, and the dependencies form a chain without a cycle.").font(.callout)
+  }.padding(8).border(.separator).cornerRadius(6).id("E2")
+  HStack {
+    Spacer()
+    Button("Cancel")
+    Button("Accept batch").buttonStyle(.borderedProminent).id("E3")
+  }
+}
+.padding(16).frame(width: 560)

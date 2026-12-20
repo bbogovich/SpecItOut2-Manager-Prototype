@@ -1,0 +1,36 @@
+import SwiftUI
+import "sio/shell"
+@Screen(title: "Prompt view", id: "SCR-VIBE-02", device: .desktop, chrome: "none")
+
+SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Run", "Site", "Health"], view: "Prompt", role: "Prototyper", selection: "ShotList-Prototype", inbox: 1) content: {
+  VStack(alignment: .leading, spacing: 8) {
+    HStack { Text("Prompt").font(.title2); Spacer(); Button("Plan from a document…", systemImage: "doc.badge.plus"); Checkbox("Queue after each prompt") }
+    VStack(alignment: .leading, spacing: 4) {
+      Text("Last prompt · 14:20").font(.caption).foregroundStyle(.secondary)
+      Text("Let me sort the shot list by scene and add a drag handle to re-order shots.")
+      Text("Classified: feature · documents 0.8.0 → 0.9.0").font(.caption).foregroundStyle(.secondary)
+    }
+    .padding(8).border(.separator).cornerRadius(6).id("E1")
+    VStack(alignment: .leading, spacing: 6) {
+      Text("Created or changed by this prompt").font(.headline)
+      HStack(spacing: 6) { IDChip(id: "F-3"); IDChip(id: "UC-LIST-02"); IDChip(id: "SCR-LIST-01"); IDChip(id: "R-SHOT-004"); IDChip(id: "TC-12") }
+      Text("Issues filed at ready").font(.caption).foregroundStyle(.secondary)
+      HStack(spacing: 6) { IDChip(id: "#41"); IDChip(id: "#42") }
+    }
+    .padding(8).id("E2")
+    Text("No code was changed. Code changes only when an issue runs.").font(.caption).foregroundStyle(.secondary).id("E3")
+    Spacer()
+  }
+  .padding(12)
+} inspector: {
+  VStack(alignment: .leading, spacing: 6) {
+    Text("Selected").font(.headline)
+    IDChip(id: "#41")
+    Text("Sort shots by scene").font(.callout)
+    Text("Quotes the prompt, cites R-SHOT-004").font(.caption).foregroundStyle(.secondary)
+    Button("Open in Run").buttonStyle(.borderedProminent)
+  }
+  .padding(10).frame(width: 260).id("E4")
+} terminal: {
+  AgentDock(tabs: ["Chat · vibe-change", "Terminal"], lines: ["> Let me sort the shot list by scene and add a drag handle to re-order shots.", "⏺ classify: feature", "⏺ define F-3 · design UC-LIST-02, SCR-LIST-01 · specify R-SHOT-004 (TC-12)", "⏺ vio issues create … --label ready  → #41, #42", "Ask anything about the prototype, or describe a change…"])
+}

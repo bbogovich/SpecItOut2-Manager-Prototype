@@ -12,6 +12,7 @@ Every version, newest first, with every page it changed. Generated from `changes
 
 | Version | Date | Pages | Summary |
 |---|---|---|---|
+| 0.2.0 | 2026-12-19 | `ARCH` | Suite design: five focused apps over one core (SpecItOut in full; BuildItOut, VibeItOut, MockItOut, ArchItOut outlined), architecture, persona tutorials |
 | 0.1.0 | 2026-01-01 | `index.md`, `meta/change-history.md` | Initialized. |
 
 ## Revision history

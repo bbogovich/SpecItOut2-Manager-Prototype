@@ -1,0 +1,56 @@
+import SwiftUI
+import "sio/shell"
+@Screen(title: "Queue by work item — BuildItOut", id: "SCR-IMPL-01", device: .desktop, chrome: "none")
+
+SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["Queue", "Sessions", "Review", "Verify", "Bugs", "Ledger"], view: "Queue", role: "Developer", selection: "CallSheet-macOS") content: {
+  VStack(alignment: .leading, spacing: 8) {
+    HStack(spacing: 8) {
+      Text("Queue").font(.title2)
+      Spacer()
+      HStack(spacing: 6) {
+        Button("Add task", systemImage: "plus")
+        Button("Run next", systemImage: "play.fill")
+        Button("Start queue", systemImage: "forward.fill").buttonStyle(.borderedProminent)
+      }.id("E4")
+    }
+    HStack(spacing: 6) {
+      Image(systemName: "arrow.right.circle")
+      Text("Next: answer #57 on F-12, then run #41").font(.callout)
+    }.padding(6).border(.separator).cornerRadius(6).id("E6")
+    VStack(alignment: .leading, spacing: 6) {
+      HStack(spacing: 8) {
+        IDChip(id: "F-12"); Text("Call times per department").font(.headline)
+        Text("6 issues · 1 in-progress · 1 needs-clarification · 4 ready").font(.caption).foregroundStyle(.secondary)
+        Spacer()
+        Text("Next: answer #57").font(.caption)
+      }
+      List {
+        Row("#40 Add call-time model", subtitle: "R-CAL-004 · high · wave 1", detail: "done").id("E2")
+        Row("#41 Add call-time grid", subtitle: "R-CAL-004, R-CAL-006 · high · wave 2 · in-progress, session running", detail: "Open session").selected()
+        Row("#57 Departments without a call time", subtitle: "R-CAL-007 · medium · needs-clarification, entry failed (clarification)", detail: "Answer…")
+        Row("#58 Export the call sheet to PDF", subtitle: "R-CAL-010 · medium · ready, waits for #41", detail: "Wait for #41")
+      }
+    }.id("E1")
+    VStack(alignment: .leading, spacing: 6) {
+      HStack(spacing: 8) {
+        IDChip(id: "F-14"); Text("Crew availability calendar").font(.headline)
+        Spacer()
+        Button("Accept batch…").buttonStyle(.borderedProminent)
+      }
+      Text("Batch of 4 issues filed by queue-analyst, not accepted").font(.callout).padding(6).border(.separator).cornerRadius(6).id("E3")
+    }
+    VStack(alignment: .leading, spacing: 4) {
+      Text("Needs review").font(.headline)
+      HStack(spacing: 8) { Text("#61 Crew photo upload fails"); Pill(text: "triage", tint: "#868e96"); Spacer(); Button("Triage") }
+    }.id("E5")
+  }
+  .padding(12)
+} inspector: {
+  VStack(alignment: .leading, spacing: 6) {
+    Text("#41 Add call-time grid").font(.headline)
+    HStack { Pill(text: "in-progress", tint: "#1c7ed6"); Pill(text: "entry in-progress", tint: "#2f9e44") }
+    Text("Select a row to read the issue.").font(.caption).foregroundStyle(.secondary)
+  }.padding(10).frame(width: 300)
+} terminal: {
+  AgentDock(tabs: ["Implementer · #41", "Terminal"])
+}

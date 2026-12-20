@@ -1,0 +1,22 @@
+import SwiftUI
+import "sio/shell"
+@Screen(title: "Cost report — SpecItOut", id: "SCR-CST-01", device: .desktop, chrome: "none")
+
+SIOWindow(app: "SpecItOut", views: ["Define", "Specify", "Release", "Trace"], view: "Release", role: "Solo", selection: "Reports") content: {
+  VStack(alignment: .leading, spacing: 8) {
+    HStack { Text("Cost").font(.title2); Spacer(); Picker("By", selection: "requirement") { Text("requirement"); Text("issue"); Text("task"); Text("model"); Text("agent") }.pickerStyle(.segmented); Picker("Period", selection: "November") { Text("November"); Text("October") }; Button("Export CSV", systemImage: "square.and.arrow.up") }.id("E1")
+    Table {
+      TableRow { Text("Requirement").bold(); Text("Issues").bold(); Text("Tokens").bold(); Text("Price").bold() }
+      TableRow { IDChip(id: "R-CAL-004"); Text("3"); Text("1.2M"); Text("$14.80") }
+      TableRow { IDChip(id: "R-CAL-009"); Text("1"); Text("310k"); Text("$3.10") }
+      TableRow { Text("no requirement").foregroundStyle(.secondary); Text("2"); Text("96k"); Text("$0.90") }
+    }
+    .id("E2")
+    Text("Total 1.6M tokens · $18.80 · priced from ~/.claude/specitout.json").font(.caption).foregroundStyle(.secondary).id("E3")
+  }
+  .padding(12)
+} inspector: {
+  EmptyView()
+} terminal: {
+  AgentDock()
+}

@@ -1,0 +1,16 @@
+import SwiftUI
+@Screen(title: "New feature", id: "DLG-DEF-01", device: .fit, chrome: "none")
+
+VStack(alignment: .leading, spacing: 10) {
+  Text("New feature").font(.title3)
+  Text("CallSheet ▸ Definition 0.4.0").font(.caption).foregroundStyle(.secondary)
+  Form {
+    TextField("Title", text: "Export a call sheet as PDF").id("E1")
+    TextEditor(text: "People who cannot open the app need the sheet as a file. They should get one page per day, readable on a phone.").frame(height: 110).id("E2").ref("F-DEF-1.AC1")
+    Picker("Priority", selection: "Medium") { Text("High"); Text("Medium"); Text("Low") }.id("E3")
+    Picker("Personas", selection: "Production coordinator") { Text("Production coordinator"); Text("Crew member") }.id("E4")
+  }
+  Text("An agent drafts criteria, use cases and personas from the brief. Nothing is approved until you decide it.").font(.caption).foregroundStyle(.secondary)
+  HStack { Spacer(); Button("Cancel"); Button("File feature").buttonStyle(.borderedProminent).id("E5") }
+}
+.padding(16).frame(width: 520)

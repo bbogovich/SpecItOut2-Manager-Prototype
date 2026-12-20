@@ -1,0 +1,42 @@
+import SwiftUI
+import "sio/shell"
+@Screen(title: "Sidebar", id: "SCR-SHELL-02", device: .fit, chrome: "none")
+
+HStack(alignment: .top, spacing: 24) {
+VStack(alignment: .leading, spacing: 10) {
+  Label("Inbox", systemImage: "tray").badge(3).id("E1")
+  Label("Activity", systemImage: "bell").badge(4).id("E2")
+  VStack(alignment: .leading, spacing: 4) {
+    Text("PRODUCTS").font(.caption).foregroundStyle(.secondary)
+    Label("CallSheet", systemImage: "shippingbox")
+    Label("  Definition 0.4.0", systemImage: "doc.text").badge(1)
+    Label("  Design 0.3.1", systemImage: "square.on.square")
+    Label("  Specification 1.2.0", systemImage: "list.bullet.rectangle")
+    Label("  CallSheet-macOS · pin 1.2.0", systemImage: "hammer").badge(2)
+  }.id("E3")
+  VStack(alignment: .leading, spacing: 4) {
+    Text("PROTOTYPES").font(.caption).foregroundStyle(.secondary)
+    Label("ShotList-Prototype", systemImage: "bolt.horizontal").badge(1)
+    Label("RunOfShow-Prototype", systemImage: "bolt.horizontal")
+  }.id("E4")
+  VStack(alignment: .leading, spacing: 4) {
+    Text("AGENTS").font(.caption).foregroundStyle(.secondary)
+    SessionRow(name: "Implementer · working", task: "#41", state: "working")
+    SessionRow(name: "Run · waiting for you", task: "needs answer", state: "waiting")
+    SessionRow(name: "Reviewer · idle", task: "", state: "idle")
+  }.id("E5")
+  VStack(alignment: .leading, spacing: 4) {
+    Text("LIBRARY").font(.caption).foregroundStyle(.secondary)
+    Label("Docs", systemImage: "book")
+    Label("Vault", systemImage: "lightbulb")
+    Label("Reports", systemImage: "chart.bar")
+  }.id("E6")
+}
+.padding(12).frame(width: 260)
+VStack(alignment: .leading, spacing: 10) {
+  Text("In BuildItOut the same sidebar dims what the app does not work on").font(.caption).foregroundStyle(.secondary)
+  Label("CallSheet-macOS", systemImage: "hammer").badge(2)
+  Label("ShotList-Prototype · Open in VibeItOut", systemImage: "bolt.horizontal").foregroundStyle(.secondary)
+}
+.padding(12).frame(width: 300)
+}

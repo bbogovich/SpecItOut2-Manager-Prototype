@@ -1,0 +1,33 @@
+import SwiftUI
+import "sio/shell"
+@Screen(title: "Inbox — SpecItOut", id: "SCR-SHELL-06", device: .desktop, chrome: "none")
+
+SIOWindow(app: "SpecItOut", views: ["Define", "Specify", "Release", "Trace"], view: "Define", role: "Product Owner", selection: "Inbox", context: "CallSheet") content: {
+  VStack(alignment: .leading, spacing: 8) {
+    HStack { Text("Waiting on you as Product Owner").font(.title2); Text("3 decisions").font(.callout).foregroundStyle(.secondary); Spacer(); Button("All my roles", systemImage: "chevron.up.down") }.id("E1")
+    Text("Ran while you were away: 3 sessions, 11 checks passed, 2 decisions now wait").font(.caption).padding(6).border(.separator).cornerRadius(6).id("E4")
+    List {
+      Section("CallSheet definition") {
+        Row("Approve · F-12 Call times per department", subtitle: "feature · waiting 2 days · chain of 2", detail: "SpecItOut").selected()
+        Row("Approve · F-12.CR-1 Rounding rule", subtitle: "change request · waiting 5 h", detail: "SpecItOut")
+      }
+      Section("CallSheet-macOS") {
+        Row("Answer · #57 Which time zone for call times?", subtitle: "needs-clarification · waiting 3 h", detail: "BuildItOut")
+      }.id("E3")
+    }
+    .id("E2")
+    .ref("F-NAV-1.AC1")
+  }
+  .padding(12)
+} inspector: {
+  VStack(alignment: .leading, spacing: 8) {
+    Text("Evidence").font(.headline)
+    HStack { IDChip(id: "F-12"); Pill(text: "ready", tint: "#f08c00") }
+    Text("Definition review: 4 checks passed. Approving makes F-12 defined and raises 2 suspects on designs.").font(.caption)
+    Button("Diff against 0.4.0  ⌘D")
+    Button("Decide…  ⌘↩").buttonStyle(.borderedProminent).id("E6")
+  }
+  .padding(10).frame(width: 300).id("E5")
+} terminal: {
+  AgentDock(tabs: ["Definition-author · F-14", "Terminal"], lines: ["⏺ Reading feature F-14", "  ✓ 3 requirements drafted"])
+}

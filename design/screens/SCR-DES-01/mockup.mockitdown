@@ -1,0 +1,43 @@
+import SwiftUI
+import "sio/shell"
+@Screen(title: "Feature design workspace", id: "SCR-DES-01", device: .desktop, chrome: "none")
+
+SIOWindow(app: "MockItOut", context: "CallSheet ▸ Design", views: ["Features", "Canvas", "Compare", "Components"], view: "Features", role: "UX Designer", selection: "Inbox", inbox: 2) content: {
+  HStack(alignment: .top, spacing: 12) {
+    VStack(alignment: .leading, spacing: 6) {
+      Text("Features").font(.headline)
+      List {
+        Row("F-12 Call times per department", subtitle: "2 designs · 1 pending").selected()
+        Row("F-14 Crew availability", subtitle: "1 design · suspect")
+        Row("F-15 Shot list import", subtitle: "no design yet")
+      }
+    }
+    .frame(width: 260).id("E1")
+    VStack(alignment: .leading, spacing: 8) {
+      HStack { Text("F-12 Call times per department").font(.title3); Spacer(); Button("New design…", systemImage: "plus") }
+      Text("Acceptance criteria").font(.caption).foregroundStyle(.secondary)
+      Text("AC1 A call time can be set for each department · AC2 Changing one shows who is affected").font(.callout).id("E2")
+      Text("Designs").font(.headline)
+      List {
+        Row("SCR-CALL-01 Call time editor", subtitle: "approved · 0.3.1")
+        Row("SCR-CALL-02 Department list", subtitle: "draft by you · compare").selected()
+      }
+      .id("E3")
+      Text("Pending design issues").font(.headline)
+      Row("#57 Show affected crew when a call time changes", subtitle: "ready · ux-designer agent")
+        .id("E4")
+    }
+  }
+  .padding(12)
+} inspector: {
+  VStack(alignment: .leading, spacing: 6) {
+    Text("SCR-CALL-02").font(.headline)
+    Pill(text: "draft", tint: "#f08c00")
+    Text("Open in Canvas, Prompt or Source").font(.caption)
+    Button("Open on the canvas").buttonStyle(.borderedProminent)
+    Button("Compare with current")
+  }
+  .padding(10).frame(width: 260).id("E5")
+} terminal: {
+  AgentDock(tabs: ["ux-designer · #57", "Terminal"], lines: ["⏺ drafting SCR-CALL-02 from #57", "⏺ mockitdown check → 0 errors"])
+}

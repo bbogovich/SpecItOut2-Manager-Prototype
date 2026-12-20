@@ -1,0 +1,1 @@
+Starting work with an agent is a short, safe sequence: choose the item, check the folder and the plugin, write the instruction to a file, start, tell the agent to read it. The person is never asked to time keystrokes and never has their prompt answered for them.

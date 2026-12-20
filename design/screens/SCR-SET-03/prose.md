@@ -1,0 +1,1 @@
+The settings window of the whole suite. The Agents and models tab is drawn: hosts, the folder in which each project's sessions start and whether the agent CLI trusts it, models per agent, and delegation. The other tabs follow the same row pattern.

@@ -1,0 +1,47 @@
+import SwiftUI
+import "sio/shell"
+@Screen(title: "Documentation site viewer — SpecItOut", id: "SCR-DOC-01", device: .desktop, chrome: "none")
+
+SIOWindow(app: "SpecItOut", views: ["Define", "Specify", "Release", "Trace"], view: "Specify", role: "Spec Maintainer", selection: "Docs") content: {
+  VStack(alignment: .leading, spacing: 0) {
+    HStack(spacing: 8) {
+      Picker("Tier", selection: "Specification") { Text("Definition"); Text("Design"); Text("Specification"); Text("Implementation") }.pickerStyle(.segmented)
+      Picker("Version", selection: "Current") { Text("Current"); Text("1.2.0"); Text("1.1.0") }
+      Spacer()
+      Toggle("Changes since 1.1.0", isOn: true)
+      Toggle("Annotate", isOn: true)
+    }
+    .padding(8).id("E1")
+    Divider()
+    HStack(alignment: .top, spacing: 0) {
+      VStack(alignment: .leading, spacing: 4) {
+        Text("Pages").font(.caption).foregroundStyle(.secondary)
+        Label("Overview", systemImage: "doc.text")
+        HStack { Label("Call times", systemImage: "doc.text"); Circle().fill("#2f9e44").frame(width: 7, height: 7) }
+        Label("Departments", systemImage: "doc.text")
+        Label("Export", systemImage: "doc.text")
+      }
+      .padding(8).frame(width: 150).id("E2")
+      VStack(alignment: .leading, spacing: 8) {
+        Text("Call times").font(.title2)
+        Text("A call time is the hour a department must be on set. It is entered per department and per shooting day.").padding(6).background("#e6fcf5").id("E3")
+        Text("Changing a call time notifies every member of the department within one minute.").padding(6).background("#fff4e0").border("#f08c00").id("E4")
+        Text("The grid shows one row per department.")
+      }
+      .padding(12).frame(maxWidth: .infinity)
+      VStack(alignment: .leading, spacing: 6) {
+        Text("Annotations (3)").font(.headline)
+        Row("Notify within one minute — how?", subtitle: "clarification · draft")
+        Row("Add late-call rule", subtitle: "change request · draft").selected()
+        Row("Typo in grid text", subtitle: "stale · text changed")
+        Button("File…", systemImage: "paperplane").buttonStyle(.borderedProminent)
+      }
+      .padding(8).frame(width: 240).id("E5")
+    }
+    .frame(maxHeight: .infinity)
+  }
+} inspector: {
+  EmptyView()
+} terminal: {
+  AgentDock(tabs: ["Spec author · F-14"], lines: ["⏺ Waiting for a request from the viewer"])
+}

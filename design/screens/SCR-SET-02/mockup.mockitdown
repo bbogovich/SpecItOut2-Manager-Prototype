@@ -1,0 +1,62 @@
+import SwiftUI
+import "sio/shell"
+@Screen(title: "Workspace manager", id: "SCR-SET-02", device: .fit, chrome: "none")
+
+struct ProjRow: View {
+  var name: String
+  var kind: String
+  var tint: String = "#1c7ed6"
+  var plugin: String = "specitout ✓"
+  var flag: String = ""
+  var body: some View {
+    HStack(spacing: 8) {
+      Label(name, systemImage: kind == "prototype" ? "bolt.horizontal" : "folder")
+      Spacer()
+      Pill(text: kind, tint: tint)
+      Text(plugin).font(.caption).foregroundStyle(.secondary).frame(width: 110)
+      if flag != "" { Button(flag).foregroundStyle("#e03131") } else { Text("").frame(width: 90) }
+    }
+    .padding(.vertical, 3)
+  }
+}
+
+HStack(alignment: .top, spacing: 0) {
+  VStack(alignment: .leading, spacing: 8) {
+    Text("Workspaces").font(.headline)
+    List(selection: "CallSheet") {
+      Label("CallSheet", systemImage: "square.stack").badge(5)
+      Label("Side projects", systemImage: "square.stack").badge(2)
+    }
+    .id("E1")
+    .ref("F-SET-2.AC1")
+    HStack { Button("New workspace…", systemImage: "plus").id("E3"); Spacer(); Button("Close") }
+  }
+  .padding(12).frame(width: 240)
+  Divider()
+  VStack(alignment: .leading, spacing: 8) {
+    HStack {
+      Text("CallSheet").font(.title3)
+      Text("~/Projects/CallSheet · opened by SpecItOut, BuildItOut, MockItOut").font(.caption).foregroundStyle(.secondary)
+      Spacer()
+      Button("Add projects…", systemImage: "folder.badge.plus").id("E4")
+      Button("Initialize…", systemImage: "wand.and.stars")
+    }
+    List {
+      ProjRow(name: "CallSheet-Definition", kind: "definition")
+      ProjRow(name: "CallSheet-Spec", kind: "specification")
+      ProjRow(name: "CallSheet-macOS", kind: "implementation", tint: "#0c8599").selected()
+      ProjRow(name: "ShotList-Prototype", kind: "prototype", tint: "#7048e8", plugin: "vibeitout ✓")
+      ProjRow(name: "RunOfShow-Prototype", kind: "prototype", tint: "#7048e8", plugin: "specitout ✗", flag: "Fix plugin…")
+    }
+    .id("E2")
+    .ref("F-SET-2.AC4")
+    HStack {
+      Text("CallSheet-macOS · pin: CallSheet-Spec 1.2.0 · forge: github ana-films/CallSheet-macOS").font(.caption).foregroundStyle(.secondary)
+      Spacer()
+      Button("Project settings…")
+      Button("Remove from workspace").id("E5")
+    }
+  }
+  .padding(12).frame(width: 640)
+}
+.frame(width: 900)

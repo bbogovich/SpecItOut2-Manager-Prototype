@@ -1,0 +1,1 @@
+The dock is where an agent is worked with. It holds one tab per session of the workspace, so a session started in one app can be picked up in another. It replaces the single terminal drawer of the first design.

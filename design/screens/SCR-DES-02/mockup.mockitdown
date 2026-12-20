@@ -1,0 +1,39 @@
+import SwiftUI
+import "sio/shell"
+@Screen(title: "Revision compare", id: "SCR-DES-02", device: .desktop, chrome: "none")
+
+SIOWindow(app: "MockItOut", context: "CallSheet ▸ Design", views: ["Features", "Canvas", "Compare", "Components"], view: "Compare", role: "UX Designer", selection: "Inbox", inbox: 2) content: {
+  VStack(alignment: .leading, spacing: 8) {
+    HStack(spacing: 8) {
+      Text("SCR-CALL-02 Department list").font(.title3)
+      Pill(text: "revision 2", tint: "#7048e8")
+      Spacer()
+      Picker("Mode", selection: "Side by side") { Text("Side by side"); Text("Overlay"); Text("Text difference") }.pickerStyle(.segmented).id("E1")
+    }
+    HStack(alignment: .top, spacing: 12) {
+      VStack(alignment: .leading, spacing: 4) {
+        Text("Current 0.3.1").font(.caption).foregroundStyle(.secondary)
+        List { Row("Camera · 06:30"); Row("Grip · 07:00") }
+      }
+      VStack(alignment: .leading, spacing: 4) {
+        Text("Proposed").font(.caption).foregroundStyle(.secondary)
+        List { Row("Camera · 06:30").selected(); Row("Grip · 07:00"); Row("Affected crew: 6", subtitle: "new element").background("#d3f9d8") }
+      }
+    }
+    .id("E2")
+    Pill(text: "Base moved: current is now 0.3.2. Showing three-way.", tint: "#f08c00").id("E3")
+    HStack { Button("Comment"); Spacer(); Button("Submit change").buttonStyle(.borderedProminent).id("E4") }
+    Spacer()
+  }
+  .padding(12)
+} inspector: {
+  VStack(alignment: .leading, spacing: 6) {
+    Text("Changes").font(.headline)
+    Text("1 added · 0 removed · 0 moved").font(.caption)
+    Text("Revisions").font(.headline)
+    Row("Revision 2", subtitle: "from the agent"); Row("Revision 1", subtitle: "you")
+  }
+  .padding(10).frame(width: 260).id("E5")
+} terminal: {
+  AgentDock(tabs: ["ux-designer · #57"], lines: ["⏺ posted revision 2 to #57"])
+}

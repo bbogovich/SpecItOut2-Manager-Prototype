@@ -1,0 +1,63 @@
+import SwiftUI
+import "sio/shell"
+@Screen(title: "Welcome and setup checklist", id: "SCR-SET-01", device: .fit, chrome: "none")
+
+struct PrereqRow: View {
+  var name: String
+  var detail: String
+  var state: String
+  var tint: String = "#2f9e44"
+  var fix: String = ""
+  var body: some View {
+    HStack(spacing: 10) {
+      Circle().fill(tint).frame(width: 10, height: 10)
+      VStack(alignment: .leading, spacing: 1) {
+        Text(name).font(.callout)
+        Text(detail).font(.caption).foregroundStyle(.secondary)
+      }
+      Spacer()
+      Pill(text: state, tint: tint)
+      if fix != "" { Button(fix) }
+    }
+    .padding(.vertical, 4)
+  }
+}
+
+VStack(alignment: .leading, spacing: 12) {
+  HStack(spacing: 10) {
+    Icon("shippingbox").font(.largeTitle)
+    VStack(alignment: .leading, spacing: 2) {
+      Text("Welcome to SpecItOut").font(.title2)
+      Text("The suite needs these tools on this Mac. Fix what is missing, then continue.").font(.callout).foregroundStyle(.secondary)
+    }
+  }
+  List {
+    PrereqRow(name: "git 2.45", detail: "Repositories, branches and worktrees", state: "ok")
+    PrereqRow(name: "Claude Code 2.4", detail: "The agent CLI that runs agent sessions", state: "ok")
+    PrereqRow(name: "python 3.12", detail: "The plugin clients run on it", state: "ok")
+    PrereqRow(name: "SpecItOut plugin 1.39", detail: "sio, sio-docs, sio-cost, sio-delegate, sio-policy", state: "ok")
+    PrereqRow(name: "SIO-Vault plugin", detail: "sio-vault: the knowledge vault", state: "missing", tint: "#e03131", fix: "Fix…")
+    PrereqRow(name: "VibeItOut plugin 0.8", detail: "vio, vio-docs: prototypes", state: "outdated", tint: "#f08c00", fix: "Fix…")
+    PrereqRow(name: "Vault", detail: "~/.claude/specitout.json names no vault", state: "not set", tint: "#f08c00", fix: "Fix…")
+    PrereqRow(name: "Plugin scope", detail: "No plugin is enabled at user level", state: "ok")
+  }
+  .frame(height: 300)
+  .id("E1")
+  .ref("F-SET-1.AC1")
+  VStack(alignment: .leading, spacing: 4) {
+    Text("Fix SIO-Vault plugin").font(.headline)
+    CodeBlock("claude plugin install sio-vault@specitout-plugins")
+    HStack { Text("Runs on this Mac, in ~/.specitout. Nothing runs until you click Run.").font(.caption).foregroundStyle(.secondary); Spacer(); Button("Cancel"); Button("Run").buttonStyle(.borderedProminent) }
+  }
+  .padding(8).border(.separator).cornerRadius(6)
+  .id("E2")
+  .ref("F-SET-1.AC2")
+  HStack {
+    Button("Check again", systemImage: "arrow.clockwise").id("E3")
+    Text("5 of 8 ok · vault functions are unavailable until the vault is set").font(.caption).foregroundStyle(.secondary)
+    Spacer()
+    Button("Continue").buttonStyle(.borderedProminent).id("E4")
+  }
+}
+.padding(16)
+.frame(width: 720)

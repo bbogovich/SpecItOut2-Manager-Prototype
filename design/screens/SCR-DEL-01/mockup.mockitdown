@@ -1,0 +1,35 @@
+import SwiftUI
+import "sio/shell"
+@Screen(title: "Acceptance items — SpecItOut", id: "SCR-DEL-01", device: .desktop, chrome: "none")
+
+SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["Define", "Specify", "Release", "Trace"], view: "Release", role: "Product Owner", selection: "  CallSheet-macOS", inbox: 3) content: {
+  VStack(alignment: .leading, spacing: 8) {
+    HStack(spacing: 8) {
+      Text("Accept F-10 · Share a sheet by link").font(.title2)
+      Pill(text: "3 of 5 passed", tint: "#f08c00")
+      Spacer()
+      Button("Accept work item…").buttonStyle(.borderedProminent).disabled(true).id("E1").ref("F-DEL-1.AC3")
+    }
+    List {
+      Row("TC-A1  Create a link for a sheet", subtitle: "F-10.AC1", detail: "passed")
+      Row("TC-A2  Open the link without an account", subtitle: "F-10.AC2", detail: "passed")
+      Row("TC-A3  Revoke a link", subtitle: "F-10.AC3", detail: "failed · bug #58").selected()
+      Row("TC-A4  Link expires after seven days", subtitle: "F-10.AC4", detail: "open")
+      Row("TC-A5  A link shows the latest sheet", subtitle: "F-10.AC5", detail: "waived: ben")
+    }.id("E2").ref("F-DEL-1.AC1")
+  }
+  .padding(12)
+} inspector: {
+  VStack(alignment: .leading, spacing: 6) {
+    Text("TC-A3 Revoke a link").font(.headline)
+    HStack { IDChip(id: "F-10.AC3"); IDChip(id: "bug #58") }
+    Text("1. Create a link. 2. Revoke it. 3. Open the old link.").font(.caption)
+    Text("Expected: the page says the link is no longer valid.").font(.caption)
+    Text("Observed: the sheet still opens.").font(.caption).foregroundStyle("#e03131")
+    HStack { Button("Pass"); Button("Fail"); Button("Waive…") }.id("E3")
+    Button("Open build and run").buttonStyle(.borderedProminent).id("E4")
+  }
+  .padding(10).frame(width: 290)
+} terminal: {
+  AgentDock(tabs: ["Terminal"], lines: ["⏺ sio items status --work-item F-10", "  3 of 5 passed · 1 failed · 1 open"])
+}
