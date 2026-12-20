@@ -1,0 +1,79 @@
+{
+  "project": "SpecItOut-Prototype",
+  "kind": "prototype",
+  "forge": "none",
+  "docs": {
+    "branch": "docs",
+    "worktree": "../SpecItOut-Prototype.docs",
+    "tiers": [
+      "definition",
+      "design",
+      "specification",
+      "implementation"
+    ]
+  },
+  "tiers": {
+    "definition": {
+      "repository": "../SpecItOut-Prototype.docs",
+      "source": "definition/",
+      "version": "definition/VERSION",
+      "docs": "docs/",
+      "docsPrefix": "definition/"
+    },
+    "design": {
+      "repository": "../SpecItOut-Prototype.docs",
+      "source": "design/",
+      "version": "design/VERSION",
+      "docs": "docs/",
+      "docsPrefix": "design/"
+    },
+    "specification": {
+      "repository": "../SpecItOut-Prototype.docs",
+      "source": "specification/",
+      "version": "specification/VERSION",
+      "docs": "docs/",
+      "docsPrefix": "specification/"
+    },
+    "implementation": {
+      "repository": "."
+    }
+  },
+  "spec": "../SpecItOut-Prototype.docs/docs/specification",
+  "review": {
+    "preset": "prototype"
+  },
+  "health": {
+    "audit_every": 10,
+    "thresholds": "defaults"
+  },
+  "labels": [
+    {
+      "name": "refactor",
+      "description": "Behaviour-preserving change, usually filed by an auditor"
+    }
+  ],
+  "implementation": {
+    "kind": "app",
+    "language": "swift",
+    "platforms": [
+      "macos"
+    ],
+    "framework": "swiftui",
+    "targets": [
+      "desktop"
+    ],
+    "dependencies": [],
+    "template": "macos-swiftui-app",
+    "profiles": [
+      "impl-common",
+      "impl-app",
+      "impl-macos"
+    ],
+    "build": "swift build",
+    "test": "swift test",
+    "site": {
+      "branch": "docs",
+      "worktree": "../SpecItOut-Prototype.docs"
+    }
+  }
+}

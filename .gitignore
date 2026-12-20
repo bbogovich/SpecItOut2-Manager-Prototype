@@ -26,3 +26,4 @@ Logs/
 # Local secrets and environment
 *.xcconfig.local
 .env
+.specitout/run.json
