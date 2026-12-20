@@ -1,7 +1,7 @@
 {
   "project": "SpecItOut-Prototype",
   "kind": "prototype",
-  "forge": "none",
+  "forge": "github",
   "docs": {
     "branch": "docs",
     "worktree": "../SpecItOut-Prototype.docs",
@@ -75,5 +75,7 @@
       "branch": "docs",
       "worktree": "../SpecItOut-Prototype.docs"
     }
-  }
+  },
+  "owner": "bbogovich",
+  "repo": "SpecItOut2-Manager-Prototype"
 }
