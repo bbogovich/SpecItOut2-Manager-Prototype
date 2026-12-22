@@ -5,19 +5,19 @@ import "sio/shell"
 VStack(alignment: .leading, spacing: 10) {
   HStack { Text("New change request").font(.title3); Spacer(); IDChip(id: "F-12") }
   Text("Call times per department · defined at 0.4.0").font(.caption).foregroundStyle(.secondary)
-  SegmentedControl(items: ["Additive", "Revision"], selected: "Revision").id("E1")
+  SegmentedControl(items: ["Additive", "Revision"], selected: "Revision").id("E1").callout(1, alignment: .topTrailing)
   Text("Supersedes").font(.headline)
   VStack(alignment: .leading, spacing: 4) {
     Checkbox("F-12.AC1  A sheet shows a call time per shoot day.", isOn: false)
     Checkbox("F-12.AC2  A call time is set per sheet.", isOn: true)
     Checkbox("F-12.AC3  A call time can be copied to the next day.", isOn: false)
-  }.id("E2").ref("F-DEF-1.AC2")
+  }.id("E2").callout(2, alignment: .topTrailing).ref("F-DEF-1.AC2")
   Form {
-    TextField("Summary", text: "Call times are set per department").id("E3")
-    TextEditor(text: "Crews start at different times; one time per sheet means the sheet is wrong for most people.").frame(height: 60).id("E4")
+    TextField("Summary", text: "Call times are set per department").id("E3").callout(3, alignment: .topTrailing)
+    TextEditor(text: "Crews start at different times; one time per sheet means the sheet is wrong for most people.").frame(height: 60).id("E4").callout(4, alignment: .topTrailing)
     Picker("Priority", selection: "High") { Text("High"); Text("Medium") }
   }
   Text("A revision must name what it supersedes.").font(.caption).foregroundStyle(.secondary)
-  HStack { Spacer(); Button("Cancel"); Button("File change request").buttonStyle(.borderedProminent).id("E5") }
+  HStack { Spacer(); Button("Cancel"); Button("File change request").buttonStyle(.borderedProminent).id("E5").callout(5, alignment: .top) }
 }
 .padding(16).frame(width: 560)

@@ -113,7 +113,7 @@ struct SIOWindow: View {
         .frame(maxHeight: .infinity)
         if dock {
           Divider()
-          VStack(alignment: .leading, spacing: 0) { terminal }.frame(height: 170).id(numbered ? "E7" : "dock")
+          VStack(alignment: .leading, spacing: 0) { terminal }.frame(maxWidth: .infinity).frame(height: 170).id(numbered ? "E7" : "dock")
           if numbered { Callout(7) }
         }
       }
@@ -122,15 +122,33 @@ struct SIOWindow: View {
   }
 }
 
-// A terminal tab strip and a few lines of an agent session, for the dock.
+// The agent dock: one tab per session, then that session's terminal embedded in the window (SwiftTerm):
+// dark, monospaced and flush with the dock, as in the SpecItOut app; never a separate window.
 struct AgentDock: View {
   var tabs: [String] = ["Implementer · #41", "Terminal"]
   var lines: [String] = ["⏺ Running tests: swift test --filter IssueQueueTests", "  ✓ 14 passed", "⏺ vio commit 41 --summary …"]
   var body: some View {
-    VStack(alignment: .leading, spacing: 4) {
-      HStack(spacing: 8) { ForEach(tabs) { t in Text(t).font(.caption).padding(.horizontal, 8).border(.separator).cornerRadius(5) }; Spacer(); Text("⌃`").font(.caption).foregroundStyle(.secondary) }
-      Terminal(lines: lines)
+    VStack(alignment: .leading, spacing: 0) {
+      HStack(spacing: 2) {
+        ForEach(tabs) { t in Text(t).font(.caption).padding(.horizontal, 10).padding(.vertical, 4) }
+        Spacer()
+        Text("⌃`").font(.caption).foregroundStyle(.secondary).padding(.horizontal, 8)
+      }
+      TerminalPane(lines: lines)
     }
-    .padding(6)
+    .frame(maxWidth: .infinity, maxHeight: .infinity)
+  }
+}
+
+// A terminal embedded in a window (SwiftTerm): dark, monospaced lines, flush with its container.
+// Use it for any agent session, log or command output; the pack's Terminal draws a whole Terminal.app window.
+struct TerminalPane: View {
+  var lines: [String] = []
+  var body: some View {
+    VStack(alignment: .leading, spacing: 2) {
+      ForEach(lines) { l in Text(l).font(.caption).monospaced().foregroundStyle("#d4d4d4") }
+      Spacer()
+    }
+    .padding(8).frame(maxWidth: .infinity, minHeight: 72, maxHeight: .infinity, alignment: .topLeading).background("#1e1e1e").cornerRadius(4)
   }
 }

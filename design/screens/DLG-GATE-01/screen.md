@@ -2,8 +2,8 @@
 id: DLG-GATE-01
 title: Gate decision
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 3
 maturity: draft
 area: GATE
 kind: Sheet
@@ -12,8 +12,9 @@ satisfies: [F-GEN-1.AC1, F-GEN-1.AC2, F-GEN-1.AC5, F-NAV-1.AC2, F-NAV-1.AC5]
 uses: [PAT-1, PAT-9]
 used_by: every gate of every app
 source: [SRC-2#DLG-GATE-01, SRC-2#UXR-GEN-005]
-hash: 0a0edf98a647
+hash: ba7124bf6193
 pins: [definition@0.2.0]
+refs: [DLG-CMN-04, F-12, FL-GATE-01, UC-GATE-01, UC-NAV-02, UC-NAV-08, UXR-GEN-018]
 ---
 
 E1: Gate header | the gate's name (Define, Design, Specification change set, Review, Acceptance, Release, Waive…), the item's ID chip and title, and its author (agent or person) | read-only

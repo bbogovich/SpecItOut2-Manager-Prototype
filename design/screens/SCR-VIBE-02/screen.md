@@ -2,8 +2,8 @@
 id: SCR-VIBE-02
 title: Prompt view
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 2
 maturity: draft
 area: VIBE
 kind: View
@@ -11,8 +11,9 @@ serves: [F-VIBE-2]
 satisfies: [F-VIBE-2.AC1, F-VIBE-2.AC2, F-VIBE-2.AC3, F-VIBE-2.AC4, F-VIBE-2.AC5, F-VIBE-2.AC6]
 uses: [APP-3, PAT-2, PAT-6]
 source: [SRC-4#16]
-hash: 87ef432b1c21
+hash: ea272b5a2f67
 pins: [definition@0.2.0]
+refs: [DLG-VIBE-03, R-SHOT-004, SCR-SESS-01, UC-VIBE-03, UXR-VIBE-001, UXR-VIBE-002]
 ---
 
 E1: Last prompt | the prompt, its classification and the documents version before and after | read-only; Show full transcript opens the dock tab

@@ -2,8 +2,8 @@
 id: DLG-IMPL-01
 title: Accept batch
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 3
 maturity: draft
 area: IMPL
 kind: Sheet
@@ -12,8 +12,9 @@ satisfies: [F-IMPL-1.AC3, F-IMPL-1.AC4]
 uses: [PAT-1, APP-2]
 source: [SRC-2#DLG-IMPL-01]
 over: SCR-IMPL-01
-hash: 70c7c3ccfe56
+hash: 7a9101a71e3b
 pins: [definition@0.2.0]
+refs: [F-12, SCR-IMPL-01]
 ---
 
 E1: Batch issues | the issues of the batch with requirement, priority, dependencies and wave | each can be ticked or unticked; an issue's title opens its detail

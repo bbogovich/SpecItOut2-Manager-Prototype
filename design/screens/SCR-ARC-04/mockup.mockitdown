@@ -1,6 +1,6 @@
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Architect review", id: "SCR-ARC-04", device: .desktop, chrome: "none")
+@Screen(title: "Architect review", id: "SCR-ARC-04", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "ArchItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["Queue", "Review", "Architecture", "Watch"], view: "Review", role: "Architect", selection: "Inbox", inbox: 4) content: {
   VStack(alignment: .leading, spacing: 8) {
@@ -10,20 +10,20 @@ SIOWindow(app: "ArchItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["Qu
       Row("M-CALL added", subtitle: "data model · CallTime, Department link")
       Row("A-SCHED changed", subtitle: "component · adds notify-affected")
     }
-    .id("E1")
+    .id("E1").callout(1, alignment: .topTrailing)
     VStack(alignment: .leading, spacing: 4) {
       Text("Integrity checks").font(.headline)
       Label("References resolve", systemImage: "checkmark.circle.fill")
       Label("Layer rule: no UI-to-data call", systemImage: "exclamationmark.triangle.fill")
     }
-    .id("E2")
+    .id("E2").callout(2, alignment: .topTrailing)
     VStack(alignment: .leading, spacing: 4) {
       Text("Requirements mapped onto architecture").font(.headline)
       Row("R-CAL-004 call time per department", subtitle: "→ M-CALL, A-SCHED")
       Row("R-CAL-005 affected crew shown", subtitle: "→ A-SCHED")
     }
-    .id("E3")
-    HStack { Button("Open in Architecture"); Spacer(); Button("Send feedback…"); Button("Approve requirements…").buttonStyle(.borderedProminent).id("E4") }
+    .id("E3").callout(3, alignment: .topTrailing)
+    HStack { Button("Open in Architecture"); Spacer(); Button("Send feedback…"); Button("Approve requirements…").buttonStyle(.borderedProminent).id("E4").callout(4, alignment: .top) }
     Spacer()
   }
   .padding(12)
@@ -33,7 +33,7 @@ SIOWindow(app: "ArchItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["Qu
     IDChip(id: "#61")
     Text("3 requirement sub-issues").font(.caption)
   }
-  .padding(10).frame(width: 260).id("E5")
+  .padding(10).frame(width: 260).id("E5").callout(5, alignment: .topTrailing)
 } terminal: {
   AgentDock(tabs: ["architecture-reviewer · F-12"], lines: ["⏺ integrity: 1 warning (layer rule)"])
 }

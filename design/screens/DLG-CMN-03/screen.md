@@ -2,8 +2,8 @@
 id: DLG-CMN-03
 title: Confirm a consequential action
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 3
 maturity: draft
 area: CMN
 kind: Sheet
@@ -11,8 +11,9 @@ serves: [F-GEN-1]
 satisfies: [F-GEN-1.AC1]
 uses: [PAT-1]
 source: [SRC-2#DLG-CMN-03]
-hash: 5e37f2fd7844
+hash: 3003a095a372
 pins: [definition@0.2.0]
+refs: [DLG-CMN-04, UC-DEF-12, UC-SET-10]
 ---
 
 E1: Action and target | the action in words and the item it applies to, as an ID chip | read-only; the action's name is the button's name

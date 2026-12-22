@@ -2,16 +2,17 @@
 id: SCR-SET-01
 title: Welcome and setup checklist
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 3
 maturity: draft
 area: SET
 kind: Window
 serves: [F-SET-1]
 satisfies: [F-SET-1.AC1, F-SET-1.AC2, F-SET-1.AC3, F-SET-1.AC4, F-SET-1.AC5]
 source: [SRC-2#SCR-SET-01]
-hash: d77a21581aa7
+hash: 9172d5effa83
 pins: [definition@0.2.0]
+refs: [DLG-CMN-04, DLG-SET-01, SCR-SET-02]
 ---
 
 E1: Prerequisite list | git, agent CLI, python, SpecItOut, SIO-Vault and VibeItOut plugins, the vault, plugin scope; state, version and purpose from the version commands and `sio env` | one row each with a state pill (ok, outdated, missing, not set); a row that is not ok has a Fix… button; rows can be expanded to show the command that checked them

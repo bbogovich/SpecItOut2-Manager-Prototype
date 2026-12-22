@@ -7,12 +7,12 @@ VStack(alignment: .leading, spacing: 10) {
     Text("This project is a prototype (kind: prototype), so it must use vibeitout@specitout-plugins and not specitout@specitout-plugins.").font(.callout)
     Text("Today it enables: specitout@specitout-plugins.").font(.caption).foregroundStyle(.secondary)
   }
-  .id("E1")
+  .id("E1").callout(1, alignment: .topTrailing)
   Text("Change to .claude/settings.json").font(.headline)
-  CodeBlock("  \"enabledPlugins\": {\n-   \"specitout@specitout-plugins\": true\n+   \"vibeitout@specitout-plugins\": true\n  }").id("E2").ref("F-SET-2.AC5")
-  Text("Takes effect in a new agent session. Sessions already running keep their plugin.").font(.caption).foregroundStyle(.secondary).id("E3")
-  Checkbox("I agree to this change", isOn: true).id("E4")
-  HStack { Spacer(); Button("Cancel"); Button("Apply").buttonStyle(.borderedProminent).id("E5") }
+  CodeBlock("  \"enabledPlugins\": {\n-   \"specitout@specitout-plugins\": true\n+   \"vibeitout@specitout-plugins\": true\n  }").id("E2").callout(2, alignment: .topTrailing).ref("F-SET-2.AC5")
+  Text("Takes effect in a new agent session. Sessions already running keep their plugin.").font(.caption).foregroundStyle(.secondary).id("E3").callout(3, alignment: .topTrailing)
+  Checkbox("I agree to this change", isOn: true).id("E4").callout(4, alignment: .topTrailing)
+  HStack { Spacer(); Button("Cancel"); Button("Apply").buttonStyle(.borderedProminent).id("E5").callout(5, alignment: .top) }
 }
 .padding(16)
 .frame(width: 560)

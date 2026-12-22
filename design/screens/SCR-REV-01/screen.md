@@ -2,8 +2,8 @@
 id: SCR-REV-01
 title: "Review: change map"
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 2
 maturity: draft
 area: REV
 kind: View
@@ -11,8 +11,9 @@ serves: [F-REV-1, F-REV-2]
 satisfies: [F-REV-1.AC1, F-REV-1.AC2, F-REV-1.AC4, F-REV-1.AC5]
 uses: [PAT-1, PAT-3, PAT-9, APP-2]
 source: [SRC-2#SCR-REV-01]
-hash: 82d0a10eb94f
+hash: 921d9b21882e
 pins: [definition@0.2.0]
+refs: [DLG-CMN-02, DLG-GATE-01, DLG-REV-01, DLG-SESS-01, R-CAL-004, SCR-REV-02, SCR-REV-03, UXR-REV-001]
 ---
 
 E1: Work items to review | work items with issues at in-review | each row shows the work item chip, its issue count, requirements and age; a work item with unfinished issues is marked 'not ready'

@@ -8,9 +8,9 @@ VStack(alignment: .leading, spacing: 8) {
     Row("✓ Product Owner", subtitle: "Define gate, acceptance, go or no-go", detail: "3").selected()
     Row("Reviewer", subtitle: "Review gate", detail: "1")
     Row("Spec Maintainer", subtitle: "Specify", detail: "0")
-  }.id("E1")
+  }.id("E1").callout(1, alignment: .topTrailing)
   Divider()
-  Row("All my roles", subtitle: "4 decisions, each marked with its role").id("E2")
-  Text("Changing the role changes the Inbox, the default view and the decision controls. Your decisions are recorded in this role.").font(.caption).foregroundStyle(.secondary).id("E3")
+  Row("All my roles", subtitle: "4 decisions, each marked with its role").id("E2").callout(2, alignment: .topTrailing)
+  Text("Changing the role changes the Inbox, the default view and the decision controls. Your decisions are recorded in this role.").font(.caption).foregroundStyle(.secondary).id("E3").callout(3, alignment: .topTrailing)
 }
 .padding(12).frame(width: 380)

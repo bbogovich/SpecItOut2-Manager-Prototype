@@ -2,8 +2,8 @@
 id: SCR-KNW-01
 title: Vault monitor
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 2
 maturity: draft
 area: KNW
 kind: View
@@ -11,8 +11,9 @@ serves: [F-KNW-2, F-KNW-3]
 satisfies: [F-KNW-2.AC1]
 uses: [APP-6]
 source: [SRC-8#vault-monitor, SRC-2#SCR-KNW-01]
-hash: 4d3787b4fd28
+hash: a6238350e428
 pins: [definition@0.2.0]
+refs: [DLG-CMN-04, SCR-KNW-02]
 ---
 
 E1: Summary | `sio-vault stats` for the period | counts of queries, answered, weak matches and useful feedback; the period picker

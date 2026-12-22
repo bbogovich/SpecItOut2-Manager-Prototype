@@ -48,13 +48,13 @@ In four steps you open the Inbox, file F-12 from a short brief, watch an agent d
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Inbox — SpecItOut", device: .desktop, chrome: "none")
+@Screen(title: "Inbox — SpecItOut", device: .desktop, chrome: "macos")
 SIOWindow(app: "SpecItOut", context: "CallSheet", views: ["Define", "Specify", "Release", "Trace"], view: "Define", role: "Product Owner", selection: "Inbox", inbox: 0) content: {
   VStack(alignment: .leading, spacing: 10) {
     HStack { Text("Waiting on you as Product Owner").font(.title2); Text("0 decisions").font(.callout).foregroundStyle(.secondary).callout(1); Spacer(); Button("All my roles", systemImage: "chevron.up.down") }
     ContentUnavailableView("Nothing waits on you as Product Owner", systemImage: "tray")
     Text("Now working: Implementer on #41 in CallSheet-macOS. Next gate: review of #41 (Developer).").font(.caption).foregroundStyle(.secondary).padding(6).border(.separator).cornerRadius(6)
-    HStack { Text("Have an idea for the product?").font(.callout); Button("Capture a feature…", systemImage: "plus").buttonStyle(.borderedProminent).callout(2) }
+    HStack { Text("Have an idea for the product?").font(.callout); Button("Capture a feature…", systemImage: "plus").buttonStyle(.borderedProminent).callout(2, alignment: .top) }
   }.padding(12)
 } inspector: {
   VStack(alignment: .leading, spacing: 6) { Text("Select an item").font(.headline); Text("0 decisions waiting").font(.caption).foregroundStyle(.secondary) }.padding(10).frame(width: 260)
@@ -88,7 +88,7 @@ VStack(alignment: .leading, spacing: 10) {
     Picker("Personas", selection: "Production coordinator") { Text("Production coordinator"); Text("Crew member") }
   }
   Text("An agent drafts criteria, use cases and personas from the brief. Nothing is approved until you decide it.").font(.caption).foregroundStyle(.secondary)
-  HStack { Spacer(); Button("Cancel"); Button("File feature  ⌘↩").buttonStyle(.borderedProminent).callout(4) }
+  HStack { Spacer(); Button("Cancel"); Button("File feature  ⌘↩").buttonStyle(.borderedProminent).callout(4, alignment: .top) }
 }
 .padding(16).frame(width: 520)
 ```
@@ -111,7 +111,7 @@ VStack(alignment: .leading, spacing: 10) {
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Feature board — SpecItOut", device: .desktop, chrome: "none")
+@Screen(title: "Feature board — SpecItOut", device: .desktop, chrome: "macos")
 
 struct BoardCard: View {
   var id: String
@@ -169,7 +169,7 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ Definition", views: ["Define
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Feature detail — SpecItOut", device: .desktop, chrome: "none")
+@Screen(title: "Feature detail — SpecItOut", device: .desktop, chrome: "macos")
 SIOWindow(app: "SpecItOut", context: "CallSheet ▸ Definition", views: ["Define", "Specify", "Release", "Trace"], view: "Define", role: "Product Owner", selection: "  Definition 0.4.0", inbox: 1) content: {
   VStack(alignment: .leading, spacing: 8) {
     HStack(spacing: 8) {
@@ -195,7 +195,7 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ Definition", views: ["Define
           Text("[?] Does a department's time apply on night shoots too? (F-12.AC3)").font(.callout)
           Text("Options: yes · no, nights keep the sheet's time").font(.caption).foregroundStyle(.secondary)
           TextField("Your answer", text: "Yes. Nights are where the sheet goes wrong today.").callout(1)
-          Button("Save answer").callout(2)
+          Button("Save answer").callout(2, alignment: .top)
         }.padding(8).border("#f08c00").cornerRadius(6)
       }.frame(width: 300)
     }
@@ -239,7 +239,7 @@ VStack(alignment: .leading, spacing: 10) {
     Text("Diff against 0.4.0: 1 feature added, 4 acceptance criteria").font(.caption)
     Text("Review report: 4 checks passed, 0 findings; 1 question answered").font(.caption)
     Text("Bound to hash 3e07e97d44d5").font(.caption).foregroundStyle(.secondary)
-    Button("Open diff  ⌘D", systemImage: "plus.forwardslash.minus").callout(1)
+    Button("Open diff  ⌘D", systemImage: "plus.forwardslash.minus").callout(1, alignment: .top)
   }.padding(8).border(.separator).cornerRadius(6)
   VStack(alignment: .leading, spacing: 3) {
     Text("Approving will").font(.subheadline)
@@ -248,7 +248,7 @@ VStack(alignment: .leading, spacing: 10) {
   }
   HStack { Text("Acting as").font(.caption); Text("Product Owner").font(.caption) }
   TextEditor(text: "Comment (required to request changes or reject)").frame(height: 48)
-  HStack { Button("Reject  ⌘⌫").foregroundStyle("#e03131"); Button("Request changes  ⌥⌘↩"); Spacer(); Button("Cancel"); Button("Approve  ⌘↩").buttonStyle(.borderedProminent).callout(3) }
+  HStack { Button("Reject  ⌘⌫").foregroundStyle("#e03131"); Button("Request changes  ⌥⌘↩"); Spacer(); Button("Cancel"); Button("Approve  ⌘↩").buttonStyle(.borderedProminent).callout(3, alignment: .top) }
 }
 .padding(16).frame(width: 600)
 ```
@@ -270,7 +270,7 @@ VStack(alignment: .leading, spacing: 10) {
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Feature board — SpecItOut", device: .desktop, chrome: "none")
+@Screen(title: "Feature board — SpecItOut", device: .desktop, chrome: "macos")
 
 struct BoardCard: View {
   var id: String
@@ -329,7 +329,7 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ Definition", views: ["Define
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Inbox — SpecItOut", device: .desktop, chrome: "none")
+@Screen(title: "Inbox — SpecItOut", device: .desktop, chrome: "macos")
 SIOWindow(app: "SpecItOut", context: "CallSheet", views: ["Define", "Specify", "Release", "Trace"], view: "Define", role: "Product Owner", selection: "Inbox", inbox: 1) content: {
   VStack(alignment: .leading, spacing: 8) {
     HStack { Text("Waiting on you as Product Owner").font(.title2); Text("1 decision").font(.callout).foregroundStyle(.secondary); Spacer(); Button("All my roles", systemImage: "chevron.up.down") }
@@ -345,7 +345,7 @@ SIOWindow(app: "SpecItOut", context: "CallSheet", views: ["Define", "Specify", "
     HStack { IDChip(id: "#61"); IDChip(id: "F-12"); Pill(text: "needs-clarification", tint: "#f08c00") }
     Text("The designer asks: when a department starts at night, does the sheet show the department's time, the sheet's time, or both?").font(.caption)
     Text("This decision belongs to MockItOut.").font(.caption).foregroundStyle(.secondary)
-    Button("Open in MockItOut  ⌥⌘O").buttonStyle(.borderedProminent).callout(2)
+    Button("Open in MockItOut  ⌥⌘O").buttonStyle(.borderedProminent).callout(2, alignment: .top)
   }.padding(10).frame(width: 300)
 } terminal: { AgentDock(tabs: ["Terminal"], lines: ["⏺ specitout://open?project=CallSheet&id=61", "  → opens in mockitout://"]) }
 ```
@@ -383,7 +383,7 @@ VStack(alignment: .leading, spacing: 10) {
     Text("· queue the specification of F-12 for the architect's batches").font(.caption)
   }
   TextEditor(text: "Comment (required to send back or reject)").frame(height: 48)
-  HStack { Button("Reject  ⌘⌫").foregroundStyle("#e03131"); Button("Send back  ⌥⌘↩"); Spacer(); Button("Cancel"); Button("Approve  ⌘↩").buttonStyle(.borderedProminent).callout(3) }
+  HStack { Button("Reject  ⌘⌫").foregroundStyle("#e03131"); Button("Send back  ⌥⌘↩"); Spacer(); Button("Cancel"); Button("Approve  ⌘↩").buttonStyle(.borderedProminent).callout(3, alignment: .top) }
 }
 .padding(16).frame(width: 600)
 ```
@@ -409,7 +409,7 @@ In two steps you watch F-12 move across the board and file a change request on i
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Feature board — SpecItOut", device: .desktop, chrome: "none")
+@Screen(title: "Feature board — SpecItOut", device: .desktop, chrome: "macos")
 
 struct BoardCard: View {
   var id: String
@@ -445,7 +445,7 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ Definition", views: ["Define
     HStack { IDChip(id: "F-12"); Pill(text: "architect review", tint: "#7048e8") }
     Text("Specifying: design approved at 0.4.0; the architect is making the specification ready").font(.caption)
     Text("Next: specification change set approved, then implementation").font(.caption).foregroundStyle(.secondary)
-    Button("Open feature").buttonStyle(.borderedProminent).callout(3)
+    Button("Open feature").buttonStyle(.borderedProminent).callout(3, alignment: .top)
   }.padding(10).frame(width: 260)
 } terminal: { AgentDock(tabs: ["Terminal"], lines: ["⏺ nothing running for F-12 · waiting on the architect"]) }
 ```
@@ -484,7 +484,7 @@ VStack(alignment: .leading, spacing: 10) {
     Picker("Priority", selection: "Medium") { Text("High"); Text("Medium") }
   }
   Text("A revision must name what it supersedes.").font(.caption).foregroundStyle(.secondary)
-  HStack { Spacer(); Button("Cancel"); Button("File change request  ⌘↩").buttonStyle(.borderedProminent).callout(4) }
+  HStack { Spacer(); Button("Cancel"); Button("File change request  ⌘↩").buttonStyle(.borderedProminent).callout(4, alignment: .top) }
 }
 .padding(16).frame(width: 560)
 ```
@@ -511,7 +511,7 @@ In three steps you open the acceptance items, try the build and record results, 
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Acceptance items — SpecItOut", device: .desktop, chrome: "none")
+@Screen(title: "Acceptance items — SpecItOut", device: .desktop, chrome: "macos")
 SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["Define", "Specify", "Release", "Trace"], view: "Release", role: "Product Owner", selection: "  CallSheet-macOS", inbox: 1) content: {
   VStack(alignment: .leading, spacing: 8) {
     HStack(spacing: 8) {
@@ -556,7 +556,7 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["D
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Acceptance items — SpecItOut", device: .desktop, chrome: "none")
+@Screen(title: "Acceptance items — SpecItOut", device: .desktop, chrome: "macos")
 SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["Define", "Specify", "Release", "Trace"], view: "Release", role: "Product Owner", selection: "  CallSheet-macOS", inbox: 1) content: {
   VStack(alignment: .leading, spacing: 8) {
     HStack(spacing: 8) {
@@ -579,8 +579,8 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["D
     HStack { IDChip(id: "F-12.AC4") }
     Text("1. Set Camera to 05:30 and the sheet to 07:00. 2. Mark the day a night shoot. 3. Read the sheet.").font(.caption)
     Text("Expected: Camera still reads 05:30.").font(.caption)
-    HStack { Button("Pass  1").callout(2); Button("Fail  2"); Button("Waive…  3") }
-    Button("Open build and run", systemImage: "hammer").buttonStyle(.borderedProminent).callout(1)
+    HStack { Button("Pass  1").callout(2, alignment: .top); Button("Fail  2"); Button("Waive…  3") }
+    Button("Open build and run", systemImage: "hammer").buttonStyle(.borderedProminent).callout(1, alignment: .top)
   }.padding(10).frame(width: 300)
 } terminal: { AgentDock(tabs: ["Terminal"], lines: ["⏺ builditout://open?project=CallSheet-macOS&id=F-12.TC-A4", "  → opens the run view with the steps beside the build"]) }
 ```
@@ -616,7 +616,7 @@ VStack(alignment: .leading, spacing: 10) {
     Text("· offer F-12 to the next release candidate").font(.caption)
   }
   HStack { Text("Acting as").font(.caption); Text("Product Owner").font(.caption) }
-  HStack { Button("Request changes  ⌥⌘↩"); Spacer(); Button("Cancel"); Button("Accept  ⌘↩").buttonStyle(.borderedProminent).callout(3) }
+  HStack { Button("Request changes  ⌥⌘↩"); Spacer(); Button("Cancel"); Button("Accept  ⌘↩").buttonStyle(.borderedProminent).callout(3, alignment: .top) }
 }
 .padding(16).frame(width: 560)
 ```
@@ -642,7 +642,7 @@ In three steps you assemble release 1.3.0, read its readiness report and record 
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Release — SpecItOut", device: .desktop, chrome: "none")
+@Screen(title: "Release — SpecItOut", device: .desktop, chrome: "macos")
 SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["Define", "Specify", "Release", "Trace"], view: "Release", role: "Product Owner", selection: "  CallSheet-macOS", inbox: 0) content: {
   VStack(alignment: .leading, spacing: 8) {
     HStack(spacing: 8) {
@@ -650,7 +650,7 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["D
       Pill(text: "candidate", tint: "#868e96")
       Text("since v1.2.0").font(.caption).foregroundStyle(.secondary)
       Spacer()
-      Button("New release candidate").callout(1)
+      Button("New release candidate").callout(1, alignment: .top)
       Button("Decide release…").buttonStyle(.borderedProminent).disabled(true)
     }
     SegmentedControl(items: ["Readiness", "Notes", "History"], selected: "Notes").callout(2)
@@ -659,7 +659,7 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["D
         Text("Release notes (draft)").font(.headline)
         Text("Added: call times per department (F-12), location notes (F-7), cast and crew roster (F-8). Fixed: sheet totals after a day is removed (#52).").font(.callout)
         Text("Drafted by release-scribe from 4 accepted work items and 1 fix.").font(.caption).foregroundStyle(.secondary)
-        Button("Edit notes").callout(3)
+        Button("Edit notes").callout(3, alignment: .top)
       }.frame(maxWidth: .infinity, alignment: .topLeading).padding(8).border(.separator).cornerRadius(6)
       VStack(alignment: .leading, spacing: 4) {
         Text("Preview").font(.headline)
@@ -691,7 +691,7 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["D
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Release readiness — SpecItOut", device: .desktop, chrome: "none")
+@Screen(title: "Release readiness — SpecItOut", device: .desktop, chrome: "macos")
 SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["Define", "Specify", "Release", "Trace"], view: "Release", role: "Product Owner", selection: "  CallSheet-macOS", inbox: 0) content: {
   VStack(alignment: .leading, spacing: 8) {
     HStack(spacing: 8) {
@@ -699,7 +699,7 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["D
       Pill(text: "candidate", tint: "#868e96")
       Text("since v1.2.0").font(.caption).foregroundStyle(.secondary)
       Spacer()
-      Button("Decide release…  ⌘↩").buttonStyle(.borderedProminent).callout(3)
+      Button("Decide release…  ⌘↩").buttonStyle(.borderedProminent).callout(3, alignment: .top)
     }
     SegmentedControl(items: ["Readiness", "Notes", "History"], selected: "Readiness")
     VStack(alignment: .leading, spacing: 6) {
@@ -715,7 +715,7 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["D
     }
     HStack(spacing: 8) {
       Text("Severity at or above").font(.caption)
-      Picker("Severity", selection: "high") { Text("critical"); Text("high"); Text("medium") }.pickerStyle(.menu).callout(2)
+      Picker("Severity", selection: "high") { Text("critical"); Text("high"); Text("medium") }.labelsHidden().pickerStyle(.menu).callout(2)
       Spacer()
       Text("A recorded release cannot be changed; a mistake goes in the next release's notes.").font(.caption).foregroundStyle(.secondary)
     }
@@ -763,7 +763,7 @@ VStack(alignment: .leading, spacing: 10) {
   }
   HStack { Text("Acting as").font(.caption); Text("Product Owner").font(.caption) }
   TextEditor(text: "Reason (required for No-go)").frame(height: 48)
-  HStack { Button("No-go  ⌘⌫").foregroundStyle("#e03131"); Spacer(); Button("Cancel"); Button("Go  ⌘↩").buttonStyle(.borderedProminent).callout(3) }
+  HStack { Button("No-go  ⌘⌫").foregroundStyle("#e03131"); Spacer(); Button("Cancel"); Button("Go  ⌘↩").buttonStyle(.borderedProminent).callout(3, alignment: .top) }
 }
 .padding(16).frame(width: 600)
 ```

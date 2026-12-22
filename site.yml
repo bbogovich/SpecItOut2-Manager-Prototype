@@ -10,7 +10,7 @@ theme:
     - navigation.sections
     - navigation.top
     - content.code.copy
-    - toc.follow
+    - toc.integrate
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
@@ -18,6 +18,9 @@ theme:
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
       toggle: { icon: material/weather-sunny, name: Light mode }
+
+extra_css:
+  - design/theme/sio.css
 
 markdown_extensions:
   - admonition
@@ -40,7 +43,7 @@ markdown_extensions:
   - mockitdown:
       default_pack: swiftui
       default_appearance: auto
-      import_paths: [design/mockups]
+      imports: {"": [design/mockups]}
       asset_paths: [design/mockups, design/screens]
       strict: true
 

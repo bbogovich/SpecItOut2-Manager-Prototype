@@ -1,32 +1,32 @@
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Settings — Agents and models", id: "SCR-SET-03", device: .fit, chrome: "none")
+@Screen(title: "Settings — Agents and models", id: "SCR-SET-03", device: .fit, chrome: "macos")
 
 VStack(alignment: .leading, spacing: 12) {
   Picker("Tab", selection: "Agents and models") {
     Text("General"); Text("Accounts and forges"); Text("Agents and models"); Text("Notifications"); Text("Terminal"); Text("Pricing")
-  }.pickerStyle(.segmented).id("E1")
+  }.pickerStyle(.segmented).id("E1").callout(1, alignment: .topTrailing)
   Text("Agent hosts").font(.headline)
   List {
     HStack { Text("Claude Code 2.4").frame(width: 180, alignment: .leading); Text("claude").font(.caption).monospaced().frame(width: 120, alignment: .leading); Pill(text: "default", tint: "#2f9e44"); Spacer(); Text("3 projects").font(.caption).foregroundStyle(.secondary) }
     HStack { Text("Qwen Code 0.9").frame(width: 180, alignment: .leading); Text("qwen").font(.caption).monospaced().frame(width: 120, alignment: .leading); Spacer(); Text("0 projects").font(.caption).foregroundStyle(.secondary) }
     HStack { Text("OpenCode").frame(width: 180, alignment: .leading); Text("not found").font(.caption).foregroundStyle("#e03131"); Spacer(); Button("How to install") }
   }
-  .frame(height: 90).id("E2")
+  .id("E2").callout(2, alignment: .topTrailing)
   Text("Project host and start folder").font(.headline)
   Form {
-    LabeledContent("CallSheet-macOS") { HStack { Picker("Host", selection: "Claude Code") { Text("Claude Code") }; Text("starts in ~/Projects/CallSheet/CallSheet-macOS").font(.caption).foregroundStyle(.secondary); Pill(text: "trusted", tint: "#2f9e44") } }
-    LabeledContent("ShotList-Prototype") { HStack { Picker("Host", selection: "Claude Code") { Text("Claude Code") }; Text("starts in ~/Projects/ShotList-Prototype").font(.caption).foregroundStyle(.secondary); Pill(text: "waiting for you", tint: "#f08c00") } }
+    LabeledContent("CallSheet-macOS") { HStack { Picker("Host", selection: "Claude Code") { Text("Claude Code") }.labelsHidden(); Text("starts in ~/Projects/CallSheet/CallSheet-macOS").font(.caption).foregroundStyle(.secondary); Pill(text: "trusted", tint: "#2f9e44") } }
+    LabeledContent("ShotList-Prototype") { HStack { Picker("Host", selection: "Claude Code") { Text("Claude Code") }.labelsHidden(); Text("starts in ~/Projects/ShotList-Prototype").font(.caption).foregroundStyle(.secondary); Pill(text: "waiting for you", tint: "#f08c00") } }
   }
-  .id("E3").ref("F-SET-5.AC2")
+  .id("E3").callout(3, alignment: .topTrailing).ref("F-SET-5.AC2")
   Text("Models and delegation").font(.headline)
   List {
-    HStack { Text("implementer").frame(width: 160, alignment: .leading); Picker("Model", selection: "sonnet") { Text("sonnet") }; Spacer(); Toggle("Delegated", isOn: false) }
-    HStack { Text("issue-reviewer").frame(width: 160, alignment: .leading); Picker("Model", selection: "opus") { Text("opus") }; Spacer(); Toggle("Delegated", isOn: true) }
-    HStack { Text("vault-scribe").frame(width: 160, alignment: .leading); Picker("Model", selection: "haiku") { Text("haiku") }; Spacer(); Toggle("Delegated", isOn: true) }
+    HStack { Text("implementer").frame(width: 160, alignment: .leading); Picker("Model", selection: "sonnet") { Text("sonnet") }.labelsHidden(); Spacer(); Toggle("Delegated", isOn: false) }
+    HStack { Text("issue-reviewer").frame(width: 160, alignment: .leading); Picker("Model", selection: "opus") { Text("opus") }.labelsHidden(); Spacer(); Toggle("Delegated", isOn: true) }
+    HStack { Text("vault-scribe").frame(width: 160, alignment: .leading); Picker("Model", selection: "haiku") { Text("haiku") }.labelsHidden(); Spacer(); Toggle("Delegated", isOn: true) }
   }
-  .frame(height: 120).id("E4").ref("F-SET-5.AC3")
-  HStack { Text("Sessions never start in your home folder.").font(.caption).foregroundStyle(.secondary); Spacer(); Button("Revert"); Button("Apply").buttonStyle(.borderedProminent).id("E5") }
+  .id("E4").callout(4, alignment: .topTrailing).ref("F-SET-5.AC3")
+  HStack { Text("Sessions never start in your home folder.").font(.caption).foregroundStyle(.secondary); Spacer(); Button("Revert"); Button("Apply").buttonStyle(.borderedProminent).id("E5").callout(5, alignment: .top) }
 }
 .padding(16)
-.frame(width: 780)
+.frame(width: 960)

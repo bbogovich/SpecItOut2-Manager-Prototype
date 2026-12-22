@@ -2,8 +2,8 @@
 id: SCR-IMPL-02
 title: Issue detail
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 2
 maturity: draft
 area: IMPL
 kind: Pane
@@ -11,8 +11,9 @@ serves: [F-IMPL-3]
 satisfies: [F-IMPL-3.AC1, F-IMPL-3.AC2, F-IMPL-3.AC3]
 uses: [PAT-4, PAT-2, APP-2]
 source: [SRC-2#SCR-IMPL-02]
-hash: 625e4917fba0
+hash: d2cced8842d4
 pins: [definition@0.2.0]
+refs: [SCR-DOC-01, SCR-IMPL-01, SCR-REV-03, SCR-TRC-01, UC-IMPL-13]
 ---
 
 E1: Header | the issue: number, title, type, label, priority, queue entry | label pill and entry state as text; the primary action is the issue's next action

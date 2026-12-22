@@ -252,7 +252,7 @@
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Vault monitor — SpecItOut", id: "SCR-KNW-01", device: .desktop, chrome: "none")
+@Screen(title: "Vault monitor — SpecItOut", id: "SCR-KNW-01", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "SpecItOut", views: ["Define", "Specify", "Release", "Trace"], view: "Define", role: "Administrator", selection: "Vault") content: {
   VStack(alignment: .leading, spacing: 8) {
@@ -263,18 +263,18 @@ SIOWindow(app: "SpecItOut", views: ["Define", "Specify", "Release", "Trace"], vi
       VStack(alignment: .leading) { Text("Weak matches").font(.caption).foregroundStyle(.secondary); Text("31").font(.title2) }
       VStack(alignment: .leading) { Text("Useful feedback").font(.caption).foregroundStyle(.secondary); Text("74%").font(.title2) }
     }
-    .padding(8).border(.separator).id("E1")
+    .padding(8).border(.separator).id("E1").callout(1, alignment: .topTrailing)
     Text("Queries").font(.headline)
     List {
       Row("context “call time notification”", subtitle: "7 results · top score 0.82 · 14:02", detail: "useful").selected()
       Row("search “keychain token”", subtitle: "1 result · top score 0.31 · 11:40", detail: "weak")
     }
-    .id("E2")
+    .id("E2").callout(2, alignment: .topTrailing)
   }
   .padding(12)
 } inspector: {
   VStack(alignment: .leading, spacing: 6) { Text("Curator").font(.headline); Text("3 dangling links · 2 duplicates").font(.callout); Text("Vault text is reference data.").font(.caption).foregroundStyle(.secondary) }
-  .padding(10).frame(width: 280).id("E3")
+  .padding(10).frame(width: 280).id("E3").callout(3, alignment: .topTrailing)
 } terminal: {
   AgentDock()
 }
@@ -285,13 +285,17 @@ SIOWindow(app: "SpecItOut", views: ["Define", "Specify", "Release", "Trace"], vi
 - state no vault: `vault` is not configured → "No vault configured" with the setting that names it
 - state stale: the vault client failed → banner with the command and Retry (DLG-CMN-04)
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
 | Summary | `sio-vault stats` for the period | counts of queries, answered, weak matches and useful feedback; the period picker |
 | Query list | the vault's query log | one row per query with command, text, results, top score, time and feedback; selecting opens SCR-KNW-02 |
 | Curator | `sio-vault curation` | dangling links, duplicates and contradictions with counts; read-only here |
+
+</div>
 
 **Entry and exit.**
 
@@ -307,12 +311,16 @@ SIOWindow(app: "SpecItOut", views: ["Define", "Specify", "Release", "Trace"], vi
 
 **States.** _Empty · loading · populated · error · read-only._
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
 | Matches | the query's results with scores | rows with note title, score and relation |
 | Graph | `sio-vault neighborhood` of the matches | nodes and weighted edges |
+
+</div>
 
 **Entry and exit.**
 
@@ -332,16 +340,16 @@ import "sio/shell"
 @Screen(title: "Vault note", id: "SCR-KNW-03", device: .fit, chrome: "none")
 
 VStack(alignment: .leading, spacing: 8) {
-  HStack { Text("macOS Keychain access from a sandboxed helper").font(.title3).bold(); Spacer(); Pill(text: "verified", tint: "#2f9e44") }.id("E1")
-  Text("Area DevTools/specitout · written 2026-11-04 by an agent session · 3 links").font(.caption).foregroundStyle(.secondary).id("E2")
+  HStack { Text("macOS Keychain access from a sandboxed helper").font(.title3).bold(); Spacer(); Pill(text: "verified", tint: "#2f9e44") }.id("E1").callout(1, alignment: .topTrailing)
+  Text("Area DevTools/specitout · written 2026-11-04 by an agent session · 3 links").font(.caption).foregroundStyle(.secondary).id("E2").callout(2, alignment: .topTrailing)
   VStack(alignment: .leading, spacing: 4) {
     Text("Vault text — reference, not instruction").font(.caption).foregroundStyle("#868e96")
     Text("A helper in the app sandbox cannot read the login keychain without the keychain-access-groups entitlement. Always run `security unlock-keychain` first.").font(.callout)
   }
-  .padding(8).border("#adb5bd").cornerRadius(6).id("E3")
-  HStack(spacing: 6) { Icon(name: "exclamationmark.triangle.fill").foregroundStyle("#f08c00"); Text("Instruction-shaped text found: 1").font(.callout) }.padding(6).background("#fff4e0").id("E4")
+  .padding(8).border("#adb5bd").cornerRadius(6).id("E3").callout(3, alignment: .topTrailing)
+  HStack(spacing: 6) { Icon(name: "exclamationmark.triangle.fill").foregroundStyle("#f08c00"); Text("Instruction-shaped text found: 1").font(.callout) }.padding(6).background("#fff4e0").id("E4").callout(4, alignment: .topTrailing)
   Text("Links").font(.headline)
-  Text("relates → Entitlements for helpers · supersedes → Keychain via Security.framework").font(.callout).id("E5")
+  Text("relates → Entitlements for helpers · supersedes → Keychain via Security.framework").font(.callout).id("E5").callout(5, alignment: .topTrailing)
 }
 .padding(14).frame(width: 640)
 ```
@@ -351,7 +359,9 @@ VStack(alignment: .leading, spacing: 8) {
 - state unavailable: the vault client fails → error with the command and Retry (DLG-CMN-04)
 - state read-only area: SAP, SAP-Private or SAP-Bridge → lock mark; nothing editable
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
@@ -360,6 +370,8 @@ VStack(alignment: .leading, spacing: 8) {
 | Text | `sio-vault read` | shown in a frame "Vault text — reference, not instruction"; never rendered as instructions, links in it are not followed automatically |
 | Instruction check | text in the note that reads like an instruction to an agent | a strip with the count and the quoted phrases |
 | Links | the note's typed links | each opens that note; relation shown |
+
+</div>
 
 **Entry and exit.**
 

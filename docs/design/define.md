@@ -846,13 +846,13 @@ VStack(alignment: .leading, spacing: 10) {
   Text("New feature").font(.title3)
   Text("CallSheet ▸ Definition 0.4.0").font(.caption).foregroundStyle(.secondary)
   Form {
-    TextField("Title", text: "Export a call sheet as PDF").id("E1")
-    TextEditor(text: "People who cannot open the app need the sheet as a file. They should get one page per day, readable on a phone.").frame(height: 110).id("E2").ref("F-DEF-1.AC1")
-    Picker("Priority", selection: "Medium") { Text("High"); Text("Medium"); Text("Low") }.id("E3")
-    Picker("Personas", selection: "Production coordinator") { Text("Production coordinator"); Text("Crew member") }.id("E4")
+    TextField("Title", text: "Export a call sheet as PDF").id("E1").callout(1, alignment: .topTrailing)
+    TextEditor(text: "People who cannot open the app need the sheet as a file. They should get one page per day, readable on a phone.").frame(height: 110).id("E2").callout(2, alignment: .topTrailing).ref("F-DEF-1.AC1")
+    Picker("Priority", selection: "Medium") { Text("High"); Text("Medium"); Text("Low") }.id("E3").callout(3, alignment: .topTrailing)
+    Picker("Personas", selection: "Production coordinator") { Text("Production coordinator"); Text("Crew member") }.id("E4").callout(4, alignment: .topTrailing)
   }
   Text("An agent drafts criteria, use cases and personas from the brief. Nothing is approved until you decide it.").font(.caption).foregroundStyle(.secondary)
-  HStack { Spacer(); Button("Cancel"); Button("File feature").buttonStyle(.borderedProminent).id("E5") }
+  HStack { Spacer(); Button("Cancel"); Button("File feature").buttonStyle(.borderedProminent).id("E5").callout(5, alignment: .top) }
 }
 .padding(16).frame(width: 520)
 ```
@@ -862,7 +862,9 @@ VStack(alignment: .leading, spacing: 10) {
 - state failed: the filing command failed → the sheet stays open, the error and the failed command are shown with Retry; nothing is filed and the text is kept (PAT-5)
 - state duplicate: the title matches an existing feature → a notice names it and offers Change request… instead
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
@@ -871,6 +873,8 @@ VStack(alignment: .leading, spacing: 10) {
 | Priority | high, medium, low | defaults to medium |
 | Personas | the personas of the product | optional; the agent proposes new ones when none fit |
 | File feature | creates the definition issue | primary; disabled while Title or Brief is empty; filing creates a feature issue at triage, closes the sheet and starts the definition-author agent |
+
+</div>
 
 **Entry and exit.**
 
@@ -894,20 +898,20 @@ import "sio/shell"
 VStack(alignment: .leading, spacing: 10) {
   HStack { Text("New change request").font(.title3); Spacer(); IDChip(id: "F-12") }
   Text("Call times per department · defined at 0.4.0").font(.caption).foregroundStyle(.secondary)
-  SegmentedControl(items: ["Additive", "Revision"], selected: "Revision").id("E1")
+  SegmentedControl(items: ["Additive", "Revision"], selected: "Revision").id("E1").callout(1, alignment: .topTrailing)
   Text("Supersedes").font(.headline)
   VStack(alignment: .leading, spacing: 4) {
     Checkbox("F-12.AC1  A sheet shows a call time per shoot day.", isOn: false)
     Checkbox("F-12.AC2  A call time is set per sheet.", isOn: true)
     Checkbox("F-12.AC3  A call time can be copied to the next day.", isOn: false)
-  }.id("E2").ref("F-DEF-1.AC2")
+  }.id("E2").callout(2, alignment: .topTrailing).ref("F-DEF-1.AC2")
   Form {
-    TextField("Summary", text: "Call times are set per department").id("E3")
-    TextEditor(text: "Crews start at different times; one time per sheet means the sheet is wrong for most people.").frame(height: 60).id("E4")
+    TextField("Summary", text: "Call times are set per department").id("E3").callout(3, alignment: .topTrailing)
+    TextEditor(text: "Crews start at different times; one time per sheet means the sheet is wrong for most people.").frame(height: 60).id("E4").callout(4, alignment: .topTrailing)
     Picker("Priority", selection: "High") { Text("High"); Text("Medium") }
   }
   Text("A revision must name what it supersedes.").font(.caption).foregroundStyle(.secondary)
-  HStack { Spacer(); Button("Cancel"); Button("File change request").buttonStyle(.borderedProminent).id("E5") }
+  HStack { Spacer(); Button("Cancel"); Button("File change request").buttonStyle(.borderedProminent).id("E5").callout(5, alignment: .top) }
 }
 .padding(16).frame(width: 560)
 ```
@@ -917,7 +921,9 @@ VStack(alignment: .leading, spacing: 10) {
 - state failed: the filing command failed → the sheet stays open with the error and Retry; nothing is filed (PAT-5)
 - state in-flight: the feature is specifying or later → a note says the request is its own work item and its batches depend on the base's
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
@@ -926,6 +932,8 @@ VStack(alignment: .leading, spacing: 10) {
 | Summary | one line | required; becomes the change request's title |
 | Why | free text | required; says the reason, not the wording |
 | File change request | creates the definition issue | primary; disabled for a Revision that supersedes nothing, with "A revision must name what it supersedes"; files a change-request issue at triage and closes the sheet |
+
+</div>
 
 **Entry and exit.**
 
@@ -947,15 +955,15 @@ import "sio/shell"
 
 VStack(alignment: .leading, spacing: 10) {
   HStack { Text("Withdraw work item").font(.title3); Spacer(); IDChip(id: "F-13") }
-  SegmentedControl(items: ["Put on hold", "Withdraw"], selected: "Withdraw").id("E1")
-  TextEditor(text: "Weather is now out of scope for the first release.").frame(height: 60).id("E2")
+  SegmentedControl(items: ["Put on hold", "Withdraw"], selected: "Withdraw").id("E1").callout(1, alignment: .topTrailing)
+  TextEditor(text: "Weather is now out of scope for the first release.").frame(height: 60).id("E2").callout(2, alignment: .topTrailing)
   Text("Withdrawing will").font(.headline)
   VStack(alignment: .leading, spacing: 4) {
     Text("Close as not planned: design issue #31, specification issue #12").font(.caption)
     Text("Cancel the queue entry for #44 (planned)").font(.caption)
     Text("Report merged code to the developer: CallSheet-macOS 3e9a1c2").font(.caption).foregroundStyle("#e03131")
-  }.padding(8).border(.separator).cornerRadius(6).id("E3").ref("F-DEF-4.AC3")
-  HStack { Spacer(); Button("Cancel"); Button("Withdraw…").buttonStyle(.borderedProminent).id("E4") }
+  }.padding(8).border(.separator).cornerRadius(6).id("E3").callout(3, alignment: .topTrailing).ref("F-DEF-4.AC3")
+  HStack { Spacer(); Button("Cancel"); Button("Withdraw…").buttonStyle(.borderedProminent).id("E4").callout(4, alignment: .top) }
 }
 .padding(16).frame(width: 520)
 ```
@@ -965,7 +973,9 @@ VStack(alignment: .leading, spacing: 10) {
 - state locked-issue: a downstream issue is held by a running queue entry → the list says so and offers to cancel the entry as part of the action
 - state failed: a command failed part way → the sheet lists what was done and what was not, with Retry for the rest (PAT-5)
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
@@ -973,6 +983,8 @@ VStack(alignment: .leading, spacing: 10) {
 | Reason | free text | required in both modes; recorded as a comment with the acting role |
 | Consequences | the item's open downstream issues, queue entries and merged changes | read-only list; each issue shows the state it will leave; merged changes are marked in red with their commit |
 | Primary action | Put on hold or Withdraw… | Withdraw… opens a confirmation (DLG-CMN-03) that counts the issues and changes; hold acts at once |
+
+</div>
 
 **Entry and exit.**
 
@@ -989,11 +1001,15 @@ VStack(alignment: .leading, spacing: 10) {
 
 **States.** _Empty · loading · populated · error · read-only._
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
 | _…_ | | |
+
+</div>
 
 **Entry and exit.**
 
@@ -1009,11 +1025,15 @@ VStack(alignment: .leading, spacing: 10) {
 
 **States.** _Empty · loading · populated · error · read-only._
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
 | _…_ | | |
+
+</div>
 
 **Entry and exit.**
 
@@ -1030,7 +1050,7 @@ VStack(alignment: .leading, spacing: 10) {
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Feature board — SpecItOut", id: "SCR-DEF-01", device: .desktop, chrome: "none")
+@Screen(title: "Feature board — SpecItOut", id: "SCR-DEF-01", device: .desktop, chrome: "macos")
 
 struct BoardCard: View {
   var id: String
@@ -1055,7 +1075,7 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ Definition", views: ["Define
       SearchField("Filter by ID or title")
       Picker("Priority", selection: "All") { Text("All"); Text("High") }.pickerStyle(.menu)
       Button("New feature…", systemImage: "plus").buttonStyle(.borderedProminent)
-    }.id("E1")
+    }.id("E1").callout(1, alignment: .topTrailing)
     HStack(alignment: .top, spacing: 6) {
       VStack(alignment: .leading, spacing: 6) {
         Text("New · 2").font(.caption).foregroundStyle(.secondary)
@@ -1085,8 +1105,8 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ Definition", views: ["Define
         BoardCard(id: "F-8", title: "Cast and crew roster", pills: ["accepted"], tint: "#2f9e44")
       }.frame(maxWidth: .infinity, alignment: .topLeading)
     }
-    .id("E2").ref("F-DEF-3.AC1")
-    Text("Status follows the work: a card moves when its issue, queue entry or commit changes, never by dragging.").font(.caption).foregroundStyle(.secondary).id("E3").ref("F-DEF-3.AC2")
+    .id("E2").callout(2, alignment: .topTrailing).ref("F-DEF-3.AC1")
+    Text("Status follows the work: a card moves when its issue, queue entry or commit changes, never by dragging.").font(.caption).foregroundStyle(.secondary).id("E3").callout(3, alignment: .topTrailing).ref("F-DEF-3.AC2")
   }
   .padding(12)
 } inspector: {
@@ -1098,7 +1118,7 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ Definition", views: ["Define
     Text("Next: review approved, then verified").font(.caption).foregroundStyle(.secondary)
     Button("Open feature").buttonStyle(.borderedProminent)
   }
-  .padding(10).frame(width: 240).id("E4")
+  .padding(10).frame(width: 240).id("E4").callout(4, alignment: .topTrailing)
 } terminal: {
   AgentDock(tabs: ["Definition author · F-14", "Terminal"], lines: ["⏺ sdd-define F-14  drafting criteria", "⏺ sio change record 47 --kind additive --summary \"PDF export\"", "  waiting for definition-reviewer"])
 }
@@ -1111,7 +1131,9 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ Definition", views: ["Define
 - state stale: a refresh failed → banner naming the failed command with Retry and Show log (PAT-5); cards stay as last read and are dimmed
 - state read-only: the person is not the Product Owner of the project → New feature… and the card menu's actions are disabled with the reason on hover
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
@@ -1120,6 +1142,8 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ Definition", views: ["Define
 | Status notice | fixed text | explains that cards move when the work moves; shown under the board and again when a drag is refused |
 | Why-here inspector | the selected card's stage cause: the label, queue entry or commit, what blocks it, and what moves it next | read-only; the primary action is Open feature |
 | Feature card | ID chip, title and overlay pills: blocked, suspect, on hold, architect review, bug count | a card has exactly one column; the context menu has Open, Change request…, Put on hold…, Withdraw… and Copy link |
+
+</div>
 
 **Entry and exit.**
 
@@ -1140,7 +1164,7 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ Definition", views: ["Define
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Feature detail — SpecItOut", id: "SCR-DEF-02", device: .desktop, chrome: "none")
+@Screen(title: "Feature detail — SpecItOut", id: "SCR-DEF-02", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "SpecItOut", context: "CallSheet ▸ Definition", views: ["Define", "Specify", "Release", "Trace"], view: "Define", role: "Product Owner", selection: "  Definition 0.4.0", inbox: 3) content: {
   VStack(alignment: .leading, spacing: 8) {
@@ -1153,9 +1177,9 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ Definition", views: ["Define
       Pill(text: "1 question", tint: "#e03131")
       Spacer()
       Button("Change request…")
-      Button("Approve…").buttonStyle(.borderedProminent).disabled(true).id("E1").ref("F-DEF-2.AC1")
+      Button("Approve…").buttonStyle(.borderedProminent).disabled(true).id("E1").callout(1, alignment: .top).ref("F-DEF-2.AC1")
     }
-    SegmentedControl(items: ["Current", "Agent draft", "Changes"], selected: "Agent draft").id("E2").ref("F-DEF-2.AC7")
+    SegmentedControl(items: ["Current", "Agent draft", "Changes"], selected: "Agent draft").id("E2").callout(2, alignment: .topTrailing).ref("F-DEF-2.AC7")
     HStack(alignment: .top, spacing: 12) {
       VStack(alignment: .leading, spacing: 6) {
         Text("Acceptance criteria").font(.headline)
@@ -1163,7 +1187,7 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ Definition", views: ["Define
         HStack(alignment: .top, spacing: 6) { IDChip(id: "F-12.AC5"); Text("A department without a call time shows the sheet's default.").font(.callout); Pill(text: "new", tint: "#2f9e44") }
         Text("Use cases").font(.headline)
         Text("UC-1  Set a call time for a department").font(.callout)
-      }.frame(maxWidth: .infinity, alignment: .topLeading).id("E3")
+      }.frame(maxWidth: .infinity, alignment: .topLeading).id("E3").callout(3, alignment: .topTrailing)
       VStack(alignment: .leading, spacing: 6) {
         Text("Clarification markers").font(.headline)
         VStack(alignment: .leading, spacing: 4) {
@@ -1172,13 +1196,13 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ Definition", views: ["Define
           TextField("Your answer", text: "")
           Button("Save answer")
         }.padding(8).border("#f08c00").cornerRadius(6)
-      }.frame(width: 300).id("E4").ref("F-DEF-2.AC1")
+      }.frame(width: 300).id("E4").callout(4, alignment: .topTrailing).ref("F-DEF-2.AC1")
     }
     VStack(alignment: .leading, spacing: 4) {
       Text("Comments · 2").font(.headline)
       Text("ben (stakeholder): Nights are the case that goes wrong today.").font(.caption)
       Text("definition-reviewer: AC5 overlaps F-12.AC3; confirm which wins.").font(.caption).foregroundStyle(.secondary)
-    }.id("E5")
+    }.id("E5").callout(5, alignment: .topTrailing)
   }
   .padding(12)
 } inspector: {
@@ -1190,7 +1214,7 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ Definition", views: ["Define
     Text("Approval will make suspect").font(.caption).foregroundStyle(.secondary)
     HStack { IDChip(id: "SCR-12"); IDChip(id: "R-CAL-004") }
   }
-  .padding(10).frame(width: 240).id("E6")
+  .padding(10).frame(width: 240).id("E6").callout(6, alignment: .topTrailing)
 } terminal: {
   AgentDock(tabs: ["Definition author · F-12.CR-2", "Terminal"], lines: ["⏺ [?] marker 1 waits for the product owner", "⏺ sio issues label 52 --set needs-clarification"])
 }
@@ -1203,7 +1227,9 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ Definition", views: ["Define
 - state changed-meanwhile: the draft changed since opening → a strip "Changed meanwhile" with Show changes (PAT-9)
 - state read-only: the person is a contributing stakeholder → Approve… and Change request… are not shown; Comment… is
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
@@ -1213,6 +1239,8 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ Definition", views: ["Define
 | Clarification markers | the agent's open questions with their options and the clause concerned | an answer is typed or chosen and saved as a comment; the last answer returns the item to the agent |
 | Comments | the issue's comments with author and role, and the reviewer's findings | read-only text; Comment… opens the composer (DLG-CMN-02); a stakeholder's comments never change state |
 | Inspector | the item's kind, base version, what it supersedes, and the items approval will make suspect | read-only; each chip opens its item; the suspect list is the one shown in the gate sheet |
+
+</div>
 
 **Entry and exit.**
 
@@ -1232,11 +1260,15 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ Definition", views: ["Define
 
 **States.** _Empty · loading · populated · error · read-only._
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
 | _…_ | | |
+
+</div>
 
 **Entry and exit.**
 
@@ -1252,11 +1284,15 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ Definition", views: ["Define
 
 **States.** _Empty · loading · populated · error · read-only._
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
 | _…_ | | |
+
+</div>
 
 **Entry and exit.**
 
@@ -1272,11 +1308,15 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ Definition", views: ["Define
 
 **States.** _Empty · loading · populated · error · read-only._
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
 | _…_ | | |
+
+</div>
 
 **Entry and exit.**
 
@@ -1292,11 +1332,15 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ Definition", views: ["Define
 
 **States.** _Empty · loading · populated · error · read-only._
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
 | _…_ | | |
+
+</div>
 
 **Entry and exit.**
 
@@ -1313,7 +1357,7 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ Definition", views: ["Define
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Release readiness — SpecItOut", id: "SCR-DEF-07", device: .desktop, chrome: "none")
+@Screen(title: "Release readiness — SpecItOut", id: "SCR-DEF-07", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["Define", "Specify", "Release", "Trace"], view: "Release", role: "Product Owner", selection: "  CallSheet-macOS", inbox: 3) content: {
   VStack(alignment: .leading, spacing: 8) {
@@ -1322,7 +1366,7 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["D
       Pill(text: "candidate", tint: "#868e96")
       Text("since v1.2.0").font(.caption).foregroundStyle(.secondary)
       Spacer()
-      Button("Decide release…").buttonStyle(.borderedProminent).disabled(true).id("E1").ref("F-DEL-2.AC2")
+      Button("Decide release…").buttonStyle(.borderedProminent).disabled(true).id("E1").callout(1, alignment: .top).ref("F-DEL-2.AC2")
     }
     SegmentedControl(items: ["Readiness", "Notes", "History"], selected: "Readiness")
     HStack(alignment: .top, spacing: 12) {
@@ -1335,21 +1379,21 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["D
           Row("F-10 Share a sheet by link", subtitle: "acceptance 3 of 5", detail: "blocks")
           Row("F-11 Crew contact list", subtitle: "suspect: F-11.AC2 changed", detail: "blocks")
           Row("Fixes: #52, #55", subtitle: "closed since v1.2.0", detail: "clean")
-        }.id("E2")
+        }.id("E2").callout(2, alignment: .topTrailing)
       }.frame(maxWidth: .infinity, alignment: .topLeading)
       VStack(alignment: .leading, spacing: 6) {
         Text("Release notes (draft)").font(.headline)
         Text("Added: location notes, cast and crew roster. Fixed: sheet totals after a day is removed (#52).").font(.caption)
         Text("Drafted by release-scribe from 5 accepted work items.").font(.caption).foregroundStyle(.secondary)
         Button("Edit notes")
-      }.frame(width: 300).padding(8).border(.separator).cornerRadius(6).id("E3")
+      }.frame(width: 300).padding(8).border(.separator).cornerRadius(6).id("E3").callout(3, alignment: .topTrailing)
     }
     HStack(spacing: 8) {
       Text("Severity at or above").font(.caption)
-      Picker("Severity", selection: "high") { Text("critical"); Text("high"); Text("medium") }.pickerStyle(.menu)
+      Picker("Severity", selection: "high") { Text("critical"); Text("high"); Text("medium") }.labelsHidden().pickerStyle(.menu)
       Spacer()
       Text("A recorded release cannot be changed; a mistake goes in the next release's notes.").font(.caption).foregroundStyle(.secondary)
-    }.id("E4").ref("F-DEL-2.AC5")
+    }.id("E4").callout(4, alignment: .topTrailing).ref("F-DEL-2.AC5")
   }
   .padding(12)
 } inspector: {
@@ -1359,7 +1403,7 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["D
     Text("Two bugs at high severity are open.").font(.caption)
     Button("Open F-9")
   }
-  .padding(10).frame(width: 240).id("E5")
+  .padding(10).frame(width: 240).id("E5").callout(5, alignment: .topTrailing)
 } terminal: {
   AgentDock(tabs: ["Release scribe · 1.3.0", "Terminal"], lines: ["⏺ sio release check --since v1.2.0 --severity high", "  3 of 6 clean · 3 blockers", "⏺ drafting releases/draft-v1.3.0.md"])
 }
@@ -1371,7 +1415,9 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["D
 - state recorded: the candidate was decided Go → the view shows the release record with its tag, read-only; there is no edit
 - state stale: the check failed to run → banner with the failed command and Retry (PAT-5)
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
@@ -1380,6 +1426,8 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["D
 | Release notes | the draft notes and their provenance | Edit notes opens the editor; the preview shows the notes as the release will record them |
 | Severity and notice | the severity at or above which open bugs block | changing it recomputes the list; a fixed notice says a recorded release cannot be changed |
 | Cause inspector | the selected row's cause: the bugs, reviews or suspects behind it | read-only; chips open the items |
+
+</div>
 
 **Entry and exit.**
 
@@ -1398,11 +1446,15 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["D
 
 **States.** _Empty · loading · populated · error · read-only._
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
 | _…_ | | |
+
+</div>
 
 **Entry and exit.**
 

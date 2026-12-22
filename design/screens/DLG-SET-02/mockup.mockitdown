@@ -24,7 +24,7 @@ struct FoundRow: View {
 
 VStack(alignment: .leading, spacing: 10) {
   Text("Add projects").font(.title3)
-  HStack { Text("~/Projects").font(.callout); Spacer(); Button("Choose another folder…"); Button("Rescan", systemImage: "arrow.clockwise") }.id("E1")
+  HStack { Text("~/Projects").font(.callout); Spacer(); Button("Choose another folder…"); Button("Rescan", systemImage: "arrow.clockwise") }.id("E1").callout(1, alignment: .topTrailing)
   Text("Found 5 repositories with .specitout/sdd.json").font(.caption).foregroundStyle(.secondary)
   List {
     FoundRow(name: "CallSheet-Definition", kind: "definition", plugin: "specitout ok")
@@ -33,14 +33,13 @@ VStack(alignment: .leading, spacing: 10) {
     FoundRow(name: "ShotList-Prototype", kind: "prototype", plugin: "vibeitout ok")
     FoundRow(name: "RunOfShow-Prototype", kind: "prototype", plugin: "wrong plugin", tint: "#e03131", pin: "enables specitout")
   }
-  .frame(height: 210)
-  .id("E2")
+  .id("E2").callout(2, alignment: .topTrailing)
   .ref("F-SET-2.AC2")
   HStack {
     Text("1 project needs its plugin fixed.").font(.caption).foregroundStyle("#e03131")
-    Button("Fix…").id("E3")
+    Button("Fix…").id("E3").callout(3, alignment: .top)
     Spacer()
-    Button("Cancel"); Button("Add 5 projects").buttonStyle(.borderedProminent).id("E4")
+    Button("Cancel"); Button("Add 5 projects").buttonStyle(.borderedProminent).id("E4").callout(4, alignment: .top)
   }
 }
 .padding(16)

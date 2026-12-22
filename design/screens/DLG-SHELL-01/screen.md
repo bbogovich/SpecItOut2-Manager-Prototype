@@ -2,8 +2,8 @@
 id: DLG-SHELL-01
 title: Quick open and search
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 3
 maturity: draft
 area: SHELL
 kind: Popover
@@ -11,8 +11,9 @@ serves: [F-NAV-2]
 satisfies: [F-NAV-2.AC1, F-NAV-2.AC3, F-NAV-2.AC4, F-NAV-2.AC5]
 uses: [APP-6, PAT-4]
 source: [SRC-2#DLG-SHELL-01]
-hash: b32f054b1bce
+hash: bb61bcf19cd4
 pins: [definition@0.2.0]
+refs: [DLG-CMN-04, R-CAL-004]
 ---
 
 E1: Field | one text field: an ID, a title, words, or a command | results update while typing; a scope token (`in:CallSheet-Spec`, `type:issue`) narrows

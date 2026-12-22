@@ -407,11 +407,15 @@
 
 **States.** _Empty · loading · populated · error · read-only._
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
 | _…_ | | |
+
+</div>
 
 **Entry and exit.**
 
@@ -427,11 +431,15 @@
 
 **States.** _Empty · loading · populated · error · read-only._
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
 | _…_ | | |
+
+</div>
 
 **Entry and exit.**
 
@@ -448,7 +456,7 @@
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Feature design workspace", id: "SCR-DES-01", device: .desktop, chrome: "none")
+@Screen(title: "Feature design workspace", id: "SCR-DES-01", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "MockItOut", context: "CallSheet ▸ Design", views: ["Features", "Canvas", "Compare", "Components"], view: "Features", role: "UX Designer", selection: "Inbox", inbox: 2) content: {
   HStack(alignment: .top, spacing: 12) {
@@ -460,20 +468,20 @@ SIOWindow(app: "MockItOut", context: "CallSheet ▸ Design", views: ["Features",
         Row("F-15 Shot list import", subtitle: "no design yet")
       }
     }
-    .frame(width: 260).id("E1")
+    .frame(width: 260).id("E1").callout(1, alignment: .topTrailing)
     VStack(alignment: .leading, spacing: 8) {
       HStack { Text("F-12 Call times per department").font(.title3); Spacer(); Button("New design…", systemImage: "plus") }
       Text("Acceptance criteria").font(.caption).foregroundStyle(.secondary)
-      Text("AC1 A call time can be set for each department · AC2 Changing one shows who is affected").font(.callout).id("E2")
+      Text("AC1 A call time can be set for each department · AC2 Changing one shows who is affected").font(.callout).id("E2").callout(2, alignment: .topTrailing)
       Text("Designs").font(.headline)
       List {
         Row("SCR-CALL-01 Call time editor", subtitle: "approved · 0.3.1")
         Row("SCR-CALL-02 Department list", subtitle: "draft by you · compare").selected()
       }
-      .id("E3")
+      .id("E3").callout(3, alignment: .topTrailing)
       Text("Pending design issues").font(.headline)
       Row("#57 Show affected crew when a call time changes", subtitle: "ready · ux-designer agent")
-        .id("E4")
+        .id("E4").callout(4, alignment: .topTrailing)
     }
   }
   .padding(12)
@@ -485,7 +493,7 @@ SIOWindow(app: "MockItOut", context: "CallSheet ▸ Design", views: ["Features",
     Button("Open on the canvas").buttonStyle(.borderedProminent)
     Button("Compare with current")
   }
-  .padding(10).frame(width: 260).id("E5")
+  .padding(10).frame(width: 260).id("E5").callout(5, alignment: .topTrailing)
 } terminal: {
   AgentDock(tabs: ["ux-designer · #57", "Terminal"], lines: ["⏺ drafting SCR-CALL-02 from #57", "⏺ mockitdown check → 0 errors"])
 }
@@ -496,7 +504,9 @@ SIOWindow(app: "MockItOut", context: "CallSheet ▸ Design", views: ["Features",
 - state suspect: a design cites a changed item → a mark with the item and Confirm or Revise (DLG-TRC-01)
 - state draft by another session: → the owner is named; the item opens read-only (PAT-2)
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
@@ -505,6 +515,8 @@ SIOWindow(app: "MockItOut", context: "CallSheet ▸ Design", views: ["Features",
 | Designs | the feature's design items with maturity and version | a draft shows the owner; Compare opens SCR-DES-02; double-click opens the Canvas view |
 | Pending issues | design issues at ready for the feature | click opens the issue; New design… files a new one (DLG-DES-01) |
 | Item inspector | the selected design, its draft state, and the three ways to open it | Open on the canvas, Prompt or Source; Compare with current |
+
+</div>
 
 **Entry and exit.**
 
@@ -522,7 +534,7 @@ SIOWindow(app: "MockItOut", context: "CallSheet ▸ Design", views: ["Features",
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Revision compare", id: "SCR-DES-02", device: .desktop, chrome: "none")
+@Screen(title: "Revision compare", id: "SCR-DES-02", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "MockItOut", context: "CallSheet ▸ Design", views: ["Features", "Canvas", "Compare", "Components"], view: "Compare", role: "UX Designer", selection: "Inbox", inbox: 2) content: {
   VStack(alignment: .leading, spacing: 8) {
@@ -530,7 +542,7 @@ SIOWindow(app: "MockItOut", context: "CallSheet ▸ Design", views: ["Features",
       Text("SCR-CALL-02 Department list").font(.title3)
       Pill(text: "revision 2", tint: "#7048e8")
       Spacer()
-      Picker("Mode", selection: "Side by side") { Text("Side by side"); Text("Overlay"); Text("Text difference") }.pickerStyle(.segmented).id("E1")
+      Picker("Mode", selection: "Side by side") { Text("Side by side"); Text("Overlay"); Text("Text difference") }.pickerStyle(.segmented).id("E1").callout(1, alignment: .topTrailing)
     }
     HStack(alignment: .top, spacing: 12) {
       VStack(alignment: .leading, spacing: 4) {
@@ -542,9 +554,9 @@ SIOWindow(app: "MockItOut", context: "CallSheet ▸ Design", views: ["Features",
         List { Row("Camera · 06:30").selected(); Row("Grip · 07:00"); Row("Affected crew: 6", subtitle: "new element").background("#d3f9d8") }
       }
     }
-    .id("E2")
-    Pill(text: "Base moved: current is now 0.3.2. Showing three-way.", tint: "#f08c00").id("E3")
-    HStack { Button("Comment"); Spacer(); Button("Submit change").buttonStyle(.borderedProminent).id("E4") }
+    .id("E2").callout(2, alignment: .topTrailing)
+    Pill(text: "Base moved: current is now 0.3.2. Showing three-way.", tint: "#f08c00").id("E3").callout(3, alignment: .topTrailing)
+    HStack { Button("Comment"); Spacer(); Button("Submit change").buttonStyle(.borderedProminent).id("E4").callout(4, alignment: .top) }
     Spacer()
   }
   .padding(12)
@@ -555,7 +567,7 @@ SIOWindow(app: "MockItOut", context: "CallSheet ▸ Design", views: ["Features",
     Text("Revisions").font(.headline)
     Row("Revision 2", subtitle: "from the agent"); Row("Revision 1", subtitle: "you")
   }
-  .padding(10).frame(width: 260).id("E5")
+  .padding(10).frame(width: 260).id("E5").callout(5, alignment: .topTrailing)
 } terminal: {
   AgentDock(tabs: ["ux-designer · #57"], lines: ["⏺ posted revision 2 to #57"])
 }
@@ -563,7 +575,9 @@ SIOWindow(app: "MockItOut", context: "CallSheet ▸ Design", views: ["Features",
 
 **States.** _Empty · loading · populated · error · read-only._
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
@@ -572,6 +586,8 @@ SIOWindow(app: "MockItOut", context: "CallSheet ▸ Design", views: ["Features",
 | Base moved | notice that the current design changed after the draft began | switches to three columns: base, current, proposed |
 | Submit change | records the draft as a change on its issue | disabled until the check passes; the designer cannot approve |
 | Revisions | numbered revisions and the changed counts | selecting one compares it |
+
+</div>
 
 **Entry and exit.**
 
@@ -588,11 +604,15 @@ SIOWindow(app: "MockItOut", context: "CallSheet ▸ Design", views: ["Features",
 
 **States.** _Empty · loading · populated · error · read-only._
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
 | _…_ | | |
+
+</div>
 
 **Entry and exit.**
 
@@ -608,11 +628,15 @@ SIOWindow(app: "MockItOut", context: "CallSheet ▸ Design", views: ["Features",
 
 **States.** _Empty · loading · populated · error · read-only._
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
 | _…_ | | |
+
+</div>
 
 **Entry and exit.**
 

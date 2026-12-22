@@ -2,8 +2,8 @@
 id: DLG-IMPL-02
 title: Answer clarification
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 3
 maturity: draft
 area: IMPL
 kind: Sheet
@@ -12,8 +12,9 @@ satisfies: [F-IMPL-2.AC2, F-IMPL-2.AC3]
 uses: [PAT-1, PAT-4, APP-2]
 source: [SRC-2#DLG-IMPL-02]
 over: SCR-IMPL-01
-hash: 8c7fab1046fd
+hash: c0c3ceb9b6b1
 pins: [definition@0.2.0]
+refs: [SCR-IMPL-01, SCR-SESS-02]
 ---
 
 E1: Question | the agent's question comment and the agent that asked | read-only; requirements it cites are chips

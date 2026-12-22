@@ -2,8 +2,8 @@
 id: SCR-SESS-02
 title: Agents and session detail
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 2
 maturity: draft
 area: SESS
 kind: View
@@ -11,8 +11,9 @@ serves: [F-SESS-2, F-SESS-1, F-SESS-5]
 satisfies: [F-SESS-2.AC4, F-SESS-1.AC1, F-SESS-5.AC2]
 uses: [PAT-2, APP-6, ST-6]
 source: [SRC-2#SCR-IMPL-03, SRC-9#sessions-list]
-hash: 302c1ff4d917
+hash: 5319c61319ce
 pins: [definition@0.2.0]
+refs: [DLG-CMN-04, UC-SESS-04, UC-SESS-05, UC-SESS-06, UXQ-2]
 ---
 
 E1: Sessions table | every session of the workspace, from every app and project | columns state, app, project, task, since, tokens; sortable; a waiting row flashes; rows from another app show the app that hosts it

@@ -2,8 +2,8 @@
 id: DLG-VIBE-01
 title: Answer a parked question
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 3
 maturity: draft
 area: VIBE
 kind: Sheet
@@ -12,7 +12,7 @@ satisfies: [F-VIBE-4.AC1, F-VIBE-4.AC2, F-VIBE-4.AC3]
 uses: [APP-3, PAT-1]
 over: SCR-VIBE-01
 source: [SRC-4#vibe-answer]
-hash: 51a9ae2601cd
+hash: bf814be6ff0e
 pins: [definition@0.2.0]
 ---
 

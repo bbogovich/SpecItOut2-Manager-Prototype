@@ -2,8 +2,8 @@
 id: SCR-DEL-01
 title: Acceptance items
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 3
 maturity: draft
 area: DEL
 kind: View
@@ -11,8 +11,9 @@ serves: [F-DEL-1]
 satisfies: [F-DEL-1.AC1, F-DEL-1.AC2, F-DEL-1.AC3, F-DEL-1.AC4]
 uses: [APP-1, PAT-1, PAT-8]
 source: [SRC-2#SCR-TEST-01, SRC-2#UC-TEST-04]
-hash: 340dad415697
+hash: 687efeba5619
 pins: [definition@0.2.0]
+refs: [DLG-GATE-01, F-10, SCR-TEST-02, UXQ-3]
 ---
 
 E1: Accept work item… | the Accept gate | primary; disabled with the open or failed items listed on hover; opens the gate sheet (DLG-GATE-01)

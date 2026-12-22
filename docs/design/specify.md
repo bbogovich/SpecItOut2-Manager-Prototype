@@ -446,7 +446,7 @@ flowchart TD
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Specification document — SpecItOut", id: "SCR-SPEC-01", device: .desktop, chrome: "none")
+@Screen(title: "Specification document — SpecItOut", id: "SCR-SPEC-01", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["Define", "Specify", "Release", "Trace"], view: "Specify", role: "Specification Maintainer", selection: "  Specification 1.2.0", inbox: 2) content: {
   VStack(alignment: .leading, spacing: 8) {
@@ -455,11 +455,11 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["De
       Spacer()
       Pill(text: "1.2.0", tint: "#868e96")
       Button("Annotations", systemImage: "bubble.left")
-    }.id("E1")
+    }.id("E1").callout(1, alignment: .topTrailing)
     VStack(alignment: .leading, spacing: 8) {
       HStack { IDChip(id: "R-CAL-004"); Text("Call time per department").font(.title3) }
       Text("The calendar stores one call time for each department on a shoot day.").font(.callout)
-      Text("A call time is a time of day in the shoot's time zone; it applies to every crew member of the department, including night shoots.").font(.callout).background("#fff3bf").id("E2").ref("F-SPEC-3.AC1")
+      Text("A call time is a time of day in the shoot's time zone; it applies to every crew member of the department, including night shoots.").font(.callout).background("#fff3bf").id("E2").callout(2, alignment: .topTrailing).ref("F-SPEC-3.AC1")
       Text("TC-CAL-011  A department with no call time inherits the day's default.").font(.caption).foregroundStyle(.secondary)
     }.padding(10).border(.separator).cornerRadius(6)
     Text("Rendered from the specification site at version 1.2.0. Select text to annotate.").font(.caption).foregroundStyle(.secondary)
@@ -479,7 +479,7 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["De
     }.padding(8).border(.separator).cornerRadius(6)
     Text("History: 1.2.0 revision · 1.0.0 added").font(.caption).foregroundStyle(.secondary)
   }
-  .padding(10).frame(width: 280).id("E3")
+  .padding(10).frame(width: 280).id("E3").callout(3, alignment: .topTrailing)
 } terminal: {
   AgentDock(tabs: ["Terminal"], lines: ["⏺ sio notes add --page specification/calendar/R-CAL-004 --body \"…\"", "⏺ sio issues create --type clarification --anchor-json …"])
 }
@@ -491,13 +491,17 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["De
 - state moved: an annotation's quote no longer matches after a rebuild → the note is listed as moved with the old quote and the nearest passage
 - state stale: the build failed → banner with the failed command and Retry (PAT-5)
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
 | Page bar | the page's path in the specification and its version | the breadcrumb opens the sections of the page; Annotations shows or hides the layer |
 | Annotated text | the requirement text as rendered by the specification site | selection opens the annotation composer (DLG-DOC-01); an annotated passage is highlighted; clicking one selects its note |
 | Side pane | Annotations, History and Cited by for the requirement in view | Annotations lists unfiled and filed notes; History lists versions and change records; Cited by lists citing items with suspects marked |
+
+</div>
 
 **Entry and exit.**
 
@@ -517,7 +521,7 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["De
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Incoming batches — SpecItOut", id: "SCR-SPEC-02", device: .desktop, chrome: "none")
+@Screen(title: "Incoming batches — SpecItOut", id: "SCR-SPEC-02", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["Define", "Specify", "Release", "Trace"], view: "Specify", role: "Specification Maintainer", selection: "  Specification 1.2.0", inbox: 2) content: {
   VStack(alignment: .leading, spacing: 8) {
@@ -527,12 +531,12 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["De
       Row("F-12 · Call times per department", subtitle: "4 requirements · from definition 0.4.0 · 2 hours", detail: "ready to draft").selected()
       Row("F-14 · Export a call sheet as PDF", subtitle: "3 requirements · from definition 0.5.0 · 1 day", detail: "held for architect")
       Row("F-9 · Shoot day calendar", subtitle: "2 requirements · drafting · spec-author working", detail: "drafting")
-    }.id("E1").ref("F-SPEC-1.AC1")
+    }.id("E1").callout(1, alignment: .topTrailing).ref("F-SPEC-1.AC1")
     Text("Other incoming issues").font(.headline)
     List {
       Row("#63 clarification · every crew member includes freelancers?", subtitle: "annotation on R-CAL-004 · ana", detail: "triage")
       Row("#61 test case · edge test found a gap in R-CAL-002", subtitle: "from CallSheet-macOS", detail: "triage")
-    }.id("E2")
+    }.id("E2").callout(2, alignment: .topTrailing)
   }
   .padding(12)
 } inspector: {
@@ -543,7 +547,7 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["De
     Text("R-CAL-009 default call time (new)").font(.caption)
     Text("R-CAL-010 night shoot call time (new)").font(.caption)
     Text("R-CAL-011 call time copy (new)").font(.caption)
-    Button("Take into drafting").buttonStyle(.borderedProminent).id("E3")
+    Button("Take into drafting").buttonStyle(.borderedProminent).id("E3").callout(3, alignment: .top)
   }
   .padding(10).frame(width: 280)
 } terminal: {
@@ -557,13 +561,17 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["De
 - state held: a batch awaits the architect → the row says "held for architect" and the inspector names what is missing
 - state stale: a refresh failed → banner naming the failed command with Retry (PAT-5)
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
 | Batches | requirements pushed from the definition, grouped by the work item they serve | each row shows the work item, requirement count, definition version, age and state: ready to draft, drafting, held for architect |
 | Other incoming | clarifications, corrections, proposed test cases and page-split proposals filed in the specification | each row shows type, citation, author and state; a row opens its detail |
 | Take into drafting | starts the spec-author agent on the selected batch | primary; disabled with the reason for a batch held for architect review or already drafting |
+
+</div>
 
 **Entry and exit.**
 
@@ -582,7 +590,7 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["De
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Change set review — SpecItOut", id: "SCR-SPEC-03", device: .desktop, chrome: "none")
+@Screen(title: "Change set review — SpecItOut", id: "SCR-SPEC-03", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["Define", "Specify", "Release", "Trace"], view: "Specify", role: "Architect", selection: "  Specification 1.2.0", inbox: 2) content: {
   VStack(alignment: .leading, spacing: 8) {
@@ -591,7 +599,7 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["De
       Pill(text: "ready for approval", tint: "#f08c00")
       Text("1.2.0 → 1.3.0").font(.caption).foregroundStyle(.secondary)
       Spacer()
-      Button("Approve change set…").buttonStyle(.borderedProminent).id("E1").ref("F-SPEC-4.AC1")
+      Button("Approve change set…").buttonStyle(.borderedProminent).id("E1").callout(1, alignment: .top).ref("F-SPEC-4.AC1")
     }
     HStack(alignment: .top, spacing: 10) {
       List {
@@ -599,16 +607,16 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["De
         Row("R-CAL-009 new", subtitle: "5 clauses · 3 test cases", detail: "ready")
         Row("R-CAL-010 new", subtitle: "4 clauses · 2 test cases", detail: "ready")
         Row("R-CAL-011 new", subtitle: "check: C3 names no condition", detail: "failing")
-      }.frame(width: 300).id("E2")
+      }.frame(width: 300).id("E2").callout(2, alignment: .topTrailing)
       VStack(alignment: .leading, spacing: 6) {
         HStack { IDChip(id: "R-CAL-004"); Text("Base 1.2.0 → draft").font(.caption).foregroundStyle(.secondary) }
         Text("− C2: The calendar stores one call time for each shoot day.").font(.caption).foregroundStyle("#e03131")
         Text("+ C2: The calendar stores one call time for each department on a shoot day.").font(.caption).foregroundStyle("#2f9e44")
         Text("  C3: A call time is a time of day in the shoot's time zone.").font(.caption)
         Text("+ TC-CAL-011: A department with no call time inherits the day's default.").font(.caption).foregroundStyle("#2f9e44")
-      }.frame(maxWidth: .infinity, alignment: .topLeading).padding(8).border(.separator).cornerRadius(6).id("E3").ref("F-SPEC-2.AC1")
+      }.frame(maxWidth: .infinity, alignment: .topLeading).padding(8).border(.separator).cornerRadius(6).id("E3").callout(3, alignment: .topTrailing).ref("F-SPEC-2.AC1")
     }
-    Text("R-CAL-011 fails the check; it is left out of the decision until it is ready.").font(.caption).foregroundStyle("#e03131").id("E4")
+    Text("R-CAL-011 fails the check; it is left out of the decision until it is ready.").font(.caption).foregroundStyle("#e03131").id("E4").callout(4, alignment: .topTrailing)
   }
   .padding(12)
 } inspector: {
@@ -619,7 +627,7 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["De
     Text("Will become suspect: SCR-12, TC-MAC-30").font(.caption).foregroundStyle(.secondary)
     Button("Comment…")
   }
-  .padding(10).frame(width: 250).id("E5")
+  .padding(10).frame(width: 250).id("E5").callout(5, alignment: .topTrailing)
 } terminal: {
   AgentDock(tabs: ["Spec author · F-12", "Terminal"], lines: ["⏺ sio change validate 62", "  R-CAL-011 C3: names no condition", "⏺ revising R-CAL-011"])
 }
@@ -632,7 +640,9 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["De
 - state applying: apply is running after approval → the list shows each item as applying with the agent's tab
 - state read-only: the person is not the Architect → Approve change set… is not shown and the reason is in the header
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
@@ -641,6 +651,8 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["De
 | Diff | the base text against the draft for clauses, prose and test cases | changed lines are marked with text signs as well as colour; Edit changes the draft in place; Comment… sends feedback to the spec-author agent |
 | Exclusion notice | the items left out of the decision and why | lists failing or not-ready items; shown only when some are |
 | Evidence | the reviewer's pass, the checker's findings and the items that will become suspect | read-only; chips open the items |
+
+</div>
 
 **Entry and exit.**
 

@@ -2,8 +2,8 @@
 id: SCR-DOC-03
 title: Draft review
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 2
 maturity: draft
 area: DOC
 kind: View
@@ -11,8 +11,9 @@ serves: [F-DOC-3]
 satisfies: [F-DOC-3.AC4, F-DOC-3.AC5]
 uses: [PAT-3, PAT-6, ST-8]
 source: [SRC-10#review-batches, SRC-9#spec-editor]
-hash: c0aa27349c8a
+hash: 3fb7cd885658
 pins: [definition@0.2.0]
+refs: [UC-DOC-04, UC-SESS-03]
 ---
 
 E1: Draft summary | the agent's `status.json` summary and the annotations it answers | read-only; round number; the dot of the session that drafts

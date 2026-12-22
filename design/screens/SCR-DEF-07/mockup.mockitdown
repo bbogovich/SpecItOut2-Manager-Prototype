@@ -1,6 +1,6 @@
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Release readiness — SpecItOut", id: "SCR-DEF-07", device: .desktop, chrome: "none")
+@Screen(title: "Release readiness — SpecItOut", id: "SCR-DEF-07", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["Define", "Specify", "Release", "Trace"], view: "Release", role: "Product Owner", selection: "  CallSheet-macOS", inbox: 3) content: {
   VStack(alignment: .leading, spacing: 8) {
@@ -9,7 +9,7 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["D
       Pill(text: "candidate", tint: "#868e96")
       Text("since v1.2.0").font(.caption).foregroundStyle(.secondary)
       Spacer()
-      Button("Decide release…").buttonStyle(.borderedProminent).disabled(true).id("E1").ref("F-DEL-2.AC2")
+      Button("Decide release…").buttonStyle(.borderedProminent).disabled(true).id("E1").callout(1, alignment: .top).ref("F-DEL-2.AC2")
     }
     SegmentedControl(items: ["Readiness", "Notes", "History"], selected: "Readiness")
     HStack(alignment: .top, spacing: 12) {
@@ -22,21 +22,21 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["D
           Row("F-10 Share a sheet by link", subtitle: "acceptance 3 of 5", detail: "blocks")
           Row("F-11 Crew contact list", subtitle: "suspect: F-11.AC2 changed", detail: "blocks")
           Row("Fixes: #52, #55", subtitle: "closed since v1.2.0", detail: "clean")
-        }.id("E2")
+        }.id("E2").callout(2, alignment: .topTrailing)
       }.frame(maxWidth: .infinity, alignment: .topLeading)
       VStack(alignment: .leading, spacing: 6) {
         Text("Release notes (draft)").font(.headline)
         Text("Added: location notes, cast and crew roster. Fixed: sheet totals after a day is removed (#52).").font(.caption)
         Text("Drafted by release-scribe from 5 accepted work items.").font(.caption).foregroundStyle(.secondary)
         Button("Edit notes")
-      }.frame(width: 300).padding(8).border(.separator).cornerRadius(6).id("E3")
+      }.frame(width: 300).padding(8).border(.separator).cornerRadius(6).id("E3").callout(3, alignment: .topTrailing)
     }
     HStack(spacing: 8) {
       Text("Severity at or above").font(.caption)
-      Picker("Severity", selection: "high") { Text("critical"); Text("high"); Text("medium") }.pickerStyle(.menu)
+      Picker("Severity", selection: "high") { Text("critical"); Text("high"); Text("medium") }.labelsHidden().pickerStyle(.menu)
       Spacer()
       Text("A recorded release cannot be changed; a mistake goes in the next release's notes.").font(.caption).foregroundStyle(.secondary)
-    }.id("E4").ref("F-DEL-2.AC5")
+    }.id("E4").callout(4, alignment: .topTrailing).ref("F-DEL-2.AC5")
   }
   .padding(12)
 } inspector: {
@@ -46,7 +46,7 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["D
     Text("Two bugs at high severity are open.").font(.caption)
     Button("Open F-9")
   }
-  .padding(10).frame(width: 240).id("E5")
+  .padding(10).frame(width: 240).id("E5").callout(5, alignment: .topTrailing)
 } terminal: {
   AgentDock(tabs: ["Release scribe · 1.3.0", "Terminal"], lines: ["⏺ sio release check --since v1.2.0 --severity high", "  3 of 6 clean · 3 blockers", "⏺ drafting releases/draft-v1.3.0.md"])
 }

@@ -2,8 +2,8 @@
 id: DLG-SET-02
 title: Add projects
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 3
 maturity: draft
 area: SET
 kind: Sheet
@@ -11,8 +11,9 @@ serves: [F-SET-2]
 satisfies: [F-SET-2.AC2, F-SET-2.AC3, F-SET-2.AC4]
 over: SCR-SET-02
 source: [SRC-2#DLG-SET-02]
-hash: 712b615aa60d
+hash: 28cb1417998e
 pins: [definition@0.2.0]
+refs: [DLG-SET-03]
 ---
 
 E1: Folder | the folder to scan, four levels deep | Choose another folder… and Rescan; dropping a folder onto the sheet scans it

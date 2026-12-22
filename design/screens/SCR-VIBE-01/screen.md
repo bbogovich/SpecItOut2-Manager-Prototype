@@ -2,8 +2,8 @@
 id: SCR-VIBE-01
 title: "Prototype window: Run view"
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 2
 maturity: draft
 area: VIBE
 kind: Window
@@ -11,8 +11,9 @@ serves: [F-VIBE-3]
 satisfies: [F-VIBE-3.AC1, F-VIBE-3.AC2, F-VIBE-3.AC3, F-VIBE-3.AC4, F-VIBE-3.AC5, F-VIBE-3.AC6]
 uses: [APP-3, APP-6, ST-5, ST-7, PAT-2]
 source: [SRC-4#16]
-hash: 73f5cbd9707a
+hash: b751df47d677
 pins: [definition@0.2.0]
+refs: [SCR-SESS-01, UC-VIBE-09, UXR-VIBE-002]
 ---
 
 E1: Queue | entries with issue, title, milestone and state (planned, waiting, in-progress, done, failed) | in plan order; failed rows show their reason; selecting a row shows it in the inspector

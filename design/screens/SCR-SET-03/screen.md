@@ -2,16 +2,17 @@
 id: SCR-SET-03
 title: Settings
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 4
 maturity: draft
 area: SET
 kind: Window
 serves: [F-SET-5, F-SET-3]
 satisfies: [F-SET-5.AC2, F-SET-5.AC3, F-SET-5.AC4, F-SET-5.AC5, F-SET-5.AC6, F-SET-3.AC1, F-SET-3.AC3]
 source: [SRC-2#SCR-SET-03]
-hash: 6487f92257bc
+hash: e04d113938f7
 pins: [definition@0.2.0]
+refs: [SCR-SET-01, SCR-SET-05, SCR-SET-06, UC-SET-05, UC-SET-15, UXR-SET-002]
 ---
 
 E1: Tabs | General, Accounts and forges, Agents and models, Notifications, Terminal, Pricing | one pane per tab; Process policy and Organization are panes reached from General (SCR-SET-05, SCR-SET-06)

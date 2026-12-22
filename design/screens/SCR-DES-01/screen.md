@@ -2,8 +2,8 @@
 id: SCR-DES-01
 title: Feature design workspace
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 2
 maturity: draft
 area: DES
 kind: View
@@ -11,8 +11,9 @@ serves: [F-DES-1, F-DES-3]
 satisfies: [F-DES-1.AC1, F-DES-1.AC2, F-DES-1.AC3, F-DES-1.AC4, F-DES-3.AC1]
 uses: [APP-4, APP-6, PAT-3]
 source: [SRC-2#SCR-DES-01, SRC-6#s11]
-hash: 0dc89078dd8c
+hash: 1b53b7ca8857
 pins: [definition@0.2.0]
+refs: [DLG-DES-01, DLG-DES-02, DLG-TRC-01, SCR-CALL-02, SCR-DES-02]
 ---
 
 E1: Features | features of the definition with the count of designs and pending issues | one feature selected at a time; a suspect badge when a design is suspect

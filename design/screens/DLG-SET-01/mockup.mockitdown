@@ -4,13 +4,13 @@ import SwiftUI
 VStack(alignment: .leading, spacing: 12) {
   Text("New workspace").font(.title3)
   Form {
-    TextField("Name", text: "CallSheet").id("E1")
+    TextField("Name", text: "CallSheet").id("E1").callout(1, alignment: .topTrailing)
     LabeledContent("Projects folder") {
       HStack { Text("~/Projects/CallSheet").font(.callout); Spacer(); Button("Choose…") }
-    }.id("E2")
+    }.id("E2").callout(2, alignment: .topTrailing)
   }
-  Text("4 projects found below this folder. They are listed for you to choose next.").font(.caption).foregroundStyle(.secondary).id("E3")
-  HStack { Spacer(); Button("Cancel"); Button("Create").buttonStyle(.borderedProminent).id("E4") }
+  Text("4 projects found below this folder. They are listed for you to choose next.").font(.caption).foregroundStyle(.secondary).id("E3").callout(3, alignment: .topTrailing)
+  HStack { Spacer(); Button("Cancel"); Button("Create").buttonStyle(.borderedProminent).id("E4").callout(4, alignment: .top) }
 }
 .padding(16)
 .frame(width: 520)

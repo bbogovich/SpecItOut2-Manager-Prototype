@@ -2,8 +2,8 @@
 id: SCR-SPEC-01
 title: Specification document with annotations
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 2
 maturity: draft
 area: SPEC
 kind: View
@@ -11,8 +11,9 @@ serves: [F-SPEC-3, F-SPEC-4]
 satisfies: [F-SPEC-3.AC2, F-SPEC-3.AC3, F-SPEC-4.AC4, F-SPEC-4.AC5]
 uses: [SCR-DOC-01, PAT-6, PAT-4, ST-8]
 source: [SRC-2#SCR-SPEC-01, SRC-10#annotations]
-hash: 3c878ae9f51d
+hash: ab66fba71ff2
 pins: [definition@0.2.0]
+refs: [DLG-DOC-01, DLG-TRC-01, UC-SPEC-03]
 ---
 
 E1: Page bar | the page's path in the specification and its version | the breadcrumb opens the sections of the page; Annotations shows or hides the layer

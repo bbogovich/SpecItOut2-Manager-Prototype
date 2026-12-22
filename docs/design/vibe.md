@@ -494,11 +494,11 @@ VStack(alignment: .leading, spacing: 10) {
     Text("Question from the implementer, 14:51").font(.caption).foregroundStyle(.secondary)
     Text("R-SHOT-009 says \"filter by crew\" but the model has no crew field. Should I add a crew list to each shot, or filter on the department name?")
   }
-  .padding(8).border(.separator).cornerRadius(6).id("E1")
-  RadioGroup("Options offered") { RadioButton("Add a crew list to each shot", selected: true); RadioButton("Filter on the department name") }.id("E2")
-  TextField("Add detail", text: "Crew is a list of handles, shown as chips.").id("E3")
+  .padding(8).border(.separator).cornerRadius(6).id("E1").callout(1, alignment: .topTrailing)
+  RadioGroup("Options offered") { RadioButton("Add a crew list to each shot", selected: true); RadioButton("Filter on the department name") }.id("E2").callout(2, alignment: .topTrailing)
+  TextField("Add detail", text: "Crew is a list of handles, shown as chips.").id("E3").callout(3, alignment: .topTrailing)
   Text("Waiting behind it: #45 Crew call list").font(.caption).foregroundStyle(.secondary)
-  HStack { Button("Open R-SHOT-009"); Spacer(); Button("Cancel"); Button("Answer and re-queue").buttonStyle(.borderedProminent).id("E4") }
+  HStack { Button("Open R-SHOT-009"); Spacer(); Button("Cancel"); Button("Answer and re-queue").buttonStyle(.borderedProminent).id("E4").callout(4, alignment: .top) }
 }
 .padding(16).frame(width: 520)
 ```
@@ -507,7 +507,9 @@ VStack(alignment: .leading, spacing: 10) {
 
 - state answered meanwhile: someone answered → "Answered 2 min ago by ben"; Close only (PAT-9)
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
@@ -515,6 +517,8 @@ VStack(alignment: .leading, spacing: 10) {
 | Options | the options the agent offered | one choice; none is preselected when the agent had no preference |
 | Detail | free text | added to the answer |
 | Answer and re-queue | records the comment, sets feedback-provided then ready and queues the issue again | disabled until an option or text is given |
+
+</div>
 
 **Entry and exit.**
 
@@ -544,21 +548,21 @@ VStack(alignment: .leading, spacing: 10) {
     Label("No open questions", systemImage: "checkmark.circle.fill")
     Label("Health is yellow, not red", systemImage: "checkmark.circle.fill")
   }
-  .id("E1")
+  .id("E1").callout(1, alignment: .topTrailing)
   VStack(alignment: .leading, spacing: 4) {
     Text("Known gaps").font(.headline)
     TextField("Gap", text: "Two screens have no mockup; the export screen is drawn in the next project.")
     Button("Add gap", systemImage: "plus")
   }
-  .id("E2")
-  Text("Freezing stops the run, tags main, docs and issues as proto-v0.9.0, and makes the prototype read-only.").font(.caption).foregroundStyle(.secondary).id("E3")
+  .id("E2").callout(2, alignment: .topTrailing)
+  Text("Freezing stops the run, tags main, docs and issues as proto-v0.9.0, and makes the prototype read-only.").font(.caption).foregroundStyle(.secondary).id("E3").callout(3, alignment: .topTrailing)
   Form {
     TextField("Layout", text: "federated")
     TextField("Projects", text: "ShotList (definition), ShotList-Design, ShotList-Spec, ShotList-macOS")
   }
-  .id("E4")
+  .id("E4").callout(4, alignment: .topTrailing)
   Text("The prototype stays frozen and is never converted.").font(.caption)
-  HStack { Button("Cancel"); Spacer(); Button("Back"); Button("Graduate…").buttonStyle(.borderedProminent).id("E5") }
+  HStack { Button("Cancel"); Spacer(); Button("Back"); Button("Graduate…").buttonStyle(.borderedProminent).id("E5").callout(5, alignment: .top) }
 }
 .padding(16).frame(width: 560)
 ```
@@ -568,7 +572,9 @@ VStack(alignment: .leading, spacing: 10) {
 - state step 2: decision → the person's reason is required before Freeze
 - state failed after freeze: the new projects were not created → the prototype stays frozen; Retry targets only
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
@@ -577,6 +583,8 @@ VStack(alignment: .leading, spacing: 10) {
 | Freeze notice | what freezing does | read-only; stops the run first |
 | Targets | layout, project names and implementation kind | federated, consolidated or standalone |
 | Graduate | the final confirmation | records the decision, freezes, creates the SpecItOut projects |
+
+</div>
 
 **Entry and exit.**
 
@@ -602,10 +610,10 @@ VStack(alignment: .leading, spacing: 10) {
     HStack { IDChip(id: "R-SHOT-004"); Text("C2").font(.caption) }
     Text("A drag handle on each row reorders shots inside a scene.").font(.callout)
   }
-  .padding(8).border(.separator).cornerRadius(6).id("E1")
+  .padding(8).border(.separator).cornerRadius(6).id("E1").callout(1, alignment: .topTrailing)
   Text("or, for code: Sources/ShotList/ShotStore.swift:84-97").font(.caption).foregroundStyle(.secondary)
-  TextField("What do you want?", text: "Show the scene number on the handle too.").frame(height: 70).id("E2")
-  HStack { Button("Add another citation"); Spacer(); Button("Cancel"); Button("Send to the chat session").buttonStyle(.borderedProminent).id("E3") }
+  TextField("What do you want?", text: "Show the scene number on the handle too.").frame(height: 70).id("E2").callout(2, alignment: .topTrailing)
+  HStack { Button("Add another citation"); Spacer(); Button("Cancel"); Button("Send to the chat session").buttonStyle(.borderedProminent).id("E3").callout(3, alignment: .top) }
 }
 .padding(16).frame(width: 480)
 ```
@@ -614,13 +622,17 @@ VStack(alignment: .leading, spacing: 10) {
 
 - state session busy: the chat session is handling another prompt → the prompt waits and is sent when it is idle
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
 | Citation | the selected item and clause, or file and line range, with its text | read-only; Add another citation adds more |
 | Prompt text | free text | required |
 | Send to the chat session | types the citations and the text into the prototype's chat session | switches to the Prompt view |
+
+</div>
 
 **Entry and exit.**
 
@@ -638,7 +650,7 @@ VStack(alignment: .leading, spacing: 10) {
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Prototype window: Run view", id: "SCR-VIBE-01", device: .desktop, chrome: "none")
+@Screen(title: "Prototype window: Run view", id: "SCR-VIBE-01", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Run", "Site", "Health"], view: "Run", role: "Prototyper", selection: "ShotList-Prototype", inbox: 1) content: {
   VStack(alignment: .leading, spacing: 8) {
@@ -651,8 +663,8 @@ SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Ru
         Button("Play", systemImage: "play.fill")
         Button("Pause", systemImage: "pause.fill")
         Button("Stop", systemImage: "stop.fill")
-      }.id("E2")
-      Pill(text: "code: yellow", tint: "#f08c00").id("E3")
+      }.id("E2").callout(2, alignment: .topTrailing)
+      Pill(text: "code: yellow", tint: "#f08c00").id("E3").callout(3, alignment: .topTrailing)
     }
     List {
       Row("#41 Shot list sorted by scene", subtitle: "S1: Core list · implementer working", detail: "in-progress").selected()
@@ -661,12 +673,12 @@ SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Ru
       Row("#40 Empty state for a new list", subtitle: "S1: Core list · finished 13:48", detail: "done")
       Row("#44 Filter by crew member", subtitle: "S2: Export · needs an answer", detail: "failed")
     }
-    .id("E1")
+    .id("E1").callout(1, alignment: .topTrailing)
     VStack(alignment: .leading, spacing: 4) {
       Text("Held back while code health is red").font(.headline)
       Text("None now. Features wait here with the reason when code health turns red; refactor issues still run.").font(.caption).foregroundStyle(.secondary)
     }
-    .padding(8).border(.separator).cornerRadius(6).id("E4")
+    .padding(8).border(.separator).cornerRadius(6).id("E4").callout(4, alignment: .topTrailing)
   }
   .padding(12)
 } inspector: {
@@ -677,7 +689,7 @@ SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Ru
     Text("Floors: tests · docs check · commit trailers").font(.caption).foregroundStyle(.secondary)
     Button("Open the runner").buttonStyle(.borderedProminent)
   }
-  .padding(10).frame(width: 280).id("E5")
+  .padding(10).frame(width: 280).id("E5").callout(5, alignment: .topTrailing)
 } terminal: {
   AgentDock(tabs: ["Chat", "Runner · #41", "Terminal"], lines: ["⏺ vio run next  → #41 handed to a fresh prototype-implementer", "⏺ swift test --filter ShotListTests", "  ✓ 9 passed", "⏺ vio commit 41 --summary \"Sort shots by scene\""])
 }
@@ -691,7 +703,9 @@ SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Ru
 - state empty: no entries → "Nothing queued" with Prompt a change
 - state failed: an entry failed → row in red with the reason; the Inbox gains a row if the reason is clarification
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
@@ -700,6 +714,8 @@ SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Ru
 | Health chip | code status from the health check: green, yellow or red | click opens the Health view (⌘4); red holds features back |
 | Held back | planned feature entries held by health, with the reason | refactor entries still run; Continue anyway restarts Play with red allowed |
 | Runner inspector | the selected entry's issue, its runner session and the floors | Open the runner opens its tab in the dock |
+
+</div>
 
 **Entry and exit.**
 
@@ -718,7 +734,7 @@ SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Ru
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Prompt view", id: "SCR-VIBE-02", device: .desktop, chrome: "none")
+@Screen(title: "Prompt view", id: "SCR-VIBE-02", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Run", "Site", "Health"], view: "Prompt", role: "Prototyper", selection: "ShotList-Prototype", inbox: 1) content: {
   VStack(alignment: .leading, spacing: 8) {
@@ -728,15 +744,15 @@ SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Ru
       Text("Let me sort the shot list by scene and add a drag handle to re-order shots.")
       Text("Classified: feature · documents 0.8.0 → 0.9.0").font(.caption).foregroundStyle(.secondary)
     }
-    .padding(8).border(.separator).cornerRadius(6).id("E1")
+    .padding(8).border(.separator).cornerRadius(6).id("E1").callout(1, alignment: .topTrailing)
     VStack(alignment: .leading, spacing: 6) {
       Text("Created or changed by this prompt").font(.headline)
       HStack(spacing: 6) { IDChip(id: "F-3"); IDChip(id: "UC-LIST-02"); IDChip(id: "SCR-LIST-01"); IDChip(id: "R-SHOT-004"); IDChip(id: "TC-12") }
       Text("Issues filed at ready").font(.caption).foregroundStyle(.secondary)
       HStack(spacing: 6) { IDChip(id: "#41"); IDChip(id: "#42") }
     }
-    .padding(8).id("E2")
-    Text("No code was changed. Code changes only when an issue runs.").font(.caption).foregroundStyle(.secondary).id("E3")
+    .padding(8).id("E2").callout(2, alignment: .topTrailing)
+    Text("No code was changed. Code changes only when an issue runs.").font(.caption).foregroundStyle(.secondary).id("E3").callout(3, alignment: .topTrailing)
     Spacer()
   }
   .padding(12)
@@ -748,7 +764,7 @@ SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Ru
     Text("Quotes the prompt, cites R-SHOT-004").font(.caption).foregroundStyle(.secondary)
     Button("Open in Run").buttonStyle(.borderedProminent)
   }
-  .padding(10).frame(width: 260).id("E4")
+  .padding(10).frame(width: 260).id("E4").callout(4, alignment: .topTrailing)
 } terminal: {
   AgentDock(tabs: ["Chat · vibe-change", "Terminal"], lines: ["> Let me sort the shot list by scene and add a drag handle to re-order shots.", "⏺ classify: feature", "⏺ define F-3 · design UC-LIST-02, SCR-LIST-01 · specify R-SHOT-004 (TC-12)", "⏺ vio issues create … --label ready  → #41, #42", "Ask anything about the prototype, or describe a change…"])
 }
@@ -761,7 +777,9 @@ SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Ru
 - state working: the session is handling a prompt → the dock tab shows working; E2 shows items as they are recorded
 - state frozen: graduated → the view is read-only and the prompt line is hidden (UXR-VIBE-002)
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
@@ -769,6 +787,8 @@ SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Ru
 | Created or changed | ID chips of the items the prompt wrote, and the issues filed at ready | each chip opens its item in the Site view; an issue chip opens it in the Run view |
 | No-code note | whether any source file changed | always "No code was changed" while a prompt is handled; there is no edit-code action in this view (UXR-VIBE-001) |
 | Selected item | the chip chosen in E2, its title and what it cites | Open in Run or Open in Site |
+
+</div>
 
 **Entry and exit.**
 
@@ -787,14 +807,14 @@ SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Ru
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "As-built site with changes", id: "SCR-VIBE-03", device: .desktop, chrome: "none")
+@Screen(title: "As-built site with changes", id: "SCR-VIBE-03", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Run", "Site", "Health"], view: "Site", role: "Prototyper", selection: "ShotList-Prototype", inbox: 1) content: {
   VStack(alignment: .leading, spacing: 8) {
     HStack(spacing: 8) {
       Picker("Tier", selection: "Specification") { Text("Definition"); Text("Design"); Text("Specification"); Text("Implementation") }.pickerStyle(.segmented)
       Spacer()
-      Pill(text: "7 changed since 09:40", tint: "#e8590c").id("E2")
+      Pill(text: "7 changed since 09:40", tint: "#e8590c").id("E2").callout(2, alignment: .topTrailing)
       Button("Compare versions…", systemImage: "arrow.triangle.2.circlepath")
       Button("Mark all as seen")
     }
@@ -803,10 +823,10 @@ SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Ru
       HStack(spacing: 6) { Pill(text: "changed", tint: "#e8590c"); Text("0.8.0 → 0.9.0").font(.caption).foregroundStyle(.secondary) }
       Text("C1: The list is sorted by scene number, then by shot number.")
       Text("C2: A drag handle on each row reorders shots inside a scene.").background("#fff3bf")
-      HStack { Button("Prompt about this", systemImage: "bubble.left").buttonStyle(.borderedProminent).id("E3"); Text("⌥⌘A").font(.caption).foregroundStyle(.secondary) }
+      HStack { Button("Prompt about this", systemImage: "bubble.left").buttonStyle(.borderedProminent).id("E3").callout(3, alignment: .top); Text("⌥⌘A").font(.caption).foregroundStyle(.secondary) }
       Text("TC-12 Reordering keeps scene numbers unchanged.").font(.callout)
     }
-    .padding(12).border(.separator).cornerRadius(6).id("E1")
+    .padding(12).border(.separator).cornerRadius(6).id("E1").callout(1, alignment: .topTrailing)
     Spacer()
   }
   .padding(12)
@@ -817,7 +837,7 @@ SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Ru
     Row("UC-LIST-02", subtitle: "new")
     Row("SCR-LIST-01", subtitle: "changed · E4 added")
   }
-  .padding(10).frame(width: 260).id("E4")
+  .padding(10).frame(width: 260).id("E4").callout(4, alignment: .topTrailing)
 } terminal: {
   AgentDock(tabs: ["Chat · vibe-change"], lines: ["Waiting for a prompt."])
 }
@@ -829,7 +849,9 @@ SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Ru
 - state nothing changed: no changes → "Nothing changed since 09:40" and the last three changes
 - state frozen: graduated → read-only; Prompt about this is not offered (UXR-VIBE-002)
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
@@ -837,6 +859,8 @@ SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Ru
 | Changed strip | count and time of the last look | click lists the changed items; Mark all as seen moves the pointer |
 | Prompt about this | the selected item, clause or code line | opens the sheet (DLG-VIBE-03); also ⌥⌘A and the context menu |
 | Changed list | items changed since the last look with the kind of change | click scrolls to the item with the change against the old version |
+
+</div>
 
 **Entry and exit.**
 
@@ -855,7 +879,7 @@ SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Ru
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Health and audit", id: "SCR-VIBE-04", device: .desktop, chrome: "none")
+@Screen(title: "Health and audit", id: "SCR-VIBE-04", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Run", "Site", "Health"], view: "Health", role: "Prototyper", selection: "ShotList-Prototype", inbox: 1) content: {
   VStack(alignment: .leading, spacing: 10) {
@@ -867,7 +891,7 @@ SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Ru
       Spacer()
       Button("Run tests", systemImage: "checkmark.seal")
     }
-    .id("E1")
+    .id("E1").callout(1, alignment: .topTrailing)
     VStack(alignment: .leading, spacing: 4) {
       Text("Files changed most often").font(.headline)
       List {
@@ -875,9 +899,9 @@ SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Ru
         Row("Sources/ShotList/ListView.swift", subtitle: "6 of the last 11 issues")
       }
     }
-    .id("E2")
+    .id("E2").callout(2, alignment: .topTrailing)
     HStack(spacing: 8) {
-      Button("Run audit", systemImage: "magnifyingglass").buttonStyle(.borderedProminent).id("E3")
+      Button("Run audit", systemImage: "magnifyingglass").buttonStyle(.borderedProminent).id("E3").callout(3, alignment: .top)
       Text("Files an audit issue, corrects documents, queues refactors.").font(.caption).foregroundStyle(.secondary)
       Spacer()
       Button("Graduate…", systemImage: "flag")
@@ -890,7 +914,7 @@ SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Ru
     Text("Advice").font(.headline)
     Text("Code is yellow: two files change in most issues. An audit is due; refactor issues will be queued at high priority.").font(.caption)
   }
-  .padding(10).frame(width: 260).id("E4")
+  .padding(10).frame(width: 260).id("E4").callout(4, alignment: .topTrailing)
 } terminal: {
   AgentDock(tabs: ["Chat · vibe-change", "Audit"], lines: ["⏺ vio health", "  status: yellow · code_status: yellow · audit_due: true · since_audit: 11"])
 }
@@ -901,7 +925,9 @@ SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Ru
 - state red: code status red → banner "Features are held back" with Continue anyway and the refactor issues that would clear it
 - state frozen: graduated → the health snapshot taken at freezing, read-only
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
@@ -909,6 +935,8 @@ SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Ru
 | Hot spots | files changed in most recent issues | click opens the file in a code view; no edit action |
 | Run audit | the audit that would run and the refactors it would queue | starts the audit session; disabled while the run is playing a feature |
 | Advice | the health check's advice | read-only |
+
+</div>
 
 **Entry and exit.**
 

@@ -2,8 +2,8 @@
 id: SCR-IMPL-01
 title: Queue by work item
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 2
 maturity: draft
 area: IMPL
 kind: View
@@ -11,8 +11,9 @@ serves: [F-IMPL-1, F-IMPL-2]
 satisfies: [F-IMPL-1.AC1, F-IMPL-1.AC2, F-IMPL-1.AC3, F-IMPL-1.AC7]
 uses: [PAT-2, PAT-4, PAT-9, APP-2, APP-6]
 source: [SRC-2#SCR-IMPL-01]
-hash: 09f32db46cad
+hash: 8eadd18930f6
 pins: [definition@0.2.0]
+refs: [DLG-IMPL-01, DLG-IMPL-02, DLG-SESS-01, SCR-IMPL-02, SCR-REV-01]
 ---
 
 E1: Work item groups | implementation issues grouped by work item, in the order `sio plan` records | a header shows the work item chip, title, a count per label and the group's next action; groups collapse

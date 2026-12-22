@@ -199,25 +199,25 @@ VStack(alignment: .leading, spacing: 10) {
   HStack(spacing: 8) {
     TextField("Title", text: "Camera call time blank after reopening the show").frame(maxWidth: .infinity)
     Picker("Priority", selection: "high") { Text("critical"); Text("high"); Text("medium"); Text("low") }
-  }.id("E1")
+  }.id("E1").callout(1, alignment: .topTrailing)
   VStack(alignment: .leading, spacing: 4) {
     Text("Report").font(.subheadline)
     Text("Steps: 1 Open the sample show. 2 Enter 07:30 for Camera and 09:00 for Grip. 3 Close and reopen.").font(.caption)
     Text("Expected: Camera 07:30, Grip 09:00.   Observed: Grip shows 09:00, Camera is blank.").font(.caption)
-  }.padding(8).border(.separator).cornerRadius(6).id("E2")
+  }.padding(8).border(.separator).cornerRadius(6).id("E2").callout(2, alignment: .topTrailing)
   HStack(spacing: 6) {
     Text("Inherits").font(.caption).foregroundStyle(.secondary)
     IDChip(id: "V-7"); IDChip(id: "F-12"); IDChip(id: "R-CAL-004"); IDChip(id: "TC-CAL-004.2"); Text("build 0.9.2").font(.caption)
-  }.id("E3")
+  }.id("E3").callout(3, alignment: .topTrailing)
   VStack(alignment: .leading, spacing: 4) {
     Checkbox("reopen-camera-blank.png · 212 KB", isOn: true)
     Checkbox("run-0412.log · 4 KB", isOn: true)
-  }.id("E4")
+  }.id("E4").callout(4, alignment: .topTrailing)
   HStack {
     Text("Lands at triage for the Developer").font(.caption).foregroundStyle(.secondary)
     Spacer()
     Button("Cancel")
-    Button("File bug").buttonStyle(.borderedProminent).id("E5")
+    Button("File bug").buttonStyle(.borderedProminent).id("E5").callout(5, alignment: .top)
   }
 }
 .padding(16).frame(width: 560)
@@ -227,7 +227,9 @@ VStack(alignment: .leading, spacing: 10) {
 
 - state existing: an open bug exists for the item → the sheet offers 'Add to #58' instead
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
@@ -236,6 +238,8 @@ VStack(alignment: .leading, spacing: 10) {
 | Inherited references | item, work item, requirement, test case and build | chips, not editable; absent for an exploratory bug |
 | Evidence | the run's evidence | each file can be unticked |
 | File bug | the primary button | records the failed result and files the bug at triage in one step |
+
+</div>
 
 **Entry and exit.**
 
@@ -251,11 +255,15 @@ VStack(alignment: .leading, spacing: 10) {
 
 **States.** _Empty · loading · populated · error · read-only._
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
 | Items | `sio items status` of the work item | state, requirement and last result of each verification item |
+
+</div>
 
 **Entry and exit.**
 
@@ -272,14 +280,14 @@ VStack(alignment: .leading, spacing: 10) {
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Item run — BuildItOut", id: "SCR-TEST-02", device: .desktop, chrome: "none")
+@Screen(title: "Item run — BuildItOut", id: "SCR-TEST-02", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["Queue", "Sessions", "Review", "Verify", "Bugs", "Ledger"], view: "Verify", role: "QA Tester", selection: "CallSheet-macOS") content: {
   VStack(alignment: .leading, spacing: 10) {
     VStack(alignment: .leading, spacing: 4) {
       HStack { IDChip(id: "V-7"); Text("Call time shown per department").font(.title3); Pill(text: "open", tint: "#868e96") }
       HStack { IDChip(id: "F-12"); IDChip(id: "R-CAL-004"); IDChip(id: "TC-CAL-004.2"); Text("Build 0.9.2 · commit 7c1e90a").font(.caption).foregroundStyle(.secondary) }
-    }.id("E1")
+    }.id("E1").callout(1, alignment: .topTrailing)
     VStack(alignment: .leading, spacing: 4) {
       Text("Steps").font(.headline)
       Checkbox("1  Open CallSheet and the sample show 'Harbor Lights'", isOn: true)
@@ -287,7 +295,7 @@ SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["
       Checkbox("3  Enter 07:30 for Camera and 09:00 for Grip")
       Checkbox("4  Close and reopen the show")
       Checkbox("5  Read the call time of each department")
-    }.id("E2")
+    }.id("E2").callout(2, alignment: .topTrailing)
     HStack(alignment: .top, spacing: 12) {
       VStack(alignment: .leading, spacing: 4) {
         Text("Expected").font(.headline)
@@ -297,19 +305,19 @@ SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["
         Text("Observed").font(.headline)
         TextField("What happened", text: "Grip shows 09:00, Camera is blank after reopening.")
       }.frame(maxWidth: .infinity)
-    }.id("E3")
+    }.id("E3").callout(3, alignment: .topTrailing)
     VStack(alignment: .leading, spacing: 4) {
       Text("Evidence").font(.headline)
       HStack { Chip("reopen-camera-blank.png · 212 KB"); Chip("run-0412.log · 4 KB") }
       Text("Drop files here or paste a screenshot").font(.caption).foregroundStyle(.secondary).padding(8).border(.separator).cornerRadius(6)
-    }.id("E4")
+    }.id("E4").callout(4, alignment: .topTrailing)
     HStack(spacing: 8) {
       Button("Pass")
       Button("Fail and file bug…").buttonStyle(.borderedProminent)
       Button("Skip")
       Spacer()
       Button("Run with agent", systemImage: "sparkles")
-    }.id("E5")
+    }.id("E5").callout(5, alignment: .topTrailing)
   }.padding(14)
 } inspector: {
   EmptyView()
@@ -323,7 +331,9 @@ SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["
 - state no build: no build of the work item is available → banner with how to build it; the item is Blocked
 - state replaced: the item was replaced while open → banner with the new item (PAT-9)
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
@@ -332,6 +342,8 @@ SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["
 | Expected and observed | the item's expected result and the person's observed text | observed is a text field; both are recorded with the result |
 | Evidence | files attached to this run | drop files, paste screenshots; each shows name, size and a preview; a failed item shows the evidence of earlier runs separately |
 | Result | Pass, Fail and Skip | Pass needs observed text and evidence; Pass on a failed item needs new evidence; Fail opens the bug sheet (DLG-TEST-01) |
+
+</div>
 
 **Entry and exit.**
 

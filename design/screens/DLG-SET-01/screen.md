@@ -2,8 +2,8 @@
 id: DLG-SET-01
 title: New workspace
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 3
 maturity: draft
 area: SET
 kind: Sheet
@@ -11,8 +11,9 @@ serves: [F-SET-2]
 satisfies: [F-SET-2.AC1]
 over: SCR-SET-02
 source: [SRC-2#DLG-SET-01]
-hash: 3a93153c36b6
+hash: 2e766cf9c5b8
 pins: [definition@0.2.0]
+refs: [DLG-SET-02]
 ---
 
 E1: Name | free text | required and unique among workspaces

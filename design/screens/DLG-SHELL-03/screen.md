@@ -2,8 +2,8 @@
 id: DLG-SHELL-03
 title: Workspace and project context menu
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 2
 maturity: draft
 area: SHELL
 kind: Popover
@@ -11,8 +11,9 @@ serves: [F-SHELL-3, F-SHELL-2]
 satisfies: [F-SHELL-3.AC4, F-SHELL-2.AC1, F-SHELL-2.AC2]
 uses: [APP-6, PAT-7]
 source: [SRC-2#DLG-SHELL-03, SRC-2#UC-SET-04]
-hash: 65dbfec1e1bf
+hash: 96dc6aa1f315
 pins: [definition@0.2.0]
+refs: [DLG-CMN-04, SCR-SET-01, SCR-SHELL-01, UC-SHELL-01, UXR-SHELL-002]
 ---
 
 E1: Workspaces | every workspace on this machine, the current one checked, each with the number of decisions waiting | choosing one switches this window to it at the place last held there (UXR-SHELL-002)

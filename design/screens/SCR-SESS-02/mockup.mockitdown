@@ -1,6 +1,6 @@
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Agents and session detail — SpecItOut", id: "SCR-SESS-02", device: .desktop, chrome: "none")
+@Screen(title: "Agents and session detail — SpecItOut", id: "SCR-SESS-02", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "SpecItOut", views: ["Define", "Specify", "Release", "Trace"], view: "Define", role: "Solo", selection: "Agents") content: {
   VStack(alignment: .leading, spacing: 8) {
@@ -12,9 +12,9 @@ SIOWindow(app: "SpecItOut", views: ["Define", "Specify", "Release", "Trace"], vi
       TableRow { SessionRow(name: "Idle", state: "idle"); Text("SpecItOut"); Text("CallSheet Definition"); Text("Reviewer · F-12"); Text("6 min"); Text("31k") }
       TableRow { SessionRow(name: "Failed", state: "failed"); Text("SpecItOut"); Text("CallSheet-Spec"); Text("Spec author · F-14"); Text("1 h"); Text("57k") }
     }
-    .id("E1")
+    .id("E1").callout(1, alignment: .topTrailing)
     HStack { Button("Show", systemImage: "arrow.right").buttonStyle(.borderedProminent); Button("Stop", systemImage: "stop.fill"); Button("Transcript", systemImage: "doc.text"); Spacer(); Text("Hosted by VibeItOut · started 14:02 · hooks reporting").font(.caption).foregroundStyle(.secondary) }
-    .id("E3")
+    .id("E3").callout(3, alignment: .topTrailing)
   }
   .padding(12)
 } inspector: {
@@ -26,7 +26,7 @@ SIOWindow(app: "SpecItOut", views: ["Define", "Specify", "Release", "Trace"], vi
     Text("14:19 Notification permission_prompt").font(.caption).monospaced()
     Text("Model opus · 84k tokens · $1.42").font(.caption).foregroundStyle(.secondary)
   }
-  .padding(10).frame(width: 300).id("E2")
+  .padding(10).frame(width: 300).id("E2").callout(2, alignment: .topTrailing)
 } terminal: {
   AgentDock(tabs: ["Run · ShotList", "Implementer · #41"], lines: ["⏺ Waiting for permission to run: vio commit 12 …"])
 }

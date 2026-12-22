@@ -2,8 +2,8 @@
 id: SCR-DEF-02
 title: Feature detail
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 3
 maturity: draft
 area: DEF
 kind: View
@@ -11,8 +11,9 @@ serves: [F-DEF-2, F-DEF-1, F-DEF-3]
 satisfies: [F-DEF-2.AC1, F-DEF-2.AC5, F-DEF-2.AC6, F-DEF-2.AC7, F-DEF-1.AC3]
 uses: [APP-1, PAT-1, PAT-3, PAT-4, PAT-9]
 source: [SRC-2#SCR-DEF-02, SRC-2#UXD-19]
-hash: 0008ccd168cc
+hash: 6d34de609dbd
 pins: [definition@0.2.0]
+refs: [DLG-CMN-02, DLG-DEF-02, DLG-DEF-03, DLG-GATE-01, F-12, SCR-DEF-01, SCR-DEF-03, SCR-SHELL-06, SCR-TRC-01]
 ---
 
 E1: Approve… | the Define gate for this item | primary and prominent; disabled with a reason on hover while a marker is unanswered, the check fails or the item is not at ready; opens the gate sheet (DLG-GATE-01)

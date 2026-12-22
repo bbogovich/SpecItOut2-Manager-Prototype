@@ -2,8 +2,8 @@
 id: DLG-DEF-03
 title: Hold or withdraw work item
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 3
 maturity: draft
 area: DEF
 kind: Sheet
@@ -12,8 +12,9 @@ satisfies: [F-DEF-4.AC1, F-DEF-4.AC2, F-DEF-4.AC3]
 uses: [PAT-1, PAT-5]
 over: SCR-DEF-02
 source: [SRC-2#DLG-DEF-03]
-hash: 04c939f72024
+hash: 8508fd42e6e5
 pins: [definition@0.2.0]
+refs: [DLG-CMN-03, SCR-DEF-01, SCR-DEF-02]
 ---
 
 E1: Mode | Put on hold or Withdraw | hold needs a reason and may take a date for a reminder; withdraw needs a reason

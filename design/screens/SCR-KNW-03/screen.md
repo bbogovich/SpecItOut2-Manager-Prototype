@@ -2,8 +2,8 @@
 id: SCR-KNW-03
 title: Vault note
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 2
 maturity: draft
 area: KNW
 kind: Pane
@@ -11,8 +11,9 @@ serves: [F-KNW-1]
 satisfies: [F-KNW-1.AC1, F-KNW-1.AC2]
 uses: [PAT-4]
 source: [SRC-2#SCR-KNW-03]
-hash: a6bc609680e0
+hash: 8ff0fadf9a48
 pins: [definition@0.2.0]
+refs: [DLG-CMN-04]
 ---
 
 E1: Title and status | the note's title and status | read-only; a lock for read-only areas

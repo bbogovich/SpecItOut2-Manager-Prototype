@@ -2,8 +2,8 @@
 id: SCR-ARC-01
 title: Architect queue
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 2
 maturity: draft
 area: ARC
 kind: View
@@ -11,8 +11,9 @@ serves: [F-ARC-1, F-ARC-3]
 satisfies: [F-ARC-1.AC1, F-ARC-3.AC3]
 uses: [APP-5, APP-6, SCR-SHELL-06]
 source: [SRC-2#SCR-ARC-01]
-hash: 1b52dfdd0ae7
+hash: 8c77daf06599
 pins: [definition@0.2.0]
+refs: [DLG-ARC-04, SCR-ARC-02, SCR-ARC-04, SCR-CALL-02]
 ---
 
 E1: Queue | designs awaiting a verdict, features to evaluate, features awaiting architect review, spec-ready items and architecture items | grouped by kind, oldest first; a review row shows whether the impact analysis has run and how many specification issues are pending

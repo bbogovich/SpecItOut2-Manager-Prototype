@@ -2,8 +2,8 @@
 id: SCR-SPEC-02
 title: Incoming batches and spec issues
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 3
 maturity: draft
 area: SPEC
 kind: View
@@ -11,8 +11,9 @@ serves: [F-SPEC-1]
 satisfies: [F-SPEC-1.AC1, F-SPEC-1.AC2, F-SPEC-1.AC3]
 uses: [APP-1, PAT-4]
 source: [SRC-2#SCR-SPEC-02]
-hash: 0184f0934fa0
+hash: 2d1cdd4093b8
 pins: [definition@0.2.0]
+refs: [DLG-SESS-01, F-12, SCR-SPEC-01, SCR-SPEC-03]
 ---
 
 E1: Batches | requirements pushed from the definition, grouped by the work item they serve | each row shows the work item, requirement count, definition version, age and state: ready to draft, drafting, held for architect

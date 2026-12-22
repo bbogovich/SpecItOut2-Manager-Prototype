@@ -2,8 +2,8 @@
 id: SCR-DOC-01
 title: Documentation site viewer
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 2
 maturity: draft
 area: DOC
 kind: View
@@ -11,8 +11,9 @@ serves: [F-DOC-1, F-DOC-2, F-DOC-4]
 satisfies: [F-DOC-1.AC2, F-DOC-1.AC3, F-DOC-1.AC4, F-DOC-2.AC1, F-DOC-4.AC4]
 uses: [APP-6, PAT-6, PAT-9]
 source: [SRC-2#SCR-DOC-01, SRC-8#docs, SRC-10#annotations]
-hash: c2ec62c19c85
+hash: 9f493433475a
 pins: [definition@0.2.0]
+refs: [DLG-CMN-04, UC-DOC-02, UC-DOC-03, UC-DOC-06]
 ---
 
 E1: Toolbar | the project's tiers and versions | tier picker; version picker (Current, released versions, Unreleased); Changes toggle shows what changed since the last look; Annotate toggle arms annotation (⇧⌘A)

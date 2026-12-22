@@ -2,8 +2,8 @@
 id: DLG-SHELL-05
 title: New issue
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 3
 maturity: draft
 area: SHELL
 kind: Sheet
@@ -11,8 +11,9 @@ serves: [F-NAV-5]
 satisfies: [F-NAV-5.AC1, F-NAV-5.AC2, F-NAV-5.AC3, F-NAV-5.AC4, F-NAV-5.AC5]
 uses: [PAT-6, APP-6]
 source: [SRC-2#DLG-SHELL-05, SRC-2#UXD-6]
-hash: 2d74075ec5fe
+hash: f42ece6a9b7e
 pins: [definition@0.2.0]
+refs: [DLG-CMN-04, SCR-DOC-01]
 ---
 
 E1: Project | the project the issue is filed in, defaulting from the context | a pop-up of every project of the workspace; changing it changes the types offered

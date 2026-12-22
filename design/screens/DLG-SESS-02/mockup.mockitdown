@@ -4,10 +4,10 @@ import "sio/shell"
 
 VStack(alignment: .leading, spacing: 8) {
   HStack(spacing: 6) { Icon(name: "lock.fill").foregroundStyle("#f08c00"); Text("Implementer asks to run a tool").font(.headline) }
-  HStack { Text("Tool").frame(width: 70).foregroundStyle(.secondary); Text("Bash").font(.callout).monospaced() }.id("E1")
-  Text("swift test --filter IssueQueueTests").font(.callout).monospaced().padding(8).background("#f1f3f5").cornerRadius(6).id("E2")
+  HStack { Text("Tool").frame(width: 70).foregroundStyle(.secondary); Text("Bash").font(.callout).monospaced() }.id("E1").callout(1, alignment: .topTrailing)
+  Text("swift test --filter IssueQueueTests").font(.callout).monospaced().padding(8).background("#f1f3f5").cornerRadius(6).id("E2").callout(2, alignment: .topTrailing)
   Text("In ~/Projects/CallSheet/CallSheet-macOS · for issue #41").font(.caption).foregroundStyle(.secondary)
-  HStack { Button("Allow once").buttonStyle(.borderedProminent); Button("Allow always"); Button("Deny") }.id("E3")
-  Text("Chat transport only. In a terminal session this prompt stays in the terminal.").font(.caption).foregroundStyle(.secondary).id("E4")
+  HStack { Button("Allow once").buttonStyle(.borderedProminent); Button("Allow always"); Button("Deny") }.id("E3").callout(3, alignment: .topTrailing)
+  Text("Chat transport only. In a terminal session this prompt stays in the terminal.").font(.caption).foregroundStyle(.secondary).id("E4").callout(4, alignment: .topTrailing)
 }
 .padding(14).frame(width: 520).border("#f08c00").cornerRadius(8)

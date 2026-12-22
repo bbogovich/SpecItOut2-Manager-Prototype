@@ -1,6 +1,6 @@
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Health and audit", id: "SCR-VIBE-04", device: .desktop, chrome: "none")
+@Screen(title: "Health and audit", id: "SCR-VIBE-04", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Run", "Site", "Health"], view: "Health", role: "Prototyper", selection: "ShotList-Prototype", inbox: 1) content: {
   VStack(alignment: .leading, spacing: 10) {
@@ -12,7 +12,7 @@ SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Ru
       Spacer()
       Button("Run tests", systemImage: "checkmark.seal")
     }
-    .id("E1")
+    .id("E1").callout(1, alignment: .topTrailing)
     VStack(alignment: .leading, spacing: 4) {
       Text("Files changed most often").font(.headline)
       List {
@@ -20,9 +20,9 @@ SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Ru
         Row("Sources/ShotList/ListView.swift", subtitle: "6 of the last 11 issues")
       }
     }
-    .id("E2")
+    .id("E2").callout(2, alignment: .topTrailing)
     HStack(spacing: 8) {
-      Button("Run audit", systemImage: "magnifyingglass").buttonStyle(.borderedProminent).id("E3")
+      Button("Run audit", systemImage: "magnifyingglass").buttonStyle(.borderedProminent).id("E3").callout(3, alignment: .top)
       Text("Files an audit issue, corrects documents, queues refactors.").font(.caption).foregroundStyle(.secondary)
       Spacer()
       Button("Graduate…", systemImage: "flag")
@@ -35,7 +35,7 @@ SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Ru
     Text("Advice").font(.headline)
     Text("Code is yellow: two files change in most issues. An audit is due; refactor issues will be queued at high priority.").font(.caption)
   }
-  .padding(10).frame(width: 260).id("E4")
+  .padding(10).frame(width: 260).id("E4").callout(4, alignment: .topTrailing)
 } terminal: {
   AgentDock(tabs: ["Chat · vibe-change", "Audit"], lines: ["⏺ vio health", "  status: yellow · code_status: yellow · audit_due: true · since_audit: 11"])
 }

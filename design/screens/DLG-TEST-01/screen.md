@@ -2,8 +2,8 @@
 id: DLG-TEST-01
 title: File bug
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 3
 maturity: draft
 area: TEST
 kind: Sheet
@@ -12,8 +12,9 @@ satisfies: [F-TEST-2.AC1, F-TEST-2.AC2, F-TEST-2.AC3]
 uses: [PAT-1, PAT-4, APP-2]
 source: [SRC-2#DLG-TEST-01]
 over: SCR-TEST-02
-hash: d4da92e41376
+hash: 604e3c03cdda
 pins: [definition@0.2.0]
+refs: [R-CAL-004, SCR-TEST-02]
 ---
 
 E1: Title and priority | prefilled from the item and the first line of the observation | editable

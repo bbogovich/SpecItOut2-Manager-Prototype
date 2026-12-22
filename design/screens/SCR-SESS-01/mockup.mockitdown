@@ -13,7 +13,7 @@ VStack(alignment: .leading, spacing: 0) {
     Text("⌃`").font(.caption).foregroundStyle(.secondary)
   }
   .padding(6)
-  .id("E1")
+  .id("E1").callout(1, alignment: .topTrailing)
   Divider()
   HStack(spacing: 8) {
     Text("Run · ShotList").font(.headline)
@@ -26,15 +26,15 @@ VStack(alignment: .leading, spacing: 0) {
     Button("Stop", systemImage: "stop.fill")
   }
   .padding(8)
-  .id("E2")
+  .id("E2").callout(2, alignment: .topTrailing)
   HStack(spacing: 8) {
     Icon(name: "exclamationmark.triangle.fill").foregroundStyle("#f08c00")
     Text("Waiting for you. Claude asks for permission to run a command; answer in the terminal below.").font(.callout)
     Spacer()
   }
   .padding(8).background("#fff4e0")
-  .id("E4")
-  Terminal(lines: ["⏺ vio run play --issue 12", "  Do you want to run this command?", "  │ vio commit 12 --summary \"Add shot grid\"", "  ❯ 1. Yes   2. Yes, and don't ask again   3. No", "", "  (answer here — the app never types into this prompt)"])
-    .id("E3")
+  .id("E4").callout(4, alignment: .topTrailing)
+  TerminalPane(lines: ["⏺ vio run play --issue 12", "  Do you want to run this command?", "  │ vio commit 12 --summary \"Add shot grid\"", "  ❯ 1. Yes   2. Yes, and don't ask again   3. No", "", "  (answer here — the app never types into this prompt)"])
+    .id("E3").callout(3, alignment: .topTrailing)
 }
 .frame(width: 900)

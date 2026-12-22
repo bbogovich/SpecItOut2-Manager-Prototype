@@ -5,12 +5,12 @@ VStack(alignment: .leading, spacing: 10) {
   Text("New feature").font(.title3)
   Text("CallSheet ▸ Definition 0.4.0").font(.caption).foregroundStyle(.secondary)
   Form {
-    TextField("Title", text: "Export a call sheet as PDF").id("E1")
-    TextEditor(text: "People who cannot open the app need the sheet as a file. They should get one page per day, readable on a phone.").frame(height: 110).id("E2").ref("F-DEF-1.AC1")
-    Picker("Priority", selection: "Medium") { Text("High"); Text("Medium"); Text("Low") }.id("E3")
-    Picker("Personas", selection: "Production coordinator") { Text("Production coordinator"); Text("Crew member") }.id("E4")
+    TextField("Title", text: "Export a call sheet as PDF").id("E1").callout(1, alignment: .topTrailing)
+    TextEditor(text: "People who cannot open the app need the sheet as a file. They should get one page per day, readable on a phone.").frame(height: 110).id("E2").callout(2, alignment: .topTrailing).ref("F-DEF-1.AC1")
+    Picker("Priority", selection: "Medium") { Text("High"); Text("Medium"); Text("Low") }.id("E3").callout(3, alignment: .topTrailing)
+    Picker("Personas", selection: "Production coordinator") { Text("Production coordinator"); Text("Crew member") }.id("E4").callout(4, alignment: .topTrailing)
   }
   Text("An agent drafts criteria, use cases and personas from the brief. Nothing is approved until you decide it.").font(.caption).foregroundStyle(.secondary)
-  HStack { Spacer(); Button("Cancel"); Button("File feature").buttonStyle(.borderedProminent).id("E5") }
+  HStack { Spacer(); Button("Cancel"); Button("File feature").buttonStyle(.borderedProminent).id("E5").callout(5, alignment: .top) }
 }
 .padding(16).frame(width: 520)

@@ -94,7 +94,7 @@ VStack(alignment: .leading, spacing: 10) {
     Text("Plan: repository, ShotList-Prototype.docs worktree on branch docs, branch issues, CLAUDE.md, .claude/settings.json enabling vibeitout").font(.caption).foregroundStyle(.secondary)
     Button("Show full dry run")
   }.callout(2)
-  HStack { Spacer(); Button("Cancel"); Button("Create and open in VibeItOut").buttonStyle(.borderedProminent).callout(3) }
+  HStack { Spacer(); Button("Cancel"); Button("Create and open in VibeItOut").buttonStyle(.borderedProminent).callout(3, alignment: .top) }
 }
 .padding(16)
 .frame(width: 600)
@@ -117,7 +117,7 @@ VStack(alignment: .leading, spacing: 10) {
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "ShotList-Prototype — VibeItOut", device: .desktop, chrome: "none")
+@Screen(title: "ShotList-Prototype — VibeItOut", device: .desktop, chrome: "macos")
 SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Run", "Site", "Health"], view: "Prompt", role: "Prototyper", selection: "ShotList-Prototype", inbox: 0) content: {
   VStack(alignment: .leading, spacing: 8) {
     HStack { Text("Prompt").font(.title2); Spacer(); Button("Plan from a document…"); Checkbox("Queue after each prompt") }
@@ -152,7 +152,7 @@ In two steps you say what you want and read what the conversation wrote.
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Prompt view — first prompt", device: .desktop, chrome: "none")
+@Screen(title: "Prompt view — first prompt", device: .desktop, chrome: "macos")
 SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Run", "Site", "Health"], view: "Prompt", role: "Prototyper", selection: "ShotList-Prototype", inbox: 0) content: {
   VStack(alignment: .leading, spacing: 8) {
     HStack { Text("Prompt").font(.title2); Spacer(); Button("Plan from a document…"); Checkbox("Queue after each prompt", isOn: true).callout(1) }
@@ -188,7 +188,7 @@ SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Ru
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Prompt view — result", device: .desktop, chrome: "none")
+@Screen(title: "Prompt view — result", device: .desktop, chrome: "macos")
 SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Run", "Site", "Health"], view: "Prompt", role: "Prototyper", selection: "ShotList-Prototype", inbox: 0) content: {
   VStack(alignment: .leading, spacing: 8) {
     HStack { Text("Prompt").font(.title2); Spacer(); Button("Plan from a document…"); Checkbox("Queue after each prompt", isOn: true) }
@@ -215,7 +215,7 @@ SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Ru
     IDChip(id: "#2")
     Text("Status per shot").font(.callout)
     Text("Quotes the prompt, cites R-SHOT-002").font(.caption).foregroundStyle(.secondary)
-    Button("Open in Run").buttonStyle(.borderedProminent).callout(2)
+    Button("Open in Run").buttonStyle(.borderedProminent).callout(2, alignment: .top)
   }
   .padding(10).frame(width: 260)
 } terminal: {
@@ -243,7 +243,7 @@ In four steps you press Play, watch the agents, notice a question waiting for yo
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Run view — Play", device: .desktop, chrome: "none")
+@Screen(title: "Run view — Play", device: .desktop, chrome: "macos")
 SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Run", "Site", "Health"], view: "Run", role: "Prototyper", selection: "ShotList-Prototype", inbox: 0) content: {
   VStack(alignment: .leading, spacing: 8) {
     HStack(spacing: 8) {
@@ -251,7 +251,7 @@ SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Ru
       Pill(text: "stopped", tint: "#868e96")
       Spacer()
       HStack(spacing: 6) {
-        Button("Play", systemImage: "play.fill").buttonStyle(.borderedProminent).callout(1)
+        Button("Play", systemImage: "play.fill").buttonStyle(.borderedProminent).callout(1, alignment: .top)
         Button("Pause", systemImage: "pause.fill")
         Button("Stop", systemImage: "stop.fill")
       }
@@ -286,7 +286,7 @@ SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Ru
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Run view — running", device: .desktop, chrome: "none")
+@Screen(title: "Run view — running", device: .desktop, chrome: "macos")
 SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Run", "Site", "Health"], view: "Run", role: "Prototyper", selection: "ShotList-Prototype", inbox: 0) content: {
   VStack(alignment: .leading, spacing: 8) {
     HStack(spacing: 8) {
@@ -314,7 +314,7 @@ SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Ru
     IDChip(id: "#2")
     Text("Runner: prototype-implementer, fresh session").font(.caption)
     Text("Floors: tests · docs check · commit trailers").font(.caption).foregroundStyle(.secondary)
-    Button("Open the runner").buttonStyle(.borderedProminent).callout(2)
+    Button("Open the runner").buttonStyle(.borderedProminent).callout(2, alignment: .top)
   }
   .padding(10).frame(width: 280)
 } terminal: {
@@ -338,7 +338,7 @@ SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Ru
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Inbox — VibeItOut", device: .desktop, chrome: "none")
+@Screen(title: "Inbox — VibeItOut", device: .desktop, chrome: "macos")
 SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Run", "Site", "Health"], view: "Run", role: "Prototyper", selection: "Inbox", inbox: 1) content: {
   VStack(alignment: .leading, spacing: 8) {
     HStack { Text("Waiting on you as Prototyper").font(.title2); Text("1 decision").font(.callout).foregroundStyle(.secondary) }
@@ -354,7 +354,7 @@ SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Ru
     Text("Evidence").font(.headline)
     HStack { IDChip(id: "#2"); Pill(text: "needs-clarification", tint: "#f08c00") }
     Text("R-SHOT-002 does not say which status values a shot can have. The implementer stopped and asked. #3 waits behind it.").font(.caption)
-    Button("Answer…  ⌘↩").buttonStyle(.borderedProminent).callout(2)
+    Button("Answer…  ⌘↩").buttonStyle(.borderedProminent).callout(2, alignment: .top)
   }
   .padding(10).frame(width: 300)
 } terminal: {
@@ -387,10 +387,10 @@ VStack(alignment: .leading, spacing: 10) {
     Text("R-SHOT-002 says each shot has a status but not its values. Should the status be a fixed list (planned, shot, printed) or free text?")
   }
   .padding(8).border(.separator).cornerRadius(6)
-  RadioGroup("Options offered") { RadioButton("A fixed list: planned, shot, printed", selected: true).callout(1); RadioButton("Free text") }
+  RadioGroup("Options offered") { RadioButton("A fixed list: planned, shot, printed", selected: true).callout(1, alignment: .top); RadioButton("Free text") }
   TextField("Add detail", text: "Shown as a coloured chip; the first value is planned.").callout(2)
   Text("Waiting behind it: #3 Scene header with shot counts").font(.caption).foregroundStyle(.secondary)
-  HStack { Button("Open R-SHOT-002"); Spacer(); Button("Cancel"); Button("Answer and re-queue").buttonStyle(.borderedProminent).callout(3) }
+  HStack { Button("Open R-SHOT-002"); Spacer(); Button("Cancel"); Button("Answer and re-queue").buttonStyle(.borderedProminent).callout(3, alignment: .top) }
 }
 .padding(16).frame(width: 520)
 ```
@@ -416,7 +416,7 @@ In two steps you read the site with its changes marked, and send a prompt from t
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Site view", device: .desktop, chrome: "none")
+@Screen(title: "Site view", device: .desktop, chrome: "macos")
 SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Run", "Site", "Health"], view: "Site", role: "Prototyper", selection: "ShotList-Prototype", inbox: 0) content: {
   VStack(alignment: .leading, spacing: 8) {
     HStack(spacing: 8) {
@@ -424,7 +424,7 @@ SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Ru
       Spacer()
       Pill(text: "7 changed since 09:00", tint: "#e8590c").callout(1)
       Button("Compare versions…", systemImage: "arrow.triangle.2.circlepath")
-      Button("Mark all as seen").callout(3)
+      Button("Mark all as seen").callout(3, alignment: .top)
     }
     VStack(alignment: .leading, spacing: 8) {
       Text("R-SHOT-002 Status per shot").font(.title3)
@@ -477,7 +477,7 @@ VStack(alignment: .leading, spacing: 10) {
   .padding(8).border(.separator).cornerRadius(6)
   Text("or, for code: Sources/ShotList/ShotStore.swift:84-97").font(.caption).foregroundStyle(.secondary)
   TextField("What do you want?", text: "Add a retake status for shots that must be filmed again.").frame(height: 70).callout(1)
-  HStack { Button("Add another citation"); Spacer(); Button("Cancel"); Button("Send to the chat session").buttonStyle(.borderedProminent).callout(2) }
+  HStack { Button("Add another citation"); Spacer(); Button("Cancel"); Button("Send to the chat session").buttonStyle(.borderedProminent).callout(2, alignment: .top) }
 }
 .padding(16).frame(width: 480)
 ```
@@ -502,7 +502,7 @@ In five steps you check health, run an audit, record why you graduate, freeze th
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Health view", device: .desktop, chrome: "none")
+@Screen(title: "Health view", device: .desktop, chrome: "macos")
 SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Run", "Site", "Health"], view: "Health", role: "Prototyper", selection: "ShotList-Prototype", inbox: 0) content: {
   VStack(alignment: .leading, spacing: 10) {
     Text("Health").font(.title2)
@@ -511,7 +511,7 @@ SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Ru
       VStack(alignment: .leading) { Text("Code").font(.caption); Pill(text: "yellow", tint: "#f08c00") }
       VStack(alignment: .leading) { Text("Audit").font(.caption); Pill(text: "due · 4 since audit", tint: "#e03131") }
       Spacer()
-      Button("Run tests").callout(1)
+      Button("Run tests").callout(1, alignment: .top)
     }
     VStack(alignment: .leading, spacing: 4) {
       Text("Files changed most often").font(.headline)
@@ -549,7 +549,7 @@ SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Ru
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Health view — audit", device: .desktop, chrome: "none")
+@Screen(title: "Health view — audit", device: .desktop, chrome: "macos")
 SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Run", "Site", "Health"], view: "Health", role: "Prototyper", selection: "ShotList-Prototype", inbox: 0) content: {
   VStack(alignment: .leading, spacing: 10) {
     Text("Health").font(.title2)
@@ -559,7 +559,7 @@ SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Ru
       VStack(alignment: .leading) { Text("Audit").font(.caption); Pill(text: "due · 4 since audit", tint: "#e03131") }
     }
     HStack(spacing: 8) {
-      Button("Run audit", systemImage: "magnifyingglass").buttonStyle(.borderedProminent).callout(1)
+      Button("Run audit", systemImage: "magnifyingglass").buttonStyle(.borderedProminent).callout(1, alignment: .top)
       Text("Files an audit issue, corrects documents, queues refactors.").font(.caption).foregroundStyle(.secondary)
       Spacer()
       Button("Graduate…", systemImage: "flag")
@@ -607,7 +607,7 @@ VStack(alignment: .leading, spacing: 10) {
   VStack(alignment: .leading, spacing: 4) {
     Text("Known gaps").font(.headline)
     TextField("Gap", text: "Two screens have no mockup; the export screen is drawn in the next project.").callout(2)
-    Button("Add gap", systemImage: "plus").callout(3)
+    Button("Add gap", systemImage: "plus").callout(3, alignment: .top)
   }
   HStack { Button("Cancel"); Spacer(); Button("Back"); Button("Next").buttonStyle(.borderedProminent) }
 }
@@ -642,7 +642,7 @@ VStack(alignment: .leading, spacing: 10) {
     TextField("Projects", text: "ShotList (definition), ShotList-Design, ShotList-Spec, ShotList-macOS")
   }.callout(3)
   Text("The prototype stays frozen and is never converted.").font(.caption)
-  HStack { Button("Cancel"); Spacer(); Button("Back"); Button("Graduate…").buttonStyle(.borderedProminent).callout(4) }
+  HStack { Button("Cancel"); Spacer(); Button("Back"); Button("Graduate…").buttonStyle(.borderedProminent).callout(4, alignment: .top) }
 }
 .padding(16).frame(width: 560)
 ```
@@ -665,7 +665,7 @@ VStack(alignment: .leading, spacing: 10) {
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Frozen prototype — VibeItOut", device: .desktop, chrome: "none")
+@Screen(title: "Frozen prototype — VibeItOut", device: .desktop, chrome: "macos")
 SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Run", "Site", "Health"], view: "Run", role: "Prototyper", selection: "ShotList-Prototype", inbox: 0) content: {
   VStack(alignment: .leading, spacing: 8) {
     HStack(spacing: 8) {

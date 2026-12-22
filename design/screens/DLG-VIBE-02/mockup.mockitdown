@@ -12,20 +12,20 @@ VStack(alignment: .leading, spacing: 10) {
     Label("No open questions", systemImage: "checkmark.circle.fill")
     Label("Health is yellow, not red", systemImage: "checkmark.circle.fill")
   }
-  .id("E1")
+  .id("E1").callout(1, alignment: .topTrailing)
   VStack(alignment: .leading, spacing: 4) {
     Text("Known gaps").font(.headline)
     TextField("Gap", text: "Two screens have no mockup; the export screen is drawn in the next project.")
     Button("Add gap", systemImage: "plus")
   }
-  .id("E2")
-  Text("Freezing stops the run, tags main, docs and issues as proto-v0.9.0, and makes the prototype read-only.").font(.caption).foregroundStyle(.secondary).id("E3")
+  .id("E2").callout(2, alignment: .topTrailing)
+  Text("Freezing stops the run, tags main, docs and issues as proto-v0.9.0, and makes the prototype read-only.").font(.caption).foregroundStyle(.secondary).id("E3").callout(3, alignment: .topTrailing)
   Form {
     TextField("Layout", text: "federated")
     TextField("Projects", text: "ShotList (definition), ShotList-Design, ShotList-Spec, ShotList-macOS")
   }
-  .id("E4")
+  .id("E4").callout(4, alignment: .topTrailing)
   Text("The prototype stays frozen and is never converted.").font(.caption)
-  HStack { Button("Cancel"); Spacer(); Button("Back"); Button("Graduate…").buttonStyle(.borderedProminent).id("E5") }
+  HStack { Button("Cancel"); Spacer(); Button("Back"); Button("Graduate…").buttonStyle(.borderedProminent).id("E5").callout(5, alignment: .top) }
 }
 .padding(16).frame(width: 560)

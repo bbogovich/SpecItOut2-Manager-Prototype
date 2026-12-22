@@ -2,16 +2,17 @@
 id: DLG-CMN-02
 title: Comment and reply
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 3
 maturity: draft
 area: CMN
 kind: Popover
 serves: [F-GEN-1]
 uses: [PAT-6, PAT-4]
 source: [SRC-2#DLG-CMN-02]
-hash: e0ea4e349dd2
+hash: 0a81b215c807
 pins: [definition@0.2.0]
+refs: [DLG-CMN-04, SCR-DOC-01]
 ---
 
 E1: Thread | earlier comments on the item or the passage, each with author (person or agent), role, time and text | read-only; replies are indented; a comment's chips open items

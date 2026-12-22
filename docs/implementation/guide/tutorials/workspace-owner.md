@@ -51,7 +51,7 @@ In three steps you launch SpecItOut for the first time, fix what the checklist f
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Welcome and setup checklist", device: .fit, chrome: "none")
+@Screen(title: "Welcome and setup checklist", device: .fit, chrome: "macos")
 
 struct PrereqRow: View {
   var name: String
@@ -93,7 +93,7 @@ VStack(alignment: .leading, spacing: 12) {
     PrereqRow(name: "Vault", detail: "~/.claude/specitout.json names no vault", state: "not set", tint: "#f08c00", fix: "Fix…")
     PrereqRow(name: "Plugin scope", detail: "No plugin is enabled at user level", state: "ok")
   }
-  .frame(height: 300)
+  
   HStack {
     Button("Check again", systemImage: "arrow.clockwise")
     Text("5 of 8 ok · vault functions are unavailable until the vault is set").font(.caption).foregroundStyle(.secondary)
@@ -140,12 +140,12 @@ VStack(alignment: .leading, spacing: 10) {
       Text("Runs on this Mac, in ~/.specitout. Nothing runs until you click Run.").font(.caption).foregroundStyle(.secondary)
       Spacer()
       Button("Cancel")
-      Button("Run").buttonStyle(.borderedProminent).callout(1)
+      Button("Run").buttonStyle(.borderedProminent).callout(1, alignment: .top)
     }
   }
   .padding(8).border(.separator).cornerRadius(6)
   Text("Output").font(.caption).foregroundStyle(.secondary)
-  Terminal(lines: ["$ claude plugin install sio-vault@specitout-plugins", "✓ Installed sio-vault@specitout-plugins", "Checking again…  SIO-Vault plugin: ok"])
+  TerminalPane(lines: ["$ claude plugin install sio-vault@specitout-plugins", "✓ Installed sio-vault@specitout-plugins", "Checking again…  SIO-Vault plugin: ok"])
 }
 .padding(16)
 .frame(width: 720)
@@ -167,7 +167,7 @@ VStack(alignment: .leading, spacing: 10) {
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Setup checklist — vault and Continue", device: .fit, chrome: "none")
+@Screen(title: "Setup checklist — vault and Continue", device: .fit, chrome: "macos")
 
 VStack(alignment: .leading, spacing: 10) {
   List {
@@ -176,21 +176,21 @@ VStack(alignment: .leading, spacing: 10) {
     HStack(spacing: 10) {
       Circle().fill("#f08c00").frame(width: 10, height: 10)
       VStack(alignment: .leading, spacing: 1) { Text("Vault").font(.callout); Text("~/.claude/specitout.json names no vault").font(.caption).foregroundStyle(.secondary) }
-      Spacer(); Pill(text: "not set", tint: "#f08c00"); Button("Fix…").callout(1)
+      Spacer(); Pill(text: "not set", tint: "#f08c00"); Button("Fix…").callout(1, alignment: .top)
     }
   }
-  .frame(height: 130)
+  
   VStack(alignment: .leading, spacing: 4) {
     Text("Fix Vault").font(.headline)
     CodeBlock("  ~/.claude/specitout.json\n+ \"vault\": \"FilmNotes\",\n+ \"db\": \"~/Vaults/FilmNotes/vault.db\"")
-    HStack { Text("Runs on this Mac. Nothing is written until you click Run.").font(.caption).foregroundStyle(.secondary); Spacer(); Button("Cancel"); Button("Run").buttonStyle(.borderedProminent).callout(2) }
+    HStack { Text("Runs on this Mac. Nothing is written until you click Run.").font(.caption).foregroundStyle(.secondary); Spacer(); Button("Cancel"); Button("Run").buttonStyle(.borderedProminent).callout(2, alignment: .top) }
   }
   .padding(8).border(.separator).cornerRadius(6)
   HStack {
-    Button("Check again", systemImage: "arrow.clockwise").callout(3)
+    Button("Check again", systemImage: "arrow.clockwise").callout(3, alignment: .top)
     Text("8 of 8 ok · The suite is ready").font(.caption).foregroundStyle(.secondary)
     Spacer()
-    Button("Continue").buttonStyle(.borderedProminent).callout(4)
+    Button("Continue").buttonStyle(.borderedProminent).callout(4, alignment: .top)
   }
 }
 .padding(16)
@@ -225,11 +225,11 @@ VStack(alignment: .leading, spacing: 12) {
   Form {
     TextField("Name", text: "Film tools").callout(1)
     LabeledContent("Projects folder") {
-      HStack { Text("~/Projects/FilmTools").font(.callout); Spacer(); Button("Choose…").callout(2) }
+      HStack { Text("~/Projects/FilmTools").font(.callout); Spacer(); Button("Choose…").callout(2, alignment: .top) }
     }
   }
   Text("3 projects found below this folder. They are listed for you to choose next.").font(.caption).foregroundStyle(.secondary)
-  HStack { Spacer(); Button("Cancel"); Button("Create").buttonStyle(.borderedProminent).callout(3) }
+  HStack { Spacer(); Button("Cancel"); Button("Create").buttonStyle(.borderedProminent).callout(3, alignment: .top) }
 }
 .padding(16)
 .frame(width: 520)
@@ -283,11 +283,10 @@ VStack(alignment: .leading, spacing: 10) {
     FoundRow(name: "ShotList-Prototype", kind: "prototype", plugin: "vibeitout ok")
     FoundRow(name: "RunOfShow-Prototype", kind: "prototype", plugin: "wrong plugin", tint: "#e03131", pin: "enables specitout")
   }
-  .frame(height: 130)
   .callout(1)
   HStack {
     Text("1 project needs its plugin fixed.").font(.caption).foregroundStyle("#e03131")
-    Button("Fix…").callout(2)
+    Button("Fix…").callout(2, alignment: .top)
     Spacer()
     Button("Cancel"); Button("Add 3 projects").buttonStyle(.borderedProminent)
   }
@@ -323,7 +322,7 @@ VStack(alignment: .leading, spacing: 10) {
   CodeBlock("  \"enabledPlugins\": {\n-   \"specitout@specitout-plugins\": true\n+   \"vibeitout@specitout-plugins\": true\n  }")
   Text("Takes effect in a new agent session. Sessions already running keep their plugin.").font(.caption).foregroundStyle(.secondary)
   Checkbox("I agree to this change", isOn: true).callout(1)
-  HStack { Spacer(); Button("Cancel"); Button("Apply").buttonStyle(.borderedProminent).callout(2) }
+  HStack { Spacer(); Button("Cancel"); Button("Apply").buttonStyle(.borderedProminent).callout(2, alignment: .top) }
 }
 .padding(16)
 .frame(width: 560)
@@ -371,11 +370,11 @@ VStack(alignment: .leading, spacing: 10) {
     FoundRow(name: "ShotList-Prototype", kind: "prototype", plugin: "vibeitout ok")
     FoundRow(name: "RunOfShow-Prototype", kind: "prototype", plugin: "vibeitout ok")
   }
-  .frame(height: 130)
+  
   HStack {
     Text("All plugins ok.").font(.caption).foregroundStyle(.secondary)
     Spacer()
-    Button("Cancel"); Button("Add 3 projects").buttonStyle(.borderedProminent).callout(1)
+    Button("Cancel"); Button("Add 3 projects").buttonStyle(.borderedProminent).callout(1, alignment: .top)
   }
 }
 .padding(16)
@@ -401,30 +400,30 @@ In three steps you connect GitHub, choose the agents' models and say who holds w
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Settings — Accounts and forges", device: .fit, chrome: "none")
+@Screen(title: "Settings — Accounts and forges", device: .fit, chrome: "macos")
 
 VStack(alignment: .leading, spacing: 12) {
   Picker("Tab", selection: "Accounts and forges") {
     Text("General"); Text("Accounts and forges"); Text("Agents and models"); Text("Notifications"); Text("Terminal"); Text("Pricing")
   }.pickerStyle(.segmented)
-  HStack { Text("Accounts").font(.headline); Spacer(); Button("Add account", systemImage: "plus").callout(1) }
+  HStack { Text("Accounts").font(.headline); Spacer(); Button("Add account", systemImage: "plus").callout(1, alignment: .top) }
   Form {
     Picker("Forge", selection: "GitHub") { Text("GitHub"); Text("Gitea") }.callout(2)
     SecureField("Token", text: "••••••••••••••••••••••••").callout(3)
   }
   HStack(spacing: 8) {
-    Button("Verify").callout(4)
+    Button("Verify").callout(4, alignment: .top)
     Icon("checkmark.circle").foregroundStyle("#2f9e44")
     Text("Acts as ana-films · scopes: repo, issues").font(.caption)
   }
   HStack {
     Text("The token goes into the Keychain and is never shown again.").font(.caption).foregroundStyle(.secondary)
     Spacer()
-    Button("Cancel"); Button("Save").buttonStyle(.borderedProminent).callout(5)
+    Button("Cancel"); Button("Save").buttonStyle(.borderedProminent).callout(5, alignment: .top)
   }
 }
 .padding(16)
-.frame(width: 700)
+.frame(width: 960)
 ```
 
 1. Press ⌘, to open **Settings**, choose **Accounts and forges** and click **Add account** (#1).
@@ -446,7 +445,7 @@ VStack(alignment: .leading, spacing: 12) {
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Settings — Agents and models", device: .fit, chrome: "none")
+@Screen(title: "Settings — Agents and models", device: .fit, chrome: "macos")
 
 VStack(alignment: .leading, spacing: 12) {
   Picker("Tab", selection: "Agents and models") {
@@ -457,22 +456,22 @@ VStack(alignment: .leading, spacing: 12) {
     HStack { Text("Claude Code 2.4").frame(width: 180, alignment: .leading); Text("claude").font(.caption).monospaced().frame(width: 120, alignment: .leading); Pill(text: "default", tint: "#2f9e44"); Spacer(); Text("3 projects").font(.caption).foregroundStyle(.secondary) }
     HStack { Text("Qwen Code 0.9").frame(width: 180, alignment: .leading); Text("qwen").font(.caption).monospaced().frame(width: 120, alignment: .leading); Spacer(); Text("0 projects").font(.caption).foregroundStyle(.secondary) }
   }
-  .frame(height: 70)
+  
   Text("Project host and start folder").font(.headline)
   Form {
-    LabeledContent("ShotList-Prototype") { HStack { Picker("Host", selection: "Claude Code") { Text("Claude Code") }; Text("starts in ~/Projects/FilmTools/ShotList-Prototype").font(.caption).foregroundStyle(.secondary); Pill(text: "waiting for you", tint: "#f08c00").callout(1) } }
+    LabeledContent("ShotList-Prototype") { HStack { Picker("Host", selection: "Claude Code") { Text("Claude Code") }.labelsHidden(); Text("starts in ~/Projects/FilmTools/ShotList").font(.caption).foregroundStyle(.secondary); Pill(text: "waiting for you", tint: "#f08c00").callout(1) } }
   }
   Text("Models and delegation").font(.headline)
   List {
-    HStack { Text("implementer").frame(width: 160, alignment: .leading); Picker("Model", selection: "sonnet") { Text("sonnet") }.callout(2); Spacer(); Toggle("Delegated", isOn: false) }
-    HStack { Text("issue-reviewer").frame(width: 160, alignment: .leading); Picker("Model", selection: "opus") { Text("opus") }; Spacer(); Toggle("Delegated", isOn: true) }
-    HStack { Text("vault-scribe").frame(width: 160, alignment: .leading); Picker("Model", selection: "haiku") { Text("haiku") }; Spacer(); Toggle("Delegated", isOn: true) }
+    HStack { Text("implementer").frame(width: 160, alignment: .leading); Picker("Model", selection: "sonnet") { Text("sonnet") }.labelsHidden().callout(2); Spacer(); Toggle("Delegated", isOn: false) }
+    HStack { Text("issue-reviewer").frame(width: 160, alignment: .leading); Picker("Model", selection: "opus") { Text("opus") }.labelsHidden(); Spacer(); Toggle("Delegated", isOn: true) }
+    HStack { Text("vault-scribe").frame(width: 160, alignment: .leading); Picker("Model", selection: "haiku") { Text("haiku") }.labelsHidden(); Spacer(); Toggle("Delegated", isOn: true) }
   }
-  .frame(height: 120)
-  HStack { Text("Sessions never start in your home folder.").font(.caption).foregroundStyle(.secondary); Spacer(); Button("Revert"); Button("Apply").buttonStyle(.borderedProminent).callout(3) }
+  
+  HStack { Text("Sessions never start in your home folder.").font(.caption).foregroundStyle(.secondary); Spacer(); Button("Revert"); Button("Apply").buttonStyle(.borderedProminent).callout(3, alignment: .top) }
 }
 .padding(16)
-.frame(width: 780)
+.frame(width: 960)
 ```
 
 1. Open **Agents and models**. Read **Project host and start folder** (#1): each project starts its sessions in its own folder, and "waiting for you" means Claude Code is showing its trust prompt in a terminal. The app sends nothing until you answer it there.
@@ -517,11 +516,11 @@ VStack(alignment: .leading, spacing: 10) {
     RoleRow(role: "Architect", handles: [])
     RoleRow(role: "Reviewer", handles: ["ben"], addN: 1)
   }
-  .frame(height: 120)
+  
   Text("Handles are aliases. Real names and emails stay in the organization's private data.").font(.caption).foregroundStyle(.secondary)
   Text("Change to .specitout/sdd.json").font(.headline)
   CodeBlock("  \"roles\": {\n    \"product-owner\": [\"ana\"],\n+   \"reviewer\": [\"ben\"]\n  }").callout(2)
-  HStack { Spacer(); Button("Cancel"); Button("Save and commit").buttonStyle(.borderedProminent).callout(3) }
+  HStack { Spacer(); Button("Cancel"); Button("Save and commit").buttonStyle(.borderedProminent).callout(3, alignment: .top) }
 }
 .padding(16)
 .frame(width: 640)
@@ -548,7 +547,7 @@ In five steps you answer the wizard, read the dry run, confirm it in the gate sh
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Initialize wizard — Product and layout", device: .fit, chrome: "none")
+@Screen(title: "Initialize wizard — Product and layout", device: .fit, chrome: "macos")
 
 HStack(alignment: .top, spacing: 0) {
   VStack(alignment: .leading, spacing: 10) {
@@ -570,11 +569,11 @@ HStack(alignment: .top, spacing: 0) {
     }
     Text("federated: one repository per tier. Makes CallSheet-Definition, CallSheet-Design, CallSheet-Spec and CallSheet-macOS.").font(.caption).foregroundStyle(.secondary)
     Text("sio init --name CallSheet --layout federated --dir ~/Projects/FilmTools/CallSheet").font(.caption).monospaced().foregroundStyle(.secondary)
-    HStack { Spacer(); Button("Back"); Button("Next").buttonStyle(.borderedProminent).callout(3) }
+    HStack { Spacer(); Button("Back"); Button("Next").buttonStyle(.borderedProminent).callout(3, alignment: .top) }
   }
   .padding(14).frame(width: 650)
 }
-.frame(width: 880)
+.frame(width: 920)
 ```
 
 1. Choose **File > New Product…**, or click **Initialize…** in the **Workspace manager**. Type the product name **CallSheet** (#1) and choose the target folder `~/Projects/FilmTools/CallSheet`.
@@ -594,7 +593,7 @@ HStack(alignment: .top, spacing: 0) {
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Initialize wizard — Plan", device: .fit, chrome: "none")
+@Screen(title: "Initialize wizard — Plan", device: .fit, chrome: "macos")
 
 struct PlanRepo: View {
   var name: String
@@ -624,8 +623,8 @@ HStack(alignment: .top, spacing: 0) {
     Text("Plan: nothing is written until you confirm").font(.title3)
     Form {
       LabeledContent("Product") { Text("CallSheet") }
-      LabeledContent("Layout") { Picker("Layout", selection: "federated") { Text("federated") } }
-      LabeledContent("Design tier") { Picker("Design", selection: "yes") { Text("yes") } }
+      LabeledContent("Layout") { Picker("Layout", selection: "federated") { Text("federated") }.labelsHidden() }
+      LabeledContent("Design tier") { Picker("Design", selection: "yes") { Text("yes") }.labelsHidden() }
       LabeledContent("Implementation") { Text("app · swift · macos · template swift-app") }
     }
     Text("sio init --name CallSheet --layout federated --dir ~/Projects/FilmTools/CallSheet --design yes --impl-kind app --lang swift --platform macos --template swift-app").font(.caption).monospaced().foregroundStyle(.secondary)
@@ -636,17 +635,17 @@ HStack(alignment: .top, spacing: 0) {
       PlanRepo(name: "CallSheet-Spec", branches: "main · issues", files: [".specitout/sdd.json", "specification/areas.md"])
       PlanRepo(name: "CallSheet-macOS", branches: "main · issues", files: [".specitout/sdd.json", "Package.swift", ".claude/settings.json"])
     }
-    .frame(height: 200).callout(2)
+    .callout(2)
     HStack {
       Text("4 repositories · 14 files · 7 branches").font(.caption).foregroundStyle(.secondary)
       Spacer()
       Button("Back")
-      Button("Confirm and apply…").buttonStyle(.borderedProminent).callout(3)
+      Button("Confirm and apply…").buttonStyle(.borderedProminent).callout(3, alignment: .top)
     }
   }
   .padding(14).frame(width: 650)
 }
-.frame(width: 880)
+.frame(width: 920)
 ```
 
 1. Read the warnings first (#1). Here the target folder exists and is empty, so it will be used. A warning that is an error would show in red and disable **Confirm and apply…**; **Back** would let you change the answers and recompute the plan.
@@ -683,9 +682,9 @@ VStack(alignment: .leading, spacing: 10) {
     Text("· create CallSheet-Definition, CallSheet-Design, CallSheet-Spec and CallSheet-macOS").font(.caption)
     Text("· add each project to the workspace Film tools with the plugin its kind requires").font(.caption)
   }
-  HStack { Text("Acting as").font(.caption); Picker("Role", selection: "Product Owner") { Text("Product Owner") } }
+  HStack { Text("Acting as").font(.caption); Picker("Role", selection: "Product Owner") { Text("Product Owner") }.labelsHidden() }
   TextEditor(text: "Comment (optional for Approve)").frame(height: 40)
-  HStack { Button("Reject  ⌘⌫").foregroundStyle("#e03131"); Button("Request changes  ⌥⌘↩"); Spacer(); Button("Cancel"); Button("Approve  ⌘↩").buttonStyle(.borderedProminent).callout(2) }
+  HStack { Button("Reject  ⌘⌫").foregroundStyle("#e03131"); Button("Request changes  ⌥⌘↩"); Spacer(); Button("Cancel"); Button("Approve  ⌘↩").buttonStyle(.borderedProminent).callout(2, alignment: .top) }
 }
 .padding(16).frame(width: 600)
 ```
@@ -706,7 +705,7 @@ VStack(alignment: .leading, spacing: 10) {
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Initialize wizard — Forge", device: .fit, chrome: "none")
+@Screen(title: "Initialize wizard — Forge", device: .fit, chrome: "macos")
 
 HStack(alignment: .top, spacing: 0) {
   VStack(alignment: .leading, spacing: 10) {
@@ -734,11 +733,11 @@ HStack(alignment: .top, spacing: 0) {
       RadioButton("Stay local")
     }.callout(1)
     Text("ana-films / CallSheet-Definition, CallSheet-Design, CallSheet-Spec, CallSheet-macOS · private").font(.caption).foregroundStyle(.secondary).callout(2)
-    HStack { Spacer(); Button("Create repositories").buttonStyle(.borderedProminent).callout(3) }
+    HStack { Spacer(); Button("Create repositories").buttonStyle(.borderedProminent).callout(3, alignment: .top) }
   }
   .padding(14).frame(width: 650)
 }
-.frame(width: 880)
+.frame(width: 920)
 ```
 
 1. Watch the progress: each repository is listed as it is created.
@@ -759,14 +758,14 @@ HStack(alignment: .top, spacing: 0) {
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "CallSheet is ready — SpecItOut", device: .desktop, chrome: "none")
+@Screen(title: "CallSheet is ready — SpecItOut", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "SpecItOut", context: "Film tools ▸ CallSheet-Definition", views: ["Define", "Specify", "Release", "Trace"], view: "Define", role: "Product Owner", selection: "Inbox", inbox: 0, dock: false) content: {
   VStack(alignment: .leading, spacing: 10) {
     Text("CallSheet is ready").font(.title2)
     Text("4 repositories created and added to the workspace Film tools.").font(.callout).foregroundStyle(.secondary)
     HStack(spacing: 8) { IDChip(id: "CallSheet-Definition"); IDChip(id: "CallSheet-Design"); IDChip(id: "CallSheet-Spec"); IDChip(id: "CallSheet-macOS") }
-    HStack { Button("Open definition").buttonStyle(.borderedProminent).callout(1); Button("Open the implementation project"); Button("Close") }
+    HStack { Button("Open definition").buttonStyle(.borderedProminent).callout(1, alignment: .top); Button("Open the implementation project"); Button("Close") }
     Text("The implementation project opens in BuildItOut.").font(.caption).foregroundStyle(.secondary)
   }
   .padding(16)

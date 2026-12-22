@@ -56,7 +56,7 @@ VStack(alignment: .leading, spacing: 10) {
     Text("Open questions: Should a department with no call time inherit the day's default? (R-CAL-004)").font(.callout)
   }.padding(8).border(.separator).cornerRadius(6).callout(1)
   Text("Since then: 3 sessions ran overnight, 11 checks passed, 4 decisions now wait.").font(.caption)
-  HStack { Spacer(); Button("Continue  ⌘↩").buttonStyle(.borderedProminent).callout(2) }
+  HStack { Spacer(); Button("Continue  ⌘↩").buttonStyle(.borderedProminent).callout(2, alignment: .top) }
 }
 .padding(16).frame(width: 560)
 ```
@@ -77,10 +77,10 @@ VStack(alignment: .leading, spacing: 10) {
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Inbox, all my roles — SpecItOut", device: .desktop, chrome: "none")
+@Screen(title: "Inbox, all my roles — SpecItOut", device: .desktop, chrome: "macos")
 SIOWindow(app: "SpecItOut", context: "CallSheet", views: ["Define", "Specify", "Release", "Trace"], view: "Define", role: "All my roles", selection: "Inbox", inbox: 4) content: {
   VStack(alignment: .leading, spacing: 8) {
-    HStack { Text("Waiting on you as All my roles").font(.title2); Text("4 decisions").font(.callout).foregroundStyle(.secondary); Spacer(); Button("All my roles", systemImage: "chevron.up.down").callout(1) }
+    HStack { Text("Waiting on you as All my roles").font(.title2); Text("4 decisions").font(.callout).foregroundStyle(.secondary); Spacer(); Button("All my roles", systemImage: "chevron.up.down").callout(1, alignment: .top) }
     Text("Ran while you were away: 3 sessions, 11 checks passed, 4 decisions now wait").font(.caption).padding(6).border(.separator).cornerRadius(6)
     List {
       Section("CallSheet definition") {
@@ -170,16 +170,16 @@ VStack(alignment: .leading, spacing: 10) {
     Text("Diff against 0.4.0: 1 feature added, 3 acceptance criteria").font(.caption)
     Text("Review report: 4 checks passed, 0 findings").font(.caption)
     Text("Bound to hash 3e07e97d44d5").font(.caption).foregroundStyle(.secondary)
-    Button("Open diff  ⌘D", systemImage: "plus.forwardslash.minus").callout(1)
+    Button("Open diff  ⌘D", systemImage: "plus.forwardslash.minus").callout(1, alignment: .top)
   }.padding(8).border(.separator).cornerRadius(6)
   VStack(alignment: .leading, spacing: 3) {
     Text("Approving will").font(.subheadline)
     Text("· make F-12 defined and raise 2 suspects on designs").font(.caption)
     Text("· queue the design of F-12 for the designer").font(.caption)
   }
-  HStack { Text("Acting as").font(.caption); Picker("Role", selection: "Product Owner") { Text("Product Owner") }.callout(2) }
+  HStack { Text("Acting as").font(.caption); Picker("Role", selection: "Product Owner") { Text("Product Owner") }.labelsHidden().callout(2) }
   HStack(spacing: 6) { Text("Then:").font(.caption); Pill(text: "1 Define", tint: "#7048e8"); Pill(text: "2 Change request F-9.CR-1", tint: "#868e96"); Button("Stop here") }
-  HStack { Button("Reject  ⌘⌫").foregroundStyle("#e03131"); Button("Request changes  ⌥⌘↩"); Spacer(); Button("Cancel"); Button("Approve  ⌘↩").buttonStyle(.borderedProminent).callout(3) }
+  HStack { Button("Reject  ⌘⌫").foregroundStyle("#e03131"); Button("Request changes  ⌥⌘↩"); Spacer(); Button("Cancel"); Button("Approve  ⌘↩").buttonStyle(.borderedProminent).callout(3, alignment: .top) }
 }
 .padding(16).frame(width: 600)
 ```
@@ -201,7 +201,7 @@ VStack(alignment: .leading, spacing: 10) {
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Change set review — SpecItOut", device: .desktop, chrome: "none")
+@Screen(title: "Change set review — SpecItOut", device: .desktop, chrome: "macos")
 SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["Define", "Specify", "Release", "Trace"], view: "Specify", role: "Architect", selection: "  Specification 1.2.0", inbox: 3) content: {
   VStack(alignment: .leading, spacing: 8) {
     HStack(spacing: 8) {
@@ -209,7 +209,7 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["De
       Pill(text: "ready for approval", tint: "#f08c00")
       Text("1.2.0 → 1.3.0").font(.caption).foregroundStyle(.secondary)
       Spacer()
-      Button("Approve change set…").buttonStyle(.borderedProminent).callout(2)
+      Button("Approve change set…").buttonStyle(.borderedProminent).callout(2, alignment: .top)
     }
     HStack(alignment: .top, spacing: 10) {
       List {
@@ -270,9 +270,9 @@ VStack(alignment: .leading, spacing: 10) {
     Text("· write change records and move the specification from 1.2.0 to 1.3.0").font(.caption)
     Text("· raise suspects on SCR-12 and TC-MAC-30").font(.caption)
   }
-  HStack { Text("Acting as").font(.caption); Picker("Role", selection: "Architect") { Text("Architect") }.callout(1) }
+  HStack { Text("Acting as").font(.caption); Picker("Role", selection: "Architect") { Text("Architect") }.labelsHidden().callout(1) }
   TextEditor(text: "Comment (required to request changes or reject)").frame(height: 40)
-  HStack { Button("Reject  ⌘⌫").foregroundStyle("#e03131"); Button("Request changes  ⌥⌘↩"); Spacer(); Button("Cancel"); Button("Approve  ⌘↩").buttonStyle(.borderedProminent).callout(2) }
+  HStack { Button("Reject  ⌘⌫").foregroundStyle("#e03131"); Button("Request changes  ⌥⌘↩"); Spacer(); Button("Cancel"); Button("Approve  ⌘↩").buttonStyle(.borderedProminent).callout(2, alignment: .top) }
 }
 .padding(16).frame(width: 600)
 ```
@@ -296,7 +296,7 @@ In four steps you hand one row to the app that owns it, start the queue there, a
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Inbox, Developer — SpecItOut", device: .desktop, chrome: "none")
+@Screen(title: "Inbox, Developer — SpecItOut", device: .desktop, chrome: "macos")
 SIOWindow(app: "SpecItOut", context: "CallSheet", views: ["Define", "Specify", "Release", "Trace"], view: "Define", role: "Developer", selection: "Inbox", inbox: 1) content: {
   VStack(alignment: .leading, spacing: 8) {
     HStack { Text("Waiting on you as Developer").font(.title2); Text("1 decision").font(.callout).foregroundStyle(.secondary); Spacer(); Button("All my roles", systemImage: "chevron.up.down") }
@@ -312,7 +312,7 @@ SIOWindow(app: "SpecItOut", context: "CallSheet", views: ["Define", "Specify", "
     Text("Evidence").font(.headline)
     HStack { IDChip(id: "F-12"); Text("owned by BuildItOut").font(.caption) }
     Text("queue-analyst: no open questions. #40, #41, #57, #58 cite their requirements; dependencies form a chain.").font(.caption)
-    Button("Open in BuildItOut  ⌥⌘O").buttonStyle(.borderedProminent).callout(2)
+    Button("Open in BuildItOut  ⌥⌘O").buttonStyle(.borderedProminent).callout(2, alignment: .top)
   }
   .padding(10).frame(width: 300)
 } terminal: {
@@ -336,7 +336,7 @@ SIOWindow(app: "SpecItOut", context: "CallSheet", views: ["Define", "Specify", "
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Queue — BuildItOut", device: .desktop, chrome: "none")
+@Screen(title: "Queue — BuildItOut", device: .desktop, chrome: "macos")
 SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["Queue", "Sessions", "Review", "Verify", "Bugs", "Ledger"], view: "Queue", role: "Developer", selection: "  CallSheet-macOS", inbox: 1) content: {
   VStack(alignment: .leading, spacing: 8) {
     HStack(spacing: 8) {
@@ -345,14 +345,14 @@ SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["
       HStack(spacing: 6) {
         Button("Add task", systemImage: "plus")
         Button("Run next", systemImage: "play.fill")
-        Button("Start queue", systemImage: "forward.fill").buttonStyle(.borderedProminent).callout(2)
+        Button("Start queue", systemImage: "forward.fill").buttonStyle(.borderedProminent).callout(2, alignment: .top)
       }
     }
     VStack(alignment: .leading, spacing: 6) {
       HStack(spacing: 8) {
         IDChip(id: "F-12"); Text("Call times per department").font(.headline)
         Spacer()
-        Button("Accept batch…").buttonStyle(.borderedProminent).callout(1)
+        Button("Accept batch…").buttonStyle(.borderedProminent).callout(1, alignment: .top)
       }
       Text("Batch of 4 issues filed by queue-analyst, not accepted").font(.callout).padding(6).border(.separator).cornerRadius(6)
     }
@@ -388,12 +388,12 @@ SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Back to SpecItOut — agent dock", device: .desktop, chrome: "none")
+@Screen(title: "Back to SpecItOut — agent dock", device: .desktop, chrome: "macos")
 SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["Define", "Specify", "Release", "Trace"], view: "Specify", role: "Architect", selection: "  Specification 1.2.0", inbox: 3) content: {
   VStack(alignment: .leading, spacing: 8) {
     HStack(spacing: 8) { Text("Change set for F-12").font(.title2); Pill(text: "approved", tint: "#2f9e44"); Text("1.2.0 → 1.3.0 applying").font(.caption).foregroundStyle(.secondary) }
     Text("The window is where you left it. BuildItOut is open, working on F-12's batch.").font(.callout).foregroundStyle(.secondary)
-    HStack(spacing: 6) { Button("Back  ⌘[", systemImage: "chevron.backward").callout(1); Button("Forward  ⌘]", systemImage: "chevron.forward") }
+    HStack(spacing: 6) { Button("Back  ⌘[", systemImage: "chevron.backward").callout(1, alignment: .top); Button("Forward  ⌘]", systemImage: "chevron.forward") }
   }
   .padding(12)
 } inspector: {
@@ -419,7 +419,7 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["De
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "An agent waits — SpecItOut", device: .desktop, chrome: "none")
+@Screen(title: "An agent waits — SpecItOut", device: .desktop, chrome: "macos")
 SIOWindow(app: "SpecItOut", context: "CallSheet", views: ["Define", "Specify", "Release", "Trace"], view: "Define", role: "All my roles", selection: "Inbox", inbox: 3) content: {
   VStack(alignment: .leading, spacing: 8) {
     HStack { Text("Waiting on you as All my roles").font(.title2); Text("3 decisions").font(.callout).foregroundStyle(.secondary) }
@@ -438,7 +438,7 @@ SIOWindow(app: "SpecItOut", context: "CallSheet", views: ["Define", "Specify", "
 } terminal: {
   VStack(alignment: .leading, spacing: 4) {
     HStack(spacing: 8) { Circle().fill("#f08c00").frame(width: 8, height: 8); Text("Run · ShotList").font(.caption).bold(); Text("Waiting for you. Claude asks for permission to run a command; answer in the terminal below.").font(.caption) }
-    Terminal(lines: ["⏺ vio run play --issue 12", "  Do you want to run this command?", "  │ vio commit 12 --summary \"Add shot grid\"", "  ❯ 1. Yes   2. Yes, and don't ask again   3. No", "", "  (answer here — the app never types into this prompt)"]).callout(2)
+    TerminalPane(lines: ["⏺ vio run play --issue 12", "  Do you want to run this command?", "  │ vio commit 12 --summary \"Add shot grid\"", "  ❯ 1. Yes   2. Yes, and don't ask again   3. No", "", "  (answer here — the app never types into this prompt)"]).callout(2)
   }.padding(6)
 }
 ```
@@ -469,10 +469,10 @@ VStack(alignment: .leading, spacing: 10) {
     Text("Specification 1.2.0 · call-times.md line 14").font(.caption).foregroundStyle(.secondary)
     Text("“Changing a call time notifies every member of the department within one minute.”").font(.callout).padding(8).background("#fff4e0").cornerRadius(6).callout(1)
   }
-  HStack { Text("Kind").frame(width: 90); Picker("Kind", selection: "Clarification") { Text("Comment"); Text("Clarification"); Text("Change request"); Text("Page note"); Text("Prompt for an agent") }.callout(2) }
-  HStack { Text("Project").frame(width: 90); Picker("Project", selection: "CallSheet-Spec") { Text("CallSheet-Spec") } }
+  HStack { Text("Kind").frame(width: 90); Picker("Kind", selection: "Clarification") { Text("Comment"); Text("Clarification"); Text("Change request"); Text("Page note"); Text("Prompt for an agent") }.labelsHidden().callout(2) }
+  HStack { Text("Project").frame(width: 90); Picker("Project", selection: "CallSheet-Spec") { Text("CallSheet-Spec") }.labelsHidden() }
   VStack(alignment: .leading, spacing: 2) { Text("Comment"); TextEditor(text: "Does a late call to a department still notify within one minute, or only after a grace window?").frame(height: 70) }
-  HStack { Button("Delete").foregroundStyle("#e03131"); Spacer(); Button("Cancel"); Button("Save draft"); Button("File…").buttonStyle(.borderedProminent).callout(3) }
+  HStack { Button("Delete").foregroundStyle("#e03131"); Spacer(); Button("Cancel"); Button("Save draft"); Button("File…").buttonStyle(.borderedProminent).callout(3, alignment: .top) }
 }
 .padding(16).frame(width: 560)
 ```
@@ -494,7 +494,7 @@ VStack(alignment: .leading, spacing: 10) {
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Inbox, Prototyper — SpecItOut", device: .desktop, chrome: "none")
+@Screen(title: "Inbox, Prototyper — SpecItOut", device: .desktop, chrome: "macos")
 SIOWindow(app: "SpecItOut", context: "ShotList-Prototype", views: ["Define", "Specify", "Release", "Trace"], view: "Define", role: "All my roles", selection: "Inbox", inbox: 2) content: {
   VStack(alignment: .leading, spacing: 8) {
     HStack { Text("Waiting on you as All my roles").font(.title2); Text("2 decisions").font(.callout).foregroundStyle(.secondary) }
@@ -513,7 +513,7 @@ SIOWindow(app: "SpecItOut", context: "ShotList-Prototype", views: ["Define", "Sp
     Text("Evidence").font(.headline)
     HStack { IDChip(id: "#44"); Pill(text: "needs-clarification", tint: "#f08c00") }
     Text("R-SHOT-009 says \"filter by crew\" but the model has no crew field. Should I add a crew list to each shot, or filter on the department name?").font(.caption)
-    Button("Open in VibeItOut  ⌥⌘O").buttonStyle(.borderedProminent).callout(2)
+    Button("Open in VibeItOut  ⌥⌘O").buttonStyle(.borderedProminent).callout(2, alignment: .top)
   }
   .padding(10).frame(width: 300)
 } terminal: {
@@ -548,7 +548,7 @@ VStack(alignment: .leading, spacing: 10) {
   RadioGroup("Options offered") { RadioButton("Add a crew list to each shot", selected: true); RadioButton("Filter on the department name") }.callout(1)
   TextField("Add detail", text: "Crew is a list of handles, shown as chips.").callout(2)
   Text("Waiting behind it: #45 Crew call list").font(.caption).foregroundStyle(.secondary)
-  HStack { Button("Open R-SHOT-009"); Spacer(); Button("Cancel"); Button("Answer and re-queue").buttonStyle(.borderedProminent).callout(3) }
+  HStack { Button("Open R-SHOT-009"); Spacer(); Button("Cancel"); Button("Answer and re-queue").buttonStyle(.borderedProminent).callout(3, alignment: .top) }
 }
 .padding(16).frame(width: 520)
 ```
@@ -625,7 +625,7 @@ VStack(alignment: .leading, spacing: 10) {
     TextEditor(text: "Does a department with no call time inherit the day's default? (R-CAL-004, TC-CAL-011)").frame(height: 50)
   }
   Text("Still running after you leave: Implementer · #41").font(.caption)
-  HStack { Button("Draft with agent", systemImage: "sparkles").callout(1); Spacer(); Button("Cancel"); Button("Save").buttonStyle(.borderedProminent).callout(3) }
+  HStack { Button("Draft with agent", systemImage: "sparkles").callout(1, alignment: .top); Spacer(); Button("Cancel"); Button("Save").buttonStyle(.borderedProminent).callout(3, alignment: .top) }
 }
 .padding(16).frame(width: 560)
 ```
@@ -647,7 +647,7 @@ VStack(alignment: .leading, spacing: 10) {
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Vault monitor — SpecItOut", device: .desktop, chrome: "none")
+@Screen(title: "Vault monitor — SpecItOut", device: .desktop, chrome: "macos")
 SIOWindow(app: "SpecItOut", context: "CallSheet", views: ["Define", "Specify", "Release", "Trace"], view: "Define", role: "All my roles", selection: "Vault", inbox: 1) content: {
   VStack(alignment: .leading, spacing: 8) {
     HStack { Text("Vault").font(.title2); Spacer(); Picker("Period", selection: "Today") { Text("Today"); Text("7 days"); Text("30 days") }.pickerStyle(.segmented).callout(1) }

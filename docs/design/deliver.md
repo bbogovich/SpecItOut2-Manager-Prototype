@@ -356,7 +356,7 @@ flowchart TD
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Acceptance items — SpecItOut", id: "SCR-DEL-01", device: .desktop, chrome: "none")
+@Screen(title: "Acceptance items — SpecItOut", id: "SCR-DEL-01", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["Define", "Specify", "Release", "Trace"], view: "Release", role: "Product Owner", selection: "  CallSheet-macOS", inbox: 3) content: {
   VStack(alignment: .leading, spacing: 8) {
@@ -364,7 +364,7 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["D
       Text("Accept F-10 · Share a sheet by link").font(.title2)
       Pill(text: "3 of 5 passed", tint: "#f08c00")
       Spacer()
-      Button("Accept work item…").buttonStyle(.borderedProminent).disabled(true).id("E1").ref("F-DEL-1.AC3")
+      Button("Accept work item…").buttonStyle(.borderedProminent).disabled(true).id("E1").callout(1, alignment: .top).ref("F-DEL-1.AC3")
     }
     List {
       Row("TC-A1  Create a link for a sheet", subtitle: "F-10.AC1", detail: "passed")
@@ -372,7 +372,7 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["D
       Row("TC-A3  Revoke a link", subtitle: "F-10.AC3", detail: "failed · bug #58").selected()
       Row("TC-A4  Link expires after seven days", subtitle: "F-10.AC4", detail: "open")
       Row("TC-A5  A link shows the latest sheet", subtitle: "F-10.AC5", detail: "waived: ben")
-    }.id("E2").ref("F-DEL-1.AC1")
+    }.id("E2").callout(2, alignment: .topTrailing).ref("F-DEL-1.AC1")
   }
   .padding(12)
 } inspector: {
@@ -382,8 +382,8 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["D
     Text("1. Create a link. 2. Revoke it. 3. Open the old link.").font(.caption)
     Text("Expected: the page says the link is no longer valid.").font(.caption)
     Text("Observed: the sheet still opens.").font(.caption).foregroundStyle("#e03131")
-    HStack { Button("Pass"); Button("Fail"); Button("Waive…") }.id("E3")
-    Button("Open build and run").buttonStyle(.borderedProminent).id("E4")
+    HStack { Button("Pass"); Button("Fail"); Button("Waive…") }.id("E3").callout(3, alignment: .topTrailing)
+    Button("Open build and run").buttonStyle(.borderedProminent).id("E4").callout(4, alignment: .top)
   }
   .padding(10).frame(width: 290)
 } terminal: {
@@ -397,7 +397,9 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["D
 - state complete: every item passed or waived → Accept work item… is enabled
 - state stale: a refresh failed → banner with the failed command and Retry (PAT-5)
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
@@ -405,6 +407,8 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["D
 | Acceptance list | the work item's acceptance items from `sio items status` | each row has the item, its criterion and its state: open, passed, failed (with the bug), waived (with who and why) |
 | Result controls | Pass, Fail and Waive… for the selected item | Fail asks what was observed and files a bug linked to the item; Waive requires a reason |
 | Open build and run | a hand-off to the build and run view of BuildItOut for this item (SCR-TEST-02) | opens that app on the item (APP-7); when it is not installed, shows the steps and the terminal commands (UXQ-3) |
+
+</div>
 
 **Entry and exit.**
 

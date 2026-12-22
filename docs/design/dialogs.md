@@ -98,7 +98,7 @@ import "sio/shell"
 @Screen(title: "Gate decision", id: "DLG-GATE-01", device: .fit, chrome: "none")
 
 VStack(alignment: .leading, spacing: 10) {
-  HStack { Text("Define gate").font(.title3); IDChip(id: "F-12"); Text("Call times per department").font(.headline); Spacer(); Text("Step 1 of 2").font(.caption).foregroundStyle(.secondary) }.id("E1")
+  HStack { Text("Define gate").font(.title3); IDChip(id: "F-12"); Text("Call times per department").font(.headline); Spacer(); Text("Step 1 of 2").font(.caption).foregroundStyle(.secondary) }.id("E1").callout(1, alignment: .topTrailing)
   Text("Written by agent definition-author · reviewed by definition-reviewer").font(.caption).foregroundStyle(.secondary)
   VStack(alignment: .leading, spacing: 4) {
     Text("Evidence").font(.subheadline)
@@ -106,17 +106,17 @@ VStack(alignment: .leading, spacing: 10) {
     Text("Review report: 4 checks passed, 0 findings").font(.caption)
     Text("Bound to hash 3e07e97d44d5").font(.caption).foregroundStyle(.secondary)
     Button("Open diff  ⌘D", systemImage: "plus.forwardslash.minus")
-  }.padding(8).border(.separator).cornerRadius(6).id("E2")
+  }.padding(8).border(.separator).cornerRadius(6).id("E2").callout(2, alignment: .topTrailing)
   VStack(alignment: .leading, spacing: 3) {
     Text("Approving will").font(.subheadline)
     Text("· make F-12 defined and raise 2 suspects on designs").font(.caption)
     Text("· queue the design of F-12 for the designer").font(.caption)
     Text("· move the definition from 0.4.0 to 0.5.0 when released").font(.caption)
-  }.id("E3")
-  HStack { Text("Acting as").font(.caption); Picker("Role", selection: "Product Owner") { Text("Product Owner"); Text("Reviewer") }.id("E4") }
-  HStack(spacing: 6) { Text("Then:").font(.caption); Pill(text: "1 Define", tint: "#7048e8"); Pill(text: "2 Change request F-9.CR-1", tint: "#868e96"); Button("Stop here") }.id("E5")
-  TextEditor(text: "Comment (required to request changes or reject)").frame(height: 48).id("E6")
-  HStack { Button("Reject  ⌘⌫").foregroundStyle("#e03131"); Button("Request changes  ⌥⌘↩"); Spacer(); Button("Cancel"); Button("Approve  ⌘↩").buttonStyle(.borderedProminent) }.id("E7").ref("F-GEN-1.AC1")
+  }.id("E3").callout(3, alignment: .topTrailing)
+  HStack { Text("Acting as").font(.caption); Picker("Role", selection: "Product Owner") { Text("Product Owner"); Text("Reviewer") }.labelsHidden().id("E4").callout(4, alignment: .topTrailing) }
+  HStack(spacing: 6) { Text("Then:").font(.caption); Pill(text: "1 Define", tint: "#7048e8"); Pill(text: "2 Change request F-9.CR-1", tint: "#868e96"); Button("Stop here") }.id("E5").callout(5, alignment: .topTrailing)
+  TextEditor(text: "Comment (required to request changes or reject)").frame(height: 48).id("E6").callout(6, alignment: .topTrailing)
+  HStack { Button("Reject  ⌘⌫").foregroundStyle("#e03131"); Button("Request changes  ⌥⌘↩"); Spacer(); Button("Cancel"); Button("Approve  ⌘↩").buttonStyle(.borderedProminent) }.id("E7").callout(7, alignment: .topTrailing).ref("F-GEN-1.AC1")
 }
 .padding(16).frame(width: 600)
 ```
@@ -130,7 +130,9 @@ VStack(alignment: .leading, spacing: 10) {
 - state failed: recording failed (command, signature or conflict) → no decision is made; a banner names the failed command with Retry and Show log (DLG-CMN-04)
 - state done: the decision is recorded → a line with what happened; if a step follows, the sheet moves to it, otherwise it closes
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
@@ -141,6 +143,8 @@ VStack(alignment: .leading, spacing: 10) {
 | Chain | the gates that follow for the same person, as numbered steps with the current one marked (UC-NAV-08) | read-only; Stop here closes the sheet and leaves the remaining gates in the Inbox; absent when no gate follows |
 | Comment and reason | text | required for Request changes (the feedback) and Reject (the reason); optional for Approve; may include chips |
 | Decision controls | Approve, Request changes, Reject, Cancel | Approve is the primary action (⌘↩) and is unavailable until evidence is present, with the missing evidence named; Request changes ⌥⌘↩; Reject ⌘⌫; Esc cancels |
+
+</div>
 
 **Entry and exit.**
 
@@ -173,11 +177,11 @@ VStack(alignment: .leading, spacing: 8) {
     Text("Does this apply to day players?").font(.callout)
     Text("   agent definition-author · 2 days ago").font(.caption).foregroundStyle(.secondary)
     Text("   Yes; added AC4 for day players.").font(.callout)
-  }.id("E1")
-  TextEditor(text: "Reply…").frame(height: 54).id("E2")
+  }.id("E1").callout(1, alignment: .topTrailing)
+  TextEditor(text: "Reply…").frame(height: 54).id("E2").callout(2, alignment: .topTrailing)
   HStack {
-    SegmentedControl(items: ["Feedback to agent", "Comment"], selected: 1).id("E3")
-    Spacer(); Button("Cancel"); Button("Send  ⌘↩").buttonStyle(.borderedProminent).id("E4")
+    SegmentedControl(items: ["Feedback to agent", "Comment"], selected: 1).id("E3").callout(3, alignment: .topTrailing)
+    Spacer(); Button("Cancel"); Button("Send  ⌘↩").buttonStyle(.borderedProminent).id("E4").callout(4, alignment: .top)
   }
 }
 .padding(12).frame(width: 440)
@@ -189,7 +193,9 @@ VStack(alignment: .leading, spacing: 8) {
 - state failed: sending failed → the text is kept and a line names the failed command (DLG-CMN-04)
 - state agent-only: the item's state does not accept feedback → Feedback to agent is not offered and a line says why
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
@@ -197,6 +203,8 @@ VStack(alignment: .leading, spacing: 8) {
 | Composer | text with chips and Markdown | Return adds a line; ⌘↩ sends; typing @ offers the people and agents of the project |
 | Kind | Feedback to agent or Comment for people | a segmented control; Feedback to agent sends the text to the issue and moves it to feedback-provided; Comment leaves its state alone |
 | Send | the primary action | disabled until text is entered; the comment is attributed to the person and the acting role |
+
+</div>
 
 **Entry and exit.**
 
@@ -217,15 +225,15 @@ import "sio/shell"
 @Screen(title: "Confirm a consequential action", id: "DLG-CMN-03", device: .fit, chrome: "none")
 
 VStack(alignment: .leading, spacing: 10) {
-  HStack { Text("Withdraw").font(.title3); IDChip(id: "F-14"); Text("Paper call sheets").font(.headline) }.id("E1")
+  HStack { Text("Withdraw").font(.title3); IDChip(id: "F-14"); Text("Paper call sheets").font(.headline) }.id("E1").callout(1, alignment: .topTrailing)
   VStack(alignment: .leading, spacing: 3) {
     Text("· 2 downstream issues close as not planned (#52, #53)").font(.caption)
     Text("· merged code for #52 stays; the developer is told").font(.caption)
     Text("· the feature stays in the definition as withdrawn").font(.caption)
     Text("This cannot be undone; a new feature would have to be filed.").font(.caption).foregroundStyle("#e03131")
-  }.id("E2")
-  TextEditor(text: "Reason (required)").frame(height: 48).id("E3")
-  HStack { Spacer(); Button("Cancel").id("E5"); Button("Withdraw F-14").foregroundStyle("#e03131").id("E4") }
+  }.id("E2").callout(2, alignment: .topTrailing)
+  TextEditor(text: "Reason (required)").frame(height: 48).id("E3").callout(3, alignment: .topTrailing)
+  HStack { Spacer(); Button("Cancel").id("E5").callout(5, alignment: .top); Button("Withdraw F-14").foregroundStyle("#e03131").id("E4").callout(4, alignment: .top) }
 }
 .padding(16).frame(width: 480)
 ```
@@ -235,7 +243,9 @@ VStack(alignment: .leading, spacing: 10) {
 - state running: the command is running → controls locked with a progress line
 - state failed: the command failed → a banner names it with Retry and Show log (DLG-CMN-04)
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
@@ -244,6 +254,8 @@ VStack(alignment: .leading, spacing: 10) {
 | Reason | text | required when the action is a withdrawal or removal; optional otherwise |
 | Confirm | the action named in the button, never "OK" | the primary action unless the action is destructive, where it is shown in red and Cancel is the default (Return) |
 | Cancel | closes without doing anything | Esc |
+
+</div>
 
 **Entry and exit.**
 
@@ -264,15 +276,15 @@ import "sio/shell"
 @Screen(title: "Problem and recovery", id: "DLG-CMN-04", device: .fit, chrome: "none")
 
 VStack(alignment: .leading, spacing: 10) {
-  HStack { Icon("exclamationmark.triangle"); Text("Could not read the issues of CallSheet-macOS").font(.title3) }.id("E1")
+  HStack { Icon("exclamationmark.triangle"); Text("Could not read the issues of CallSheet-macOS").font(.title3) }.id("E1").callout(1, alignment: .topTrailing)
   Text("The issue client exited with status 1: no forge token found.").font(.callout)
   VStack(alignment: .leading, spacing: 4) {
     Text("Command").font(.caption).foregroundStyle(.secondary)
-    CodeBlock(code: "sio issues list --project CallSheet-macOS --label ready").id("E2")
+    CodeBlock(code: "sio issues list --project CallSheet-macOS --label ready").id("E2").callout(2, alignment: .topTrailing)
     Button("Copy command", systemImage: "doc.on.doc")
   }
-  DisclosureGroup("Show log") { Terminal(lines: ["error: forge token alias keychain:callsheet not found"]) }.id("E3")
-  HStack { Button("Fix setup…").id("E4"); Spacer(); Button("Close"); Button("Retry").buttonStyle(.borderedProminent).id("E5") }
+  DisclosureGroup("Show log") { TerminalPane(lines: ["error: forge token alias keychain:callsheet not found"]) }.id("E3").callout(3, alignment: .topTrailing)
+  HStack { Button("Fix setup…").id("E4").callout(4, alignment: .top); Spacer(); Button("Close"); Button("Retry").buttonStyle(.borderedProminent).id("E5").callout(5, alignment: .top) }
 }
 .padding(16).frame(width: 520)
 ```
@@ -283,7 +295,9 @@ VStack(alignment: .leading, spacing: 10) {
 - state resolved: the retry worked → the sheet closes and the view refreshes
 - state inline: a failure that affects part of a view → the same content as a banner in that part with Retry and Show log (PAT-5); the sheet is used when the failure blocks the person's action
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
@@ -292,6 +306,8 @@ VStack(alignment: .leading, spacing: 10) {
 | Output | the command's last lines of output | collapsed; Show log expands it and offers Reveal in Finder for the full log |
 | Fix setup | the setup step that addresses the cause (missing client, no forge token, plugin not enabled, project not trusted) | opens the setup window on that step (SCR-SET-01); absent when the cause is not setup |
 | Retry | runs the same command again | the primary action; never repeats an action that has an effect without saying so |
+
+</div>
 
 **Entry and exit.**
 

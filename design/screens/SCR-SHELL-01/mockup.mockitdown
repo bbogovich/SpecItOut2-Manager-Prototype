@@ -1,6 +1,6 @@
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Main window — SpecItOut", id: "SCR-SHELL-01", device: .desktop, chrome: "none")
+@Screen(title: "Main window — SpecItOut", id: "SCR-SHELL-01", device: .desktop, chrome: "macos")
 
 struct AnatomyWindow: View {
   @ViewBuilder var content: some View
@@ -8,25 +8,25 @@ struct AnatomyWindow: View {
   @ViewBuilder var terminal: some View
   var body: some View {
     NavigationSplitView {
-      WorkspaceSidebar(selection: "Inbox", inbox: 3).id("E1")
+      WorkspaceSidebar(selection: "Inbox", inbox: 3).id("E1").callout(1, alignment: .topTrailing)
     } detail: {
       VStack(alignment: .leading, spacing: 0) {
         Toolbar {
           Text("SpecItOut").font(.headline)
-          Button("CallSheet ▸ CallSheet-Definition", systemImage: "folder").id("E2")
+          Button("CallSheet ▸ CallSheet-Definition", systemImage: "folder").id("E2").callout(2, alignment: .top)
           Spacer()
-          Picker("View", selection: "Define") { ForEach(["Define", "Specify", "Release", "Trace"]) { v in Text(v) } }.pickerStyle(.segmented).id("E3")
+          Picker("View", selection: "Define") { ForEach(["Define", "Specify", "Release", "Trace"]) { v in Text(v) } }.pickerStyle(.segmented).id("E3").callout(3, alignment: .topTrailing)
           Spacer()
-          Button("Acting as Product Owner", systemImage: "person.crop.circle").id("E4")
-          ControlGroup { Button("Search", systemImage: "magnifyingglass"); Button("Inspector", systemImage: "panel.left") }.id("E5")
+          Button("Acting as Product Owner", systemImage: "person.crop.circle").id("E4").callout(4, alignment: .top)
+          ControlGroup { Button("Search", systemImage: "magnifyingglass"); Button("Inspector", systemImage: "panel.left") }.id("E5").callout(5, alignment: .topTrailing)
         }
         HStack(alignment: .top, spacing: 0) {
-          VStack(alignment: .leading, spacing: 0) { content }.frame(maxWidth: .infinity, maxHeight: .infinity).id("E6")
-          inspector.id("E7")
+          VStack(alignment: .leading, spacing: 0) { content }.frame(maxWidth: .infinity, maxHeight: .infinity).id("E6").callout(6, alignment: .topTrailing)
+          inspector.id("E7").callout(7, alignment: .topTrailing)
         }
         .frame(maxHeight: .infinity)
         Divider()
-        VStack(alignment: .leading, spacing: 0) { terminal }.frame(height: 170).id("E8")
+        VStack(alignment: .leading, spacing: 0) { terminal }.frame(height: 170).id("E8").callout(8, alignment: .topTrailing)
       }
     }
     .frame(width: 1280, height: 800)

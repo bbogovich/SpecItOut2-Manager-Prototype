@@ -2,8 +2,8 @@
 id: SCR-SHELL-01
 title: Main window
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 3
 maturity: draft
 area: SHELL
 kind: Window
@@ -11,8 +11,9 @@ serves: [F-SHELL-1, F-SHELL-2, F-SHELL-3]
 satisfies: [F-SHELL-1.AC1, F-SHELL-1.AC2, F-SHELL-1.AC4, F-SHELL-1.AC5, F-SHELL-2.AC2]
 uses: [APP-6, APP-1, PAT-7]
 source: [SRC-2#SCR-SHELL-01, SRC-2#window-anatomy]
-hash: ae797d4fb33d
+hash: f1a6f02499b2
 pins: [definition@0.2.0]
+refs: [DLG-CMN-04, DLG-SHELL-01, DLG-SHELL-02, DLG-SHELL-03, SCR-SESS-01, SCR-SET-01, SCR-SHELL-02, SCR-SHELL-04, SCR-SHELL-06, SCR-TRC-01, UC-NAV-11, UC-SHELL-01, UXR-GEN-009, UXR-SHELL-001]
 ---
 
 E1: Sidebar | the workspace: Inbox, Activity, products with their tiers, prototypes, agents, library (SCR-SHELL-02) | selecting a row changes the content; a badge counts decisions waiting; collapses below 960 points; ⌃⌘S toggles

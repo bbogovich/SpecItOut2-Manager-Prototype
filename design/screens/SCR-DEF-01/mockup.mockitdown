@@ -1,6 +1,6 @@
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Feature board — SpecItOut", id: "SCR-DEF-01", device: .desktop, chrome: "none")
+@Screen(title: "Feature board — SpecItOut", id: "SCR-DEF-01", device: .desktop, chrome: "macos")
 
 struct BoardCard: View {
   var id: String
@@ -25,7 +25,7 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ Definition", views: ["Define
       SearchField("Filter by ID or title")
       Picker("Priority", selection: "All") { Text("All"); Text("High") }.pickerStyle(.menu)
       Button("New feature…", systemImage: "plus").buttonStyle(.borderedProminent)
-    }.id("E1")
+    }.id("E1").callout(1, alignment: .topTrailing)
     HStack(alignment: .top, spacing: 6) {
       VStack(alignment: .leading, spacing: 6) {
         Text("New · 2").font(.caption).foregroundStyle(.secondary)
@@ -55,8 +55,8 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ Definition", views: ["Define
         BoardCard(id: "F-8", title: "Cast and crew roster", pills: ["accepted"], tint: "#2f9e44")
       }.frame(maxWidth: .infinity, alignment: .topLeading)
     }
-    .id("E2").ref("F-DEF-3.AC1")
-    Text("Status follows the work: a card moves when its issue, queue entry or commit changes, never by dragging.").font(.caption).foregroundStyle(.secondary).id("E3").ref("F-DEF-3.AC2")
+    .id("E2").callout(2, alignment: .topTrailing).ref("F-DEF-3.AC1")
+    Text("Status follows the work: a card moves when its issue, queue entry or commit changes, never by dragging.").font(.caption).foregroundStyle(.secondary).id("E3").callout(3, alignment: .topTrailing).ref("F-DEF-3.AC2")
   }
   .padding(12)
 } inspector: {
@@ -68,7 +68,7 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ Definition", views: ["Define
     Text("Next: review approved, then verified").font(.caption).foregroundStyle(.secondary)
     Button("Open feature").buttonStyle(.borderedProminent)
   }
-  .padding(10).frame(width: 240).id("E4")
+  .padding(10).frame(width: 240).id("E4").callout(4, alignment: .topTrailing)
 } terminal: {
   AgentDock(tabs: ["Definition author · F-14", "Terminal"], lines: ["⏺ sdd-define F-14  drafting criteria", "⏺ sio change record 47 --kind additive --summary \"PDF export\"", "  waiting for definition-reviewer"])
 }

@@ -2,8 +2,8 @@
 id: SCR-SHELL-06
 title: "Inbox: awaiting my decision"
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 3
 maturity: draft
 area: SHELL
 kind: View
@@ -11,8 +11,9 @@ serves: [F-NAV-1, F-NAV-4]
 satisfies: [F-NAV-1.AC1, F-NAV-1.AC2, F-NAV-1.AC3, F-NAV-1.AC4, F-NAV-1.AC7]
 uses: [APP-6, PAT-1, PAT-8, PAT-9]
 source: [SRC-2#SCR-SHELL-06, SRC-2#UXD-23]
-hash: 6a72dfe581f0
+hash: 2985b0abcb01
 pins: [definition@0.2.0]
+refs: [DLG-CMN-04, DLG-GATE-01, DLG-SHELL-02, F-12, SCR-SESS-01, SCR-SHELL-04, UC-NAV-08, UC-NAV-11, UXR-GEN-018]
 ---
 
 E1: Header | the acting role and the number of decisions waiting on it, with a control to list all my roles | text and a pop-up; changing the role is DLG-SHELL-02

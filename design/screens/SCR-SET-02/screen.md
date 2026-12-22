@@ -2,15 +2,15 @@
 id: SCR-SET-02
 title: Workspace manager
 status: active
-version: 0.1.1
-rev: 1
+version: 0.1.2
+rev: 4
 maturity: draft
 area: SET
 kind: Window
 serves: [F-SET-2]
 satisfies: [F-SET-2.AC1, F-SET-2.AC3, F-SET-2.AC4, F-SET-2.AC6]
 source: [SRC-2#SCR-SET-02]
-hash: 2d38c27014b2
+hash: 0a811b3f6564
 pins: [definition@0.2.0]
 refs: [DLG-CMN-03, DLG-SET-01, DLG-SET-02, DLG-SET-03, SCR-INIT-01, SCR-SET-04]
 ---

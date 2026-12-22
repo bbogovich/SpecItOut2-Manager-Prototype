@@ -2,8 +2,8 @@
 id: SCR-CST-01
 title: Cost report
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 2
 maturity: draft
 area: CST
 kind: View
@@ -11,8 +11,9 @@ serves: [F-CST-1, F-SESS-5]
 satisfies: [F-CST-1.AC1, F-CST-1.AC2, F-CST-1.AC3, F-CST-1.AC4]
 uses: [APP-6]
 source: [SRC-2#SCR-RPT-01]
-hash: adaaf30bdb83
+hash: d511f0a375b6
 pins: [definition@0.2.0]
+refs: [DLG-CMN-04, UC-SESS-06]
 ---
 
 E1: Controls | the cost client's dimensions | By requirement, issue, task, model or agent; period; Export CSV

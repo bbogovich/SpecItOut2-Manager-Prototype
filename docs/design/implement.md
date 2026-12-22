@@ -533,15 +533,15 @@ VStack(alignment: .leading, spacing: 10) {
     Checkbox("#41 Add call-time grid · R-CAL-004, R-CAL-006 · high · wave 2 · after #40", isOn: true)
     Checkbox("#57 Departments without a call time · R-CAL-007 · medium · wave 2", isOn: true)
     Checkbox("#58 Export the call sheet to PDF · R-CAL-010 · medium · wave 3 · after #41", isOn: true)
-  }.id("E1")
+  }.id("E1").callout(1, alignment: .topTrailing)
   VStack(alignment: .leading, spacing: 4) {
     Text("queue-analyst: open questions").font(.subheadline)
     Text("None. All four issues cite their requirements, and the dependencies form a chain without a cycle.").font(.callout)
-  }.padding(8).border(.separator).cornerRadius(6).id("E2")
+  }.padding(8).border(.separator).cornerRadius(6).id("E2").callout(2, alignment: .topTrailing)
   HStack {
     Spacer()
     Button("Cancel")
-    Button("Accept batch").buttonStyle(.borderedProminent).id("E3")
+    Button("Accept batch").buttonStyle(.borderedProminent).id("E3").callout(3, alignment: .top)
   }
 }
 .padding(16).frame(width: 560)
@@ -552,13 +552,17 @@ VStack(alignment: .leading, spacing: 10) {
 - state open-question: the statement lists a question → Accept batch is disabled; the hover quotes the question
 - state partial: some issues cannot be planned → they are listed with reasons after the others were planned
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
 | Batch issues | the issues of the batch with requirement, priority, dependencies and wave | each can be ticked or unticked; an issue's title opens its detail |
 | Agent statement | the queue-analyst agent's statement of open questions | quoted; when it lists a question the primary button is disabled |
 | Accept batch | the primary button | plans each ticked issue in dependency order and comments who accepted, then closes |
+
+</div>
 
 **Entry and exit.**
 
@@ -583,19 +587,19 @@ VStack(alignment: .leading, spacing: 10) {
     Text("implementer asked").font(.caption).foregroundStyle(.secondary)
     Text("R-CAL-007 says a department needs a call time, but the sample show has Catering without one. Should the grid show a blank cell, or block saving the show?").font(.callout)
     HStack { IDChip(id: "R-CAL-007"); IDChip(id: "R-CAL-004") }
-  }.padding(8).border(.separator).cornerRadius(6).id("E1")
+  }.padding(8).border(.separator).cornerRadius(6).id("E1").callout(1, alignment: .topTrailing)
   DisclosureGroup("Issue context") {
     Text("Departments without a call time. Spec references: R-CAL-007 at spec 1.2.0.").font(.caption)
-  }.id("E2")
+  }.id("E2").callout(2, alignment: .topTrailing)
   VStack(alignment: .leading, spacing: 4) {
     Text("Your answer").font(.subheadline)
-    TextField("Answer", text: "Show a blank cell and a warning icon. Saving is allowed; the call sheet export lists the department as 'to be set'.").frame(height: 70).id("E3")
+    TextField("Answer", text: "Show a blank cell and a warning icon. Saving is allowed; the call sheet export lists the department as 'to be set'.").frame(height: 70).id("E3").callout(3, alignment: .topTrailing)
   }
   HStack {
     Text("Recorded as a comment by ana, Developer").font(.caption).foregroundStyle(.secondary)
     Spacer()
     Button("Cancel")
-    Button("Send answer").buttonStyle(.borderedProminent).id("E4")
+    Button("Send answer").buttonStyle(.borderedProminent).id("E4").callout(4, alignment: .top)
   }
 }
 .padding(16).frame(width: 560)
@@ -605,7 +609,9 @@ VStack(alignment: .leading, spacing: 10) {
 
 - state changed: the issue is no longer at needs-clarification → the sheet shows what changed and the answer already given
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
@@ -613,6 +619,8 @@ VStack(alignment: .leading, spacing: 10) {
 | Issue context | the issue's body and spec references | collapsible |
 | Answer | a text field | plain text; Send answer is enabled when it is not empty |
 | Send answer | the primary button | adds the comment under the person's actor and sets feedback-provided |
+
+</div>
 
 **Entry and exit.**
 
@@ -629,7 +637,7 @@ VStack(alignment: .leading, spacing: 10) {
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Queue by work item — BuildItOut", id: "SCR-IMPL-01", device: .desktop, chrome: "none")
+@Screen(title: "Queue by work item — BuildItOut", id: "SCR-IMPL-01", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["Queue", "Sessions", "Review", "Verify", "Bugs", "Ledger"], view: "Queue", role: "Developer", selection: "CallSheet-macOS") content: {
   VStack(alignment: .leading, spacing: 8) {
@@ -640,12 +648,12 @@ SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["
         Button("Add task", systemImage: "plus")
         Button("Run next", systemImage: "play.fill")
         Button("Start queue", systemImage: "forward.fill").buttonStyle(.borderedProminent)
-      }.id("E4")
+      }.id("E4").callout(4, alignment: .topTrailing)
     }
     HStack(spacing: 6) {
       Image(systemName: "arrow.right.circle")
       Text("Next: answer #57 on F-12, then run #41").font(.callout)
-    }.padding(6).border(.separator).cornerRadius(6).id("E6")
+    }.padding(6).border(.separator).cornerRadius(6).id("E6").callout(6, alignment: .topTrailing)
     VStack(alignment: .leading, spacing: 6) {
       HStack(spacing: 8) {
         IDChip(id: "F-12"); Text("Call times per department").font(.headline)
@@ -654,24 +662,24 @@ SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["
         Text("Next: answer #57").font(.caption)
       }
       List {
-        Row("#40 Add call-time model", subtitle: "R-CAL-004 · high · wave 1", detail: "done").id("E2")
+        Row("#40 Add call-time model", subtitle: "R-CAL-004 · high · wave 1", detail: "done").id("E2").callout(2, alignment: .topTrailing)
         Row("#41 Add call-time grid", subtitle: "R-CAL-004, R-CAL-006 · high · wave 2 · in-progress, session running", detail: "Open session").selected()
         Row("#57 Departments without a call time", subtitle: "R-CAL-007 · medium · needs-clarification, entry failed (clarification)", detail: "Answer…")
         Row("#58 Export the call sheet to PDF", subtitle: "R-CAL-010 · medium · ready, waits for #41", detail: "Wait for #41")
       }
-    }.id("E1")
+    }.id("E1").callout(1, alignment: .topTrailing)
     VStack(alignment: .leading, spacing: 6) {
       HStack(spacing: 8) {
         IDChip(id: "F-14"); Text("Crew availability calendar").font(.headline)
         Spacer()
         Button("Accept batch…").buttonStyle(.borderedProminent)
       }
-      Text("Batch of 4 issues filed by queue-analyst, not accepted").font(.callout).padding(6).border(.separator).cornerRadius(6).id("E3")
+      Text("Batch of 4 issues filed by queue-analyst, not accepted").font(.callout).padding(6).border(.separator).cornerRadius(6).id("E3").callout(3, alignment: .topTrailing)
     }
     VStack(alignment: .leading, spacing: 4) {
       Text("Needs review").font(.headline)
       HStack(spacing: 8) { Text("#61 Crew photo upload fails"); Pill(text: "triage", tint: "#868e96"); Spacer(); Button("Triage") }
-    }.id("E5")
+    }.id("E5").callout(5, alignment: .topTrailing)
   }
   .padding(12)
 } inspector: {
@@ -692,7 +700,9 @@ SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["
 - state waiting-on-person: every runnable issue waits for an answer or a review → the next strip lists the answers and reviews, and Start queue is disabled
 - state running: a session holds an entry → its row shows the session dot and the issue is locked; Start queue shows 'Running · stops at first question'
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
@@ -702,6 +712,8 @@ SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["
 | Queue controls | the entries of the queue and the plan | Run next starts the next runnable issue in a new session; Start queue runs entries in order, one new session each, and stops at the first question or failure; Add task opens a task issue form for the work item |
 | Needs review group | issues at triage or feedback-provided | Triage starts the issue-reviewer agent over them through DLG-SESS-01 |
 | Next strip | derived from the rows above | one sentence naming the next action for the whole project, as a link that performs it |
+
+</div>
 
 **Entry and exit.**
 
@@ -722,7 +734,7 @@ SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Issue detail — BuildItOut", id: "SCR-IMPL-02", device: .desktop, chrome: "none")
+@Screen(title: "Issue detail — BuildItOut", id: "SCR-IMPL-02", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["Queue", "Sessions", "Review", "Verify", "Bugs", "Ledger"], view: "Queue", role: "Developer", selection: "CallSheet-macOS") content: {
   VStack(alignment: .leading, spacing: 8) {
@@ -741,33 +753,33 @@ SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["
         Text("Add call-time grid").font(.headline)
         Text("Queue entry: done · run r-41-a3f9 · 14 min").font(.caption).foregroundStyle(.secondary)
         Button("Review work item F-12").buttonStyle(.borderedProminent)
-      }.id("E1")
+      }.id("E1").callout(1, alignment: .topTrailing)
       VStack(alignment: .leading, spacing: 4) {
         Text("Trace").font(.subheadline)
         HStack { IDChip(id: "F-12"); IDChip(id: "R-CAL-004"); IDChip(id: "R-CAL-006"); IDChip(id: "TC-CAL-004.2"); IDChip(id: "UC-DES-12") }
-      }.id("E2")
+      }.id("E2").callout(2, alignment: .topTrailing)
       VStack(alignment: .leading, spacing: 4) {
         Text("Specification references").font(.subheadline)
         Text("R-CAL-004 Call time per department · spec 1.2.0").font(.caption)
         Text("R-CAL-006 Call-time grid layout · spec 1.2.0").font(.caption)
-      }.id("E3")
+      }.id("E3").callout(3, alignment: .topTrailing)
       VStack(alignment: .leading, spacing: 4) {
         Text("Hand-off evidence").font(.subheadline)
         Label("Tests failing before: 6 of 6 · passing after: 6 of 6", systemImage: "checkmark.circle")
         Label("Documents commit present · rescan clean", systemImage: "checkmark.circle")
         Label("Challenger: no findings", systemImage: "checkmark.circle")
         Label("Ledger row for R-CAL-006: missing", systemImage: "exclamationmark.triangle")
-      }.font(.caption).id("E5")
+      }.font(.caption).id("E5").callout(5, alignment: .topTrailing)
       VStack(alignment: .leading, spacing: 4) {
         Text("Cost").font(.subheadline)
         Text("implement 182k in / 21k out · challenge 40k in / 3k out").font(.caption)
         Text("Total 246k tokens · price not configured").font(.caption).foregroundStyle(.secondary)
-      }.id("E6")
+      }.id("E6").callout(6, alignment: .topTrailing)
       VStack(alignment: .leading, spacing: 4) {
         Text("Comments").font(.subheadline)
         Text("implementer · 14 min ago · Hand-off: tests failing then passing, docs commit 3e8a1c").font(.caption)
         Text("ana · Developer · 1 h ago · Batch accepted").font(.caption)
-      }.id("E4")
+      }.id("E4").callout(4, alignment: .topTrailing)
     }.padding(10)
   }.frame(width: 380)
 } terminal: {
@@ -780,7 +792,9 @@ SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["
 - state no evidence: the issue is before in-review → 'The agent has not handed off yet' with the session, if any
 - state locked: an active queue entry holds the issue → edit, relabel and close are disabled with the holding run named
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
@@ -790,6 +804,8 @@ SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["
 | Comments | the issue's comments by person and agent, in order | read-only here; a comment box adds one under the person's actor |
 | Hand-off evidence | the agent's hand-off: tests failing then passing, the documents commit, the rescan, the challenger's result | missing parts are listed as missing, never hidden; commit and test rows open the diff (SCR-REV-03) |
 | Cost | `sio-cost report --by task` for the issue | tokens by task and model; money only when prices are configured |
+
+</div>
 
 **Entry and exit.**
 
@@ -806,11 +822,15 @@ SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["
 
 **States.** _Empty · loading · populated · error · read-only._
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
 | Ledger table | `sio-docs ledger status --pending` | requirements implemented at an older version, with the clauses to apply |
+
+</div>
 
 **Entry and exit.**
 
@@ -826,11 +846,15 @@ SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["
 
 **States.** _Empty · loading · populated · error · read-only._
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
 | Hand-offs and suspects | `sio reconcile` dry run and `sio-docs suspects` | each hand-off and suspect item with Apply after confirmation |
+
+</div>
 
 **Entry and exit.**
 
@@ -846,11 +870,15 @@ SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["
 
 **States.** _Empty · loading · populated · error · read-only._
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
 | Conflicts | `sio issues sync --status` and `sio issues list --sync conflicted` | both sides of each conflict with an explicit choice |
+
+</div>
 
 **Entry and exit.**
 

@@ -2,8 +2,8 @@
 id: SCR-SESS-01
 title: Agent dock
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 3
 maturity: draft
 area: SESS
 kind: Pane
@@ -11,8 +11,9 @@ serves: [F-SESS-1, F-SESS-2, F-SESS-3, F-SESS-5]
 satisfies: [F-SESS-1.AC2, F-SESS-2.AC1, F-SESS-2.AC2, F-SESS-3.AC1, F-SESS-3.AC2, F-SESS-3.AC3, F-SESS-5.AC1]
 uses: [PAT-2, APP-6, ST-6]
 source: [SRC-2#SCR-SHELL-05, SRC-8#terminals, SRC-9#sessions, SRC-9#awaiting]
-hash: d298deaa064c
+hash: ef2c0e7557b5
 pins: [definition@0.2.0]
+refs: [DLG-SESS-01, SCR-SESS-02, SCR-SHELL-06, UC-SESS-03, UC-SESS-05]
 ---
 
 E1: Session tabs | one tab per session of the workspace, from the core's session registry | a dot per tab: working green, waiting for you amber and flashing, idle gray, failed red; hollow when the state is estimated; Show/⌃` toggles the dock; ⌘1…⌘9 with ⌃ selects a tab; a tab of an ended session shows "Ended"

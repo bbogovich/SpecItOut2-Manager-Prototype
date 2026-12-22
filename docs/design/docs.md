@@ -293,11 +293,11 @@ VStack(alignment: .leading, spacing: 10) {
   VStack(alignment: .leading, spacing: 2) {
     Text("Specification 1.2.0 · call-times.md line 14").font(.caption).foregroundStyle(.secondary)
     Text("“Changing a call time notifies every member of the department within one minute.”").font(.callout).padding(8).background("#fff4e0").cornerRadius(6)
-  }.id("E1")
-  HStack { Text("Kind").frame(width: 90); Picker("Kind", selection: "Change request") { Text("Comment"); Text("Clarification"); Text("Change request"); Text("Page note"); Text("Prompt for an agent") } }.id("E2")
-  HStack { Text("Project").frame(width: 90); Picker("Project", selection: "CallSheet-Spec") { Text("CallSheet-Spec"); Text("CallSheet Definition") } }.id("E3")
-  VStack(alignment: .leading, spacing: 2) { Text("Comment"); TextEditor(text: "Late calls need a 30-minute grace window before members are notified.").frame(height: 80) }.id("E4")
-  HStack { Button("Delete").foregroundStyle("#e03131"); Spacer(); Button("Cancel"); Button("Save draft"); Button("File…").buttonStyle(.borderedProminent).id("E5") }
+  }.id("E1").callout(1, alignment: .topTrailing)
+  HStack { Text("Kind").frame(width: 90); Picker("Kind", selection: "Change request") { Text("Comment"); Text("Clarification"); Text("Change request"); Text("Page note"); Text("Prompt for an agent") }.labelsHidden() }.id("E2").callout(2, alignment: .topTrailing)
+  HStack { Text("Project").frame(width: 90); Picker("Project", selection: "CallSheet-Spec") { Text("CallSheet-Spec"); Text("CallSheet Definition") }.labelsHidden() }.id("E3").callout(3, alignment: .topTrailing)
+  VStack(alignment: .leading, spacing: 2) { Text("Comment"); TextEditor(text: "Late calls need a 30-minute grace window before members are notified.").frame(height: 80) }.id("E4").callout(4, alignment: .topTrailing)
+  HStack { Button("Delete").foregroundStyle("#e03131"); Spacer(); Button("Cancel"); Button("Save draft"); Button("File…").buttonStyle(.borderedProminent).id("E5").callout(5, alignment: .top) }
 }
 .padding(16).frame(width: 560)
 ```
@@ -307,7 +307,9 @@ VStack(alignment: .leading, spacing: 10) {
 - state saving: the client is running → buttons disabled with a spinner
 - state failed: the client reported an error → its words with Retry and Show log; the annotation stays a draft (DLG-CMN-04)
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
@@ -316,6 +318,8 @@ VStack(alignment: .leading, spacing: 10) {
 | Target project | the projects the tier's issues go to | defaults to the tier's project; a prompt kind shows the agent skill instead |
 | Body | the person's text | required for every kind; keeps a draft if the sheet is cancelled |
 | File… | kind, target, body and anchor | runs the project's issue or notes client with `--anchor-json`; the chip of the result replaces the button |
+
+</div>
 
 **Entry and exit.**
 
@@ -333,7 +337,7 @@ VStack(alignment: .leading, spacing: 10) {
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Documentation site viewer — SpecItOut", id: "SCR-DOC-01", device: .desktop, chrome: "none")
+@Screen(title: "Documentation site viewer — SpecItOut", id: "SCR-DOC-01", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "SpecItOut", views: ["Define", "Specify", "Release", "Trace"], view: "Specify", role: "Spec Maintainer", selection: "Docs") content: {
   VStack(alignment: .leading, spacing: 0) {
@@ -344,7 +348,7 @@ SIOWindow(app: "SpecItOut", views: ["Define", "Specify", "Release", "Trace"], vi
       Toggle("Changes since 1.1.0", isOn: true)
       Toggle("Annotate", isOn: true)
     }
-    .padding(8).id("E1")
+    .padding(8).id("E1").callout(1, alignment: .topTrailing)
     Divider()
     HStack(alignment: .top, spacing: 0) {
       VStack(alignment: .leading, spacing: 4) {
@@ -354,11 +358,11 @@ SIOWindow(app: "SpecItOut", views: ["Define", "Specify", "Release", "Trace"], vi
         Label("Departments", systemImage: "doc.text")
         Label("Export", systemImage: "doc.text")
       }
-      .padding(8).frame(width: 150).id("E2")
+      .padding(8).frame(width: 150).id("E2").callout(2, alignment: .topTrailing)
       VStack(alignment: .leading, spacing: 8) {
         Text("Call times").font(.title2)
-        Text("A call time is the hour a department must be on set. It is entered per department and per shooting day.").padding(6).background("#e6fcf5").id("E3")
-        Text("Changing a call time notifies every member of the department within one minute.").padding(6).background("#fff4e0").border("#f08c00").id("E4")
+        Text("A call time is the hour a department must be on set. It is entered per department and per shooting day.").padding(6).background("#e6fcf5").id("E3").callout(3, alignment: .topTrailing)
+        Text("Changing a call time notifies every member of the department within one minute.").padding(6).background("#fff4e0").border("#f08c00").id("E4").callout(4, alignment: .topTrailing)
         Text("The grid shows one row per department.")
       }
       .padding(12).frame(maxWidth: .infinity)
@@ -369,7 +373,7 @@ SIOWindow(app: "SpecItOut", views: ["Define", "Specify", "Release", "Trace"], vi
         Row("Typo in grid text", subtitle: "stale · text changed")
         Button("File…", systemImage: "paperplane").buttonStyle(.borderedProminent)
       }
-      .padding(8).frame(width: 240).id("E5")
+      .padding(8).frame(width: 240).id("E5").callout(5, alignment: .topTrailing)
     }
     .frame(maxHeight: .infinity)
   }
@@ -388,7 +392,9 @@ SIOWindow(app: "SpecItOut", views: ["Define", "Specify", "Release", "Trace"], vi
 - state no site: the project has no documentation tier → "This project has no documentation" with the tiers it could have
 - state stale annotations: marks needing attention → the list header shows "1 needs attention" (UC-DOC-06)
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
@@ -397,6 +403,8 @@ SIOWindow(app: "SpecItOut", views: ["Define", "Specify", "Release", "Trace"], vi
 | Page | the built site in a web view | links inside the site stay; links outside open in the system browser; changed blocks show a green bar |
 | Annotated block | the person's annotations | amber bar and tint; a selected annotation scrolls to its block |
 | Annotation list | the annotations on this page | each row shows kind, first words and state (draft, filed, stale); File… sends the selected ones (UC-DOC-03) |
+
+</div>
 
 **Entry and exit.**
 
@@ -417,11 +425,15 @@ SIOWindow(app: "SpecItOut", views: ["Define", "Specify", "Release", "Trace"], vi
 
 - state empty: no annotations → "Turn on Annotate to mark a passage"
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
 | Annotation list | annotations of the site, grouped by page and kind | rows with kind, quote, state; multi-select; File… and Ask agent to draft…; stale ones listed first |
+
+</div>
 
 **Entry and exit.**
 
@@ -438,12 +450,12 @@ SIOWindow(app: "SpecItOut", views: ["Define", "Specify", "Release", "Trace"], vi
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Draft review — SpecItOut", id: "SCR-DOC-03", device: .desktop, chrome: "none")
+@Screen(title: "Draft review — SpecItOut", id: "SCR-DOC-03", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "SpecItOut", views: ["Define", "Specify", "Release", "Trace"], view: "Specify", role: "Spec Maintainer", selection: "Docs") content: {
   VStack(alignment: .leading, spacing: 8) {
     HStack { Text("Draft for 2 annotations · round 1").font(.title3); Pill(text: "drafted", tint: "#1c7ed6"); Spacer(); Text("call-times.md").font(.callout).monospaced() }
-    Text("Summary: adds a 30-minute grace window; changes one paragraph and adds one.").font(.callout).foregroundStyle(.secondary).id("E1")
+    Text("Summary: adds a 30-minute grace window; changes one paragraph and adds one.").font(.callout).foregroundStyle(.secondary).id("E1").callout(1, alignment: .topTrailing)
     HStack(alignment: .top, spacing: 12) {
       VStack(alignment: .leading, spacing: 4) {
         Text("Current page").font(.caption).foregroundStyle(.secondary)
@@ -459,9 +471,9 @@ SIOWindow(app: "SpecItOut", views: ["Define", "Specify", "Release", "Trace"], vi
       }
       .frame(maxWidth: .infinity)
     }
-    .padding(8).border(.separator).id("E2")
-    HStack { Button("Discard").foregroundStyle("#e03131"); Button("Revise…"); Spacer(); Button("Accept — file as issue").buttonStyle(.borderedProminent) }.id("E3")
-    Text("Accept files a change request with this diff. No page is edited.").font(.caption).foregroundStyle(.secondary).id("E4")
+    .padding(8).border(.separator).id("E2").callout(2, alignment: .topTrailing)
+    HStack { Button("Discard").foregroundStyle("#e03131"); Button("Revise…"); Spacer(); Button("Accept — file as issue").buttonStyle(.borderedProminent) }.id("E3").callout(3, alignment: .topTrailing)
+    Text("Accept files a change request with this diff. No page is edited.").font(.caption).foregroundStyle(.secondary).id("E4").callout(4, alignment: .topTrailing)
   }
   .padding(12)
 } inspector: {
@@ -479,7 +491,9 @@ SIOWindow(app: "SpecItOut", views: ["Define", "Specify", "Release", "Trace"], vi
 - state page changed: the page changed since the draft began → three-way comparison; Accept asks to confirm
 - state waiting: the agent asked a question → "Waiting for you in the terminal" and the dock opens (UC-SESS-03)
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
@@ -487,6 +501,8 @@ SIOWindow(app: "SpecItOut", views: ["Define", "Specify", "Release", "Trace"], vi
 | Comparison | the current page and the agent's draft, line by line | red for removed, green for added; each changed block can be collapsed; a banner appears if the page changed since the draft began |
 | Actions | the draft | Accept files it as an issue (UC-DOC-04); Revise… asks for more with another round; Discard deletes the draft |
 | Note | what Accept does | "Accept files a change request with this diff. No page is edited." |
+
+</div>
 
 **Entry and exit.**
 

@@ -394,11 +394,15 @@
 
 **States.** _Empty · loading · populated · error · read-only._
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
 | Correction form | the change, its requirement and the review item | choice between a code correction and a specification problem |
+
+</div>
 
 **Entry and exit.**
 
@@ -415,7 +419,7 @@
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Review: change map — BuildItOut", id: "SCR-REV-01", device: .desktop, chrome: "none")
+@Screen(title: "Review: change map — BuildItOut", id: "SCR-REV-01", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["Queue", "Sessions", "Review", "Verify", "Bugs", "Ledger"], view: "Review", role: "Developer", selection: "CallSheet-macOS") content: {
   HStack(alignment: .top, spacing: 0) {
@@ -425,19 +429,19 @@ SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["
         Row("F-12 Call times per department", subtitle: "4 issues in-review · 3 requirements · 1 day").selected()
         Row("F-09 Crew roster import", subtitle: "2 of 5 issues in-review", detail: "not ready")
       }
-    }.padding(10).frame(width: 260).id("E1")
+    }.padding(10).frame(width: 260).id("E1").callout(1, alignment: .topTrailing)
     VStack(alignment: .leading, spacing: 8) {
       HStack {
         IDChip(id: "F-12"); Text("Change map").font(.title3)
         Spacer()
         Text("5 of 8 nodes read · tree 7c1e90a").font(.caption).foregroundStyle(.secondary)
         Button("Approve review…").buttonStyle(.borderedProminent)
-      }.id("E5")
+      }.id("E5").callout(5, alignment: .topTrailing)
       HStack(spacing: 10) {
         Label("Tests 42 pass", systemImage: "checkmark.circle")
         Label("Documents check OK", systemImage: "checkmark.circle")
         Label("Challenger: 1 finding", systemImage: "exclamationmark.triangle")
-      }.font(.caption).id("E4")
+      }.font(.caption).id("E4").callout(4, alignment: .topTrailing)
       List {
         Section("R-CAL-004 Call time per department · #40, #41") {
           Row("CallTimeGrid.swift", subtitle: "CallTimeGridView, rowFor(department:) · +96 −4", detail: "Open diff · read")
@@ -448,8 +452,8 @@ SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["
         }
         Section("Changes with no requirement") {
           Row("Package.swift", subtitle: "adds target CallSheetCore · build file", detail: "Request correction…")
-        }.id("E3")
-      }.id("E2")
+        }.id("E3").callout(3, alignment: .topTrailing)
+      }.id("E2").callout(2, alignment: .topTrailing)
     }.padding(10).frame(maxWidth: .infinity)
   }
 } inspector: {
@@ -465,7 +469,9 @@ SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["
 - state changed: the tree differs from the reviewed hash → banner 'Changed since you read it: 3 files' with Review delta; Approve review… is disabled (UXR-REV-001)
 - state approved: the review is approved and unmerged → 'Approved at tree 7c1e90a; merge next' with Start sdd-verify
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
@@ -474,6 +480,8 @@ SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["
 | Untraced changes | changes in the pack that trace to no requirement | listed apart with the reason the agent gave; each has Request correction… |
 | Checks | tests, the documents check and the challenger's findings of the work item | each shows pass, fail or missing with a link to its output |
 | Review progress and Approve review… | count of nodes read and the reviewed tree hash | the button is disabled until every node is read and no correction is open; the hover names what is missing; it opens DLG-GATE-01 |
+
+</div>
 
 **Entry and exit.**
 
@@ -492,11 +500,15 @@ SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["
 
 **States.** _Empty · loading · populated · error · read-only._
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
 | Pack notes | the vault notes the review-packer selected, in reading order | read-only, with draft primers marked for gaps |
+
+</div>
 
 **Entry and exit.**
 
@@ -512,11 +524,15 @@ SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["
 
 **States.** _Empty · loading · populated · error · read-only._
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
 | Diff | git diff of the selected range | range selector: Since base, Since last review, Since reviewed hash; Open in diff tool |
+
+</div>
 
 **Entry and exit.**
 

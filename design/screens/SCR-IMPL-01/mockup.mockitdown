@@ -1,6 +1,6 @@
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Queue by work item — BuildItOut", id: "SCR-IMPL-01", device: .desktop, chrome: "none")
+@Screen(title: "Queue by work item — BuildItOut", id: "SCR-IMPL-01", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["Queue", "Sessions", "Review", "Verify", "Bugs", "Ledger"], view: "Queue", role: "Developer", selection: "CallSheet-macOS") content: {
   VStack(alignment: .leading, spacing: 8) {
@@ -11,12 +11,12 @@ SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["
         Button("Add task", systemImage: "plus")
         Button("Run next", systemImage: "play.fill")
         Button("Start queue", systemImage: "forward.fill").buttonStyle(.borderedProminent)
-      }.id("E4")
+      }.id("E4").callout(4, alignment: .topTrailing)
     }
     HStack(spacing: 6) {
       Image(systemName: "arrow.right.circle")
       Text("Next: answer #57 on F-12, then run #41").font(.callout)
-    }.padding(6).border(.separator).cornerRadius(6).id("E6")
+    }.padding(6).border(.separator).cornerRadius(6).id("E6").callout(6, alignment: .topTrailing)
     VStack(alignment: .leading, spacing: 6) {
       HStack(spacing: 8) {
         IDChip(id: "F-12"); Text("Call times per department").font(.headline)
@@ -25,24 +25,24 @@ SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["
         Text("Next: answer #57").font(.caption)
       }
       List {
-        Row("#40 Add call-time model", subtitle: "R-CAL-004 · high · wave 1", detail: "done").id("E2")
+        Row("#40 Add call-time model", subtitle: "R-CAL-004 · high · wave 1", detail: "done").id("E2").callout(2, alignment: .topTrailing)
         Row("#41 Add call-time grid", subtitle: "R-CAL-004, R-CAL-006 · high · wave 2 · in-progress, session running", detail: "Open session").selected()
         Row("#57 Departments without a call time", subtitle: "R-CAL-007 · medium · needs-clarification, entry failed (clarification)", detail: "Answer…")
         Row("#58 Export the call sheet to PDF", subtitle: "R-CAL-010 · medium · ready, waits for #41", detail: "Wait for #41")
       }
-    }.id("E1")
+    }.id("E1").callout(1, alignment: .topTrailing)
     VStack(alignment: .leading, spacing: 6) {
       HStack(spacing: 8) {
         IDChip(id: "F-14"); Text("Crew availability calendar").font(.headline)
         Spacer()
         Button("Accept batch…").buttonStyle(.borderedProminent)
       }
-      Text("Batch of 4 issues filed by queue-analyst, not accepted").font(.callout).padding(6).border(.separator).cornerRadius(6).id("E3")
+      Text("Batch of 4 issues filed by queue-analyst, not accepted").font(.callout).padding(6).border(.separator).cornerRadius(6).id("E3").callout(3, alignment: .topTrailing)
     }
     VStack(alignment: .leading, spacing: 4) {
       Text("Needs review").font(.headline)
       HStack(spacing: 8) { Text("#61 Crew photo upload fails"); Pill(text: "triage", tint: "#868e96"); Spacer(); Button("Triage") }
-    }.id("E5")
+    }.id("E5").callout(5, alignment: .topTrailing)
   }
   .padding(12)
 } inspector: {

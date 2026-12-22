@@ -45,7 +45,7 @@ In three steps you see what to do next, check what else waits on you, and plan t
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Queue — BuildItOut", device: .desktop, chrome: "none")
+@Screen(title: "Queue — BuildItOut", device: .desktop, chrome: "macos")
 SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["Queue", "Sessions", "Review", "Verify", "Bugs", "Ledger"], view: "Queue", role: "Developer", selection: "CallSheet-macOS", inbox: 2) content: {
   VStack(alignment: .leading, spacing: 8) {
     HStack(spacing: 8) {
@@ -64,7 +64,7 @@ SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["
         IDChip(id: "F-12"); Text("Call times per department").font(.headline)
         Text("4 issues · 4 ready").font(.caption).foregroundStyle(.secondary)
         Spacer()
-        Button("Accept batch…").buttonStyle(.borderedProminent).callout(2)
+        Button("Accept batch…").buttonStyle(.borderedProminent).callout(2, alignment: .top)
       }
       Text("Batch of 4 issues filed by queue-analyst, not accepted").font(.callout).padding(6).border(.separator).cornerRadius(6)
     }
@@ -100,7 +100,7 @@ SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Inbox — BuildItOut", device: .desktop, chrome: "none")
+@Screen(title: "Inbox — BuildItOut", device: .desktop, chrome: "macos")
 SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["Queue", "Sessions", "Review", "Verify", "Bugs", "Ledger"], view: "Queue", role: "Developer", selection: "Inbox", inbox: 2) content: {
   VStack(alignment: .leading, spacing: 8) {
     HStack { Text("Waiting on you as Developer").font(.title2); Text("2 decisions").font(.callout).foregroundStyle(.secondary); Spacer(); Button("All my roles", systemImage: "chevron.up.down") }
@@ -158,7 +158,7 @@ VStack(alignment: .leading, spacing: 10) {
   HStack {
     Spacer()
     Button("Cancel")
-    Button("Accept batch").buttonStyle(.borderedProminent).callout(2)
+    Button("Accept batch").buttonStyle(.borderedProminent).callout(2, alignment: .top)
   }
 }
 .padding(16).frame(width: 560)
@@ -183,7 +183,7 @@ In four steps you start the queue, watch the sessions, see an agent wait for you
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Queue — BuildItOut", device: .desktop, chrome: "none")
+@Screen(title: "Queue — BuildItOut", device: .desktop, chrome: "macos")
 SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["Queue", "Sessions", "Review", "Verify", "Bugs", "Ledger"], view: "Queue", role: "Developer", selection: "CallSheet-macOS", inbox: 1) content: {
   VStack(alignment: .leading, spacing: 8) {
     HStack(spacing: 8) {
@@ -191,7 +191,7 @@ SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["
       Spacer()
       Button("Add task", systemImage: "plus")
       Button("Run next", systemImage: "play.fill")
-      Button("Start queue", systemImage: "forward.fill").buttonStyle(.borderedProminent).callout(2)
+      Button("Start queue", systemImage: "forward.fill").buttonStyle(.borderedProminent).callout(2, alignment: .top)
     }
     HStack(spacing: 6) {
       Image(systemName: "arrow.right.circle")
@@ -241,13 +241,13 @@ import "sio/shell"
 VStack(alignment: .leading, spacing: 10) {
   Text("Start agent session").font(.title3).bold()
   HStack { Text("Item").frame(width: 110); IDChip(id: "#41"); Text("Add call-time grid").font(.callout) }
-  HStack { Text("Skill").frame(width: 110); Picker("Skill", selection: "implement") { Text("implement"); Text("review"); Text("diagnose") }; Text("from the item's stage").font(.caption).foregroundStyle(.secondary) }
+  HStack { Text("Skill").frame(width: 110); Picker("Skill", selection: "implement") { Text("implement"); Text("review"); Text("diagnose") }.labelsHidden(); Text("from the item's stage").font(.caption).foregroundStyle(.secondary) }
   HStack { Text("Project folder").frame(width: 110); Text("~/Projects/CallSheet/CallSheet-macOS").font(.callout).monospaced() }
-  HStack { Text("Permission mode").frame(width: 110); Picker("Mode", selection: "Ask") { Text("Ask"); Text("Accept edits"); Text("Plan") } }
-  HStack { Text("Model").frame(width: 110); Picker("Model", selection: "sonnet") { Text("sonnet"); Text("opus"); Text("haiku") } }
+  HStack { Text("Permission mode").frame(width: 110); Picker("Mode", selection: "Ask") { Text("Ask"); Text("Accept edits"); Text("Plan") }.labelsHidden() }
+  HStack { Text("Model").frame(width: 110); Picker("Model", selection: "sonnet") { Text("sonnet"); Text("opus"); Text("haiku") }.labelsHidden() }
   HStack(spacing: 6) { Text("Trust").frame(width: 110); Icon(name: "checkmark.circle.fill").foregroundStyle("#2f9e44"); Text("Folder trusted by Claude · plugin specitout enabled").font(.callout) }.callout(1)
   Button("Review prompt…", systemImage: "doc.text")
-  HStack { Spacer(); Button("Cancel"); Button("Start").buttonStyle(.borderedProminent).callout(2) }
+  HStack { Spacer(); Button("Cancel"); Button("Start").buttonStyle(.borderedProminent).callout(2, alignment: .top) }
 }
 .padding(16).frame(width: 560)
 ```
@@ -268,7 +268,7 @@ VStack(alignment: .leading, spacing: 10) {
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Queue — BuildItOut", device: .desktop, chrome: "none")
+@Screen(title: "Queue — BuildItOut", device: .desktop, chrome: "macos")
 SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["Queue", "Sessions", "Review", "Verify", "Bugs", "Ledger"], view: "Queue", role: "Developer", selection: "CallSheet-macOS", inbox: 2) content: {
   VStack(alignment: .leading, spacing: 8) {
     HStack(spacing: 8) {
@@ -344,7 +344,7 @@ VStack(alignment: .leading, spacing: 10) {
     Text("Recorded as a comment by ben, Developer").font(.caption).foregroundStyle(.secondary)
     Spacer()
     Button("Cancel")
-    Button("Send answer").buttonStyle(.borderedProminent).callout(2)
+    Button("Send answer").buttonStyle(.borderedProminent).callout(2, alignment: .top)
   }
 }
 .padding(16).frame(width: 560)
@@ -369,7 +369,7 @@ In five steps you read an issue's hand-off evidence, review F-12 once by require
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Issue detail — BuildItOut", device: .desktop, chrome: "none")
+@Screen(title: "Issue detail — BuildItOut", device: .desktop, chrome: "macos")
 SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["Queue", "Sessions", "Review", "Verify", "Bugs", "Ledger"], view: "Queue", role: "Developer", selection: "CallSheet-macOS", inbox: 3) content: {
   VStack(alignment: .leading, spacing: 8) {
     Text("Queue").font(.title2)
@@ -429,7 +429,7 @@ SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Review: change map — BuildItOut", device: .desktop, chrome: "none")
+@Screen(title: "Review: change map — BuildItOut", device: .desktop, chrome: "macos")
 SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["Queue", "Sessions", "Review", "Verify", "Bugs", "Ledger"], view: "Review", role: "Developer", selection: "CallSheet-macOS", inbox: 1) content: {
   HStack(alignment: .top, spacing: 0) {
     VStack(alignment: .leading, spacing: 6) {
@@ -489,7 +489,7 @@ EmptyView()
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Diff viewer — BuildItOut", device: .desktop, chrome: "none")
+@Screen(title: "Diff viewer — BuildItOut", device: .desktop, chrome: "macos")
 SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["Queue", "Sessions", "Review", "Verify", "Bugs", "Ledger"], view: "Review", role: "Developer", selection: "CallSheet-macOS", inbox: 1) content: {
   HStack(alignment: .top, spacing: 0) {
     VStack(alignment: .leading, spacing: 6) {
@@ -498,11 +498,11 @@ SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["
         Row("CallTimeGrid.swift", subtitle: "columnWidths · +22 −6", detail: "Open diff · not read").selected()
         Row("Package.swift", subtitle: "build file", detail: "Open diff · not read")
       }
-      HStack { Button("Mark read").buttonStyle(.borderedProminent).callout(3); Button("Ask") }
+      HStack { Button("Mark read").buttonStyle(.borderedProminent).callout(3, alignment: .top); Button("Ask") }
     }.padding(10).frame(width: 440)
     VStack(alignment: .leading, spacing: 6) {
       HStack { Text("CallTimeGrid.swift").font(.headline); Spacer(); Picker("Range", selection: "Since base") { Text("Since base"); Text("Since last review"); Text("Since reviewed hash") }.callout(1); Button("Open in diff tool") }
-      Terminal(lines: ["@@ columnWidths", "-    let widths = [120, 80]", "+    let widths = departments.map { columnWidth(for: $0) }", "+    // R-CAL-006: one column per department, min 72 pt", "   return widths"]).callout(2)
+      TerminalPane(lines: ["@@ columnWidths", "-    let widths = [120, 80]", "+    let widths = departments.map { columnWidth(for: $0) }", "+    // R-CAL-006: one column per department, min 72 pt", "   return widths"]).callout(2)
     }.padding(10).frame(maxWidth: .infinity)
   }
 } inspector: {
@@ -529,14 +529,14 @@ EmptyView()
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Review: change map — BuildItOut", device: .desktop, chrome: "none")
+@Screen(title: "Review: change map — BuildItOut", device: .desktop, chrome: "macos")
 SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["Queue", "Sessions", "Review", "Verify", "Bugs", "Ledger"], view: "Review", role: "Developer", selection: "CallSheet-macOS", inbox: 1) content: {
   VStack(alignment: .leading, spacing: 8) {
     HStack {
       IDChip(id: "F-12"); Text("Change map").font(.title3)
       Spacer()
       Text("8 of 8 nodes read · tree 7c1e90a · no correction open").font(.caption).foregroundStyle(.secondary).callout(1)
-      Button("Approve review…").buttonStyle(.borderedProminent).callout(2)
+      Button("Approve review…").buttonStyle(.borderedProminent).callout(2, alignment: .top)
     }
     HStack(spacing: 10) {
       Label("Tests 42 pass", systemImage: "checkmark.circle")
@@ -595,9 +595,9 @@ VStack(alignment: .leading, spacing: 10) {
     Text("· approve 4 issues of F-12 (#41, #42, #43, #44)").font(.caption)
     Text("· let the work item merge to main when its tree equals 7c1e90a").font(.caption)
   }
-  HStack { Text("Acting as").font(.caption); Picker("Role", selection: "Developer") { Text("Developer") } }
+  HStack { Text("Acting as").font(.caption); Picker("Role", selection: "Developer") { Text("Developer") }.labelsHidden() }
   TextEditor(text: "Comment (required to request changes or reject)").frame(height: 48)
-  HStack { Button("Reject  ⌘⌫").foregroundStyle("#e03131"); Button("Request changes  ⌥⌘↩"); Spacer(); Button("Cancel"); Button("Approve  ⌘↩").buttonStyle(.borderedProminent).callout(2) }
+  HStack { Button("Reject  ⌘⌫").foregroundStyle("#e03131"); Button("Request changes  ⌥⌘↩"); Spacer(); Button("Cancel"); Button("Approve  ⌘↩").buttonStyle(.borderedProminent).callout(2, alignment: .top) }
 }
 .padding(16).frame(width: 600)
 ```
@@ -621,7 +621,7 @@ In two steps you triage a bug that QA filed against F-12 and diagnose its cause.
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Bug triage and diagnosis — BuildItOut", device: .desktop, chrome: "none")
+@Screen(title: "Bug triage and diagnosis — BuildItOut", device: .desktop, chrome: "macos")
 SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["Queue", "Sessions", "Review", "Verify", "Bugs", "Ledger"], view: "Bugs", role: "Developer", selection: "CallSheet-macOS", inbox: 2) content: {
   HStack(alignment: .top, spacing: 0) {
     VStack(alignment: .leading, spacing: 6) {
@@ -647,7 +647,7 @@ SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["
       Text("Triage").font(.headline)
       LabeledContent("Priority", value: "high")
       LabeledContent("Work item", value: "F-12")
-      HStack { Button("Confirm").buttonStyle(.borderedProminent).callout(2); Button("Reject…"); Button("Triage with agent") }
+      HStack { Button("Confirm").buttonStyle(.borderedProminent).callout(2, alignment: .top); Button("Reject…"); Button("Triage with agent") }
     }
     VStack(alignment: .leading, spacing: 4) {
       Text("Diagnosis").font(.headline)
@@ -697,7 +697,7 @@ VStack(alignment: .leading, spacing: 10) {
     Text("Requirements involved").font(.subheadline)
     HStack { IDChip(id: "R-CAL-004"); IDChip(id: "TC-CAL-004.2"); Button("Add…") }
   }
-  HStack { Spacer(); Button("Cancel"); Button("Record diagnosis").buttonStyle(.borderedProminent).callout(3) }
+  HStack { Spacer(); Button("Cancel"); Button("Record diagnosis").buttonStyle(.borderedProminent).callout(3, alignment: .top) }
 }
 .padding(16).frame(width: 560)
 ```
@@ -722,7 +722,7 @@ In one step you close the issues that were merged and verified.
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Queue — BuildItOut", device: .desktop, chrome: "none")
+@Screen(title: "Queue — BuildItOut", device: .desktop, chrome: "macos")
 SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["Queue", "Sessions", "Review", "Verify", "Bugs", "Ledger"], view: "Queue", role: "Developer", selection: "CallSheet-macOS", inbox: 1) content: {
   VStack(alignment: .leading, spacing: 8) {
     HStack { Text("Queue").font(.title2); Spacer(); Text("Verified, waiting for your sign-off").font(.caption).foregroundStyle(.secondary) }
@@ -730,7 +730,7 @@ SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["
       IDChip(id: "F-12"); Text("Call times per department").font(.headline)
       Text("5 issues · 5 verified").font(.caption).foregroundStyle(.secondary)
       Spacer()
-      Button("Close verified as completed…").buttonStyle(.borderedProminent).callout(2)
+      Button("Close verified as completed…").buttonStyle(.borderedProminent).callout(2, alignment: .top)
     }
     List {
       Row("#41 Add call-time grid", subtitle: "verified · merged · tree 7c1e90a", detail: "Close as completed").selected().callout(1)

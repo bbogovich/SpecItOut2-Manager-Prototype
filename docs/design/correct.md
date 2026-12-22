@@ -207,19 +207,19 @@ VStack(alignment: .leading, spacing: 10) {
       RadioButton("Design")
       RadioButton("Definition")
     }
-  }.id("E1")
+  }.id("E1").callout(1, alignment: .topTrailing)
   VStack(alignment: .leading, spacing: 4) {
     HStack { Text("Analysis").font(.subheadline); Spacer(); Button("Suggest", systemImage: "sparkles") }
     TextField("Analysis", text: "CallTimeGrid.rowFor(department:) drops a nil call time when the show is decoded; R-CAL-004 requires a call time to survive reopening.").frame(height: 64)
-  }.id("E2")
+  }.id("E2").callout(2, alignment: .topTrailing)
   VStack(alignment: .leading, spacing: 4) {
     Text("Requirements involved").font(.subheadline)
     HStack { IDChip(id: "R-CAL-004"); IDChip(id: "TC-CAL-004.2"); Button("Add…") }
-  }.id("E3")
+  }.id("E3").callout(3, alignment: .topTrailing)
   HStack {
     Spacer()
     Button("Cancel")
-    Button("Record diagnosis").buttonStyle(.borderedProminent).id("E4")
+    Button("Record diagnosis").buttonStyle(.borderedProminent).id("E4").callout(4, alignment: .top)
   }
 }
 .padding(16).frame(width: 560)
@@ -229,7 +229,9 @@ VStack(alignment: .leading, spacing: 10) {
 
 - state changed: the bug's label changed meanwhile → the sheet shows the other diagnosis and asks whether to replace it
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
@@ -237,6 +239,8 @@ VStack(alignment: .leading, spacing: 10) {
 | Analysis | a text field, with Suggest | Suggest has an agent draft layer and analysis, marked as a draft |
 | Requirements | a picker of requirements the bug violates or exposes | at least one is required; chosen ones are chips |
 | Record diagnosis | the primary button | for code adds the analysis and sets diagnosed; for another layer adds the analysis and leaves the bug at triage for the correction |
+
+</div>
 
 **Entry and exit.**
 
@@ -253,7 +257,7 @@ VStack(alignment: .leading, spacing: 10) {
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Bug triage and diagnosis — BuildItOut", id: "SCR-COR-01", device: .desktop, chrome: "none")
+@Screen(title: "Bug triage and diagnosis — BuildItOut", id: "SCR-COR-01", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["Queue", "Sessions", "Review", "Verify", "Bugs", "Ledger"], view: "Bugs", role: "Developer", selection: "CallSheet-macOS") content: {
   HStack(alignment: .top, spacing: 0) {
@@ -267,13 +271,13 @@ SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["
         Section("diagnosed · 1") { Row("#55 Roster import drops last row", subtitle: "high · code") }
         Section("spec-gap · 1") { Row("#49 Overtime rule ambiguous", subtitle: "medium · specification") }
       }
-    }.padding(10).frame(width: 300).id("E1")
+    }.padding(10).frame(width: 300).id("E1").callout(1, alignment: .topTrailing)
     VStack(alignment: .leading, spacing: 8) {
       HStack { IDChip(id: "#58"); Text("Camera call time blank after reopen").font(.title3); Pill(text: "triage", tint: "#868e96") }
       HStack { IDChip(id: "V-7"); IDChip(id: "F-12"); IDChip(id: "R-CAL-004"); IDChip(id: "TC-CAL-004.2") }
       Text("Entering 07:30 for Camera and reopening the show leaves the Camera call time blank. Grip keeps 09:00.").font(.callout)
       HStack { Chip("reopen-camera-blank.png"); Chip("run-0412.log") }
-    }.padding(10).frame(maxWidth: .infinity).id("E2")
+    }.padding(10).frame(maxWidth: .infinity).id("E2").callout(2, alignment: .topTrailing)
   }
 } inspector: {
   VStack(alignment: .leading, spacing: 10) {
@@ -282,12 +286,12 @@ SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["
       LabeledContent("Priority", value: "high")
       LabeledContent("Work item", value: "F-12")
       HStack { Button("Confirm").buttonStyle(.borderedProminent); Button("Reject…"); Button("Triage with agent") }
-    }.id("E3")
+    }.id("E3").callout(3, alignment: .topTrailing)
     VStack(alignment: .leading, spacing: 4) {
       Text("Diagnosis").font(.headline)
       Text("None yet.").font(.caption).foregroundStyle(.secondary)
-    }.id("E4")
-    Button("Diagnose…").buttonStyle(.borderedProminent).id("E5")
+    }.id("E4").callout(4, alignment: .topTrailing)
+    Button("Diagnose…").buttonStyle(.borderedProminent).id("E5").callout(5, alignment: .top)
   }.padding(10).frame(width: 300)
 } terminal: {
   AgentDock(tabs: ["Terminal"], lines: ["$ "])
@@ -299,7 +303,9 @@ SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["
 - state empty: no open bugs → 'No bugs to triage'
 - state spec-gap: the bug waits for a correction → E4 shows the correction and its state; the next action is 'Waiting for correction'
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
@@ -308,6 +314,8 @@ SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["
 | Triage controls | priority and work item of the selected bug | Confirm and Reject…; a bug found outside any item may keep the work item empty |
 | Diagnosis | the recorded layer, analysis and requirements, or an empty state | shows layer pill and the correction chip when one was filed |
 | Next action | derived from the bug's label | Triage with agent, Diagnose…, Raise correction…, Make ready or Approve fix… |
+
+</div>
 
 **Entry and exit.**
 

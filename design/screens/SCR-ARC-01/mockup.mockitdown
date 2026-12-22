@@ -1,6 +1,6 @@
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Architect queue", id: "SCR-ARC-01", device: .desktop, chrome: "none")
+@Screen(title: "Architect queue", id: "SCR-ARC-01", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "ArchItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["Queue", "Review", "Architecture", "Watch"], view: "Queue", role: "Architect", selection: "Inbox", inbox: 4) content: {
   VStack(alignment: .leading, spacing: 8) {
@@ -12,8 +12,8 @@ SIOWindow(app: "ArchItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["Qu
       Row("Spec-ready · F-09 Crew roster", subtitle: "applied in 1 of 2 targets", detail: "spec-ready")
       Row("Draft · A-DATA-3 Roster model", subtitle: "architecture item · drafted", detail: "item")
     }
-    .id("E1")
-    Text("Open in SpecItOut for Product Owner gates").font(.caption).foregroundStyle(.secondary).id("E3")
+    .id("E1").callout(1, alignment: .topTrailing)
+    Text("Open in SpecItOut for Product Owner gates").font(.caption).foregroundStyle(.secondary).id("E3").callout(3, alignment: .topTrailing)
   }
   .padding(12)
 } inspector: {
@@ -23,7 +23,7 @@ SIOWindow(app: "ArchItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["Qu
     Text("Feasible, drafted by verdict-drafter").font(.caption)
     Button("Give verdict…").buttonStyle(.borderedProminent)
   }
-  .padding(10).frame(width: 280).id("E2")
+  .padding(10).frame(width: 280).id("E2").callout(2, alignment: .topTrailing)
 } terminal: {
   AgentDock(tabs: ["verdict-drafter · SCR-CALL-02"], lines: ["⏺ draft verdict: feasible; owner M-ROSTER"])
 }

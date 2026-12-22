@@ -50,7 +50,7 @@ In three steps you open Verify, pick the items for F-12 and read the requirement
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "BuildItOut — Verify", device: .desktop, chrome: "none")
+@Screen(title: "BuildItOut — Verify", device: .desktop, chrome: "macos")
 SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["Queue", "Sessions", "Review", "Verify", "Bugs", "Ledger"], view: "Verify", role: "QA Tester", selection: "CallSheet-macOS", inbox: 2) content: {
   VStack(alignment: .leading, spacing: 10) {
     HStack { Text("Test items").font(.title3).callout(1); Spacer(); Button("File bug") }
@@ -86,7 +86,7 @@ SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "BuildItOut — Test items of F-12", device: .desktop, chrome: "none")
+@Screen(title: "BuildItOut — Test items of F-12", device: .desktop, chrome: "macos")
 SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["Queue", "Sessions", "Review", "Verify", "Bugs", "Ledger"], view: "Verify", role: "QA Tester", selection: "CallSheet-macOS", inbox: 2) content: {
   VStack(alignment: .leading, spacing: 10) {
     HStack { IDChip(id: "F-12"); Text("Call times per department").font(.title3); Text("Build 0.9.2 · commit 7c1e90a").font(.caption).foregroundStyle(.secondary); Spacer(); Text("0 of 3 passed").font(.caption) }
@@ -123,7 +123,7 @@ SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "BuildItOut — Documentation viewer", device: .desktop, chrome: "none")
+@Screen(title: "BuildItOut — Documentation viewer", device: .desktop, chrome: "macos")
 SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["Queue", "Sessions", "Review", "Verify", "Bugs", "Ledger"], view: "Verify", role: "QA Tester", selection: "Docs", inbox: 2) content: {
   VStack(alignment: .leading, spacing: 0) {
     HStack(spacing: 8) {
@@ -176,7 +176,7 @@ In four steps you pass V-6 and fail V-7, and file the bug.
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "BuildItOut — Item run V-6", device: .desktop, chrome: "none")
+@Screen(title: "BuildItOut — Item run V-6", device: .desktop, chrome: "macos")
 SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["Queue", "Sessions", "Review", "Verify", "Bugs", "Ledger"], view: "Verify", role: "QA Tester", selection: "CallSheet-macOS", inbox: 2) content: {
   VStack(alignment: .leading, spacing: 10) {
     VStack(alignment: .leading, spacing: 4) {
@@ -224,13 +224,13 @@ SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "BuildItOut — V-6 passed", device: .desktop, chrome: "none")
+@Screen(title: "BuildItOut — V-6 passed", device: .desktop, chrome: "macos")
 SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["Queue", "Sessions", "Review", "Verify", "Bugs", "Ledger"], view: "Verify", role: "QA Tester", selection: "CallSheet-macOS", inbox: 2) content: {
   VStack(alignment: .leading, spacing: 10) {
     HStack { IDChip(id: "V-6"); Text("Roster order survives export").font(.title3); Pill(text: "open", tint: "#868e96") }
     Text("Observed: The CSV lists Camera, Grip, Sound, as in the roster.").font(.callout)
     HStack { Chip("roster-export.png · 96 KB") }
-    HStack(spacing: 8) { Button("Pass").buttonStyle(.borderedProminent).callout(1); Button("Fail and file bug…"); Button("Skip") }
+    HStack(spacing: 8) { Button("Pass").buttonStyle(.borderedProminent).callout(1, alignment: .top); Button("Fail and file bug…"); Button("Skip") }
     Divider()
     HStack { IDChip(id: "F-12"); Text("Call times per department").font(.headline); Spacer(); Text("1 of 3 passed").font(.caption).callout(2) }
     List {
@@ -262,7 +262,7 @@ SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "BuildItOut — Item run V-7", device: .desktop, chrome: "none")
+@Screen(title: "BuildItOut — Item run V-7", device: .desktop, chrome: "macos")
 SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["Queue", "Sessions", "Review", "Verify", "Bugs", "Ledger"], view: "Verify", role: "QA Tester", selection: "CallSheet-macOS", inbox: 2) content: {
   VStack(alignment: .leading, spacing: 10) {
     VStack(alignment: .leading, spacing: 4) {
@@ -334,7 +334,7 @@ VStack(alignment: .leading, spacing: 10) {
     Text("Lands at triage for the Developer").font(.caption).foregroundStyle(.secondary)
     Spacer()
     Button("Cancel")
-    Button("File bug").buttonStyle(.borderedProminent).callout(4)
+    Button("File bug").buttonStyle(.borderedProminent).callout(4, alignment: .top)
   }
 }
 .padding(16).frame(width: 560)
@@ -362,7 +362,7 @@ In two steps you see the item show its bug, and the bug waiting at triage.
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "BuildItOut — V-7 failed", device: .desktop, chrome: "none")
+@Screen(title: "BuildItOut — V-7 failed", device: .desktop, chrome: "macos")
 SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["Queue", "Sessions", "Review", "Verify", "Bugs", "Ledger"], view: "Verify", role: "QA Tester", selection: "CallSheet-macOS", inbox: 2) content: {
   VStack(alignment: .leading, spacing: 10) {
     HStack { IDChip(id: "V-7"); Text("Call time shown per department").font(.title3); Pill(text: "failed", tint: "#e03131"); IDChip(id: "#58").callout(1) }
@@ -398,7 +398,7 @@ SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "BuildItOut — Bugs", device: .desktop, chrome: "none")
+@Screen(title: "BuildItOut — Bugs", device: .desktop, chrome: "macos")
 SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["Queue", "Sessions", "Review", "Verify", "Bugs", "Ledger"], view: "Bugs", role: "QA Tester", selection: "CallSheet-macOS", inbox: 2) content: {
   HStack(alignment: .top, spacing: 0) {
     VStack(alignment: .leading, spacing: 6) {
@@ -444,7 +444,7 @@ In three steps you re-run V-7 on the fixed build and pass it.
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "BuildItOut — Fix ready to verify", device: .desktop, chrome: "none")
+@Screen(title: "BuildItOut — Fix ready to verify", device: .desktop, chrome: "macos")
 SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["Queue", "Sessions", "Review", "Verify", "Bugs", "Ledger"], view: "Verify", role: "QA Tester", selection: "CallSheet-macOS", inbox: 3) content: {
   VStack(alignment: .leading, spacing: 10) {
     HStack { IDChip(id: "F-12"); Text("Call times per department").font(.title3); Text("Build 0.9.3 · commit b4d27e1").font(.caption).foregroundStyle(.secondary); Spacer(); Text("2 passed · 1 failed").font(.caption) }
@@ -455,7 +455,7 @@ SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["
         Row("V-8 Call time notification", subtitle: "Passed · build 0.9.2 · dee")
       }
     }
-    HStack { IDChip(id: "V-7"); IDChip(id: "#58"); Pill(text: "in-review", tint: "#1c7ed6"); Spacer(); Button("Run item").buttonStyle(.borderedProminent).callout(2) }
+    HStack { IDChip(id: "V-7"); IDChip(id: "#58"); Pill(text: "in-review", tint: "#1c7ed6"); Spacer(); Button("Run item").buttonStyle(.borderedProminent).callout(2, alignment: .top) }
   }.padding(14)
 } inspector: {
   EmptyView()
@@ -480,7 +480,7 @@ SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "BuildItOut — Re-run V-7", device: .desktop, chrome: "none")
+@Screen(title: "BuildItOut — Re-run V-7", device: .desktop, chrome: "macos")
 SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["Queue", "Sessions", "Review", "Verify", "Bugs", "Ledger"], view: "Verify", role: "QA Tester", selection: "CallSheet-macOS", inbox: 3) content: {
   VStack(alignment: .leading, spacing: 10) {
     HStack { IDChip(id: "V-7"); Text("Call time shown per department").font(.title3); Pill(text: "failed", tint: "#e03131"); IDChip(id: "#58"); Text("Build 0.9.3").font(.caption).foregroundStyle(.secondary) }
@@ -521,7 +521,7 @@ SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "BuildItOut — V-7 passed", device: .desktop, chrome: "none")
+@Screen(title: "BuildItOut — V-7 passed", device: .desktop, chrome: "macos")
 SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["Queue", "Sessions", "Review", "Verify", "Bugs", "Ledger"], view: "Verify", role: "QA Tester", selection: "CallSheet-macOS", inbox: 2) content: {
   VStack(alignment: .leading, spacing: 10) {
     HStack { IDChip(id: "F-12"); Text("Call times per department").font(.title3); Spacer(); Text("3 of 3 passed").font(.caption).callout(2) }
@@ -530,7 +530,7 @@ SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["
       Row("V-7 Call time shown per department", subtitle: "Passed · build 0.9.3 · dee · 15:20 · earlier: failed on 0.9.2, bug #58").selected()
       Row("V-8 Call time notification", subtitle: "Passed · build 0.9.2 · dee")
     }
-    HStack(spacing: 8) { Button("Pass").buttonStyle(.borderedProminent).callout(1); Button("Fail and file bug…"); Button("Skip") }
+    HStack(spacing: 8) { Button("Pass").buttonStyle(.borderedProminent).callout(1, alignment: .top); Button("Fail and file bug…"); Button("Skip") }
   }.padding(14)
 } inspector: {
   EmptyView()

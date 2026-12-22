@@ -1,6 +1,6 @@
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Workspace manager", id: "SCR-SET-02", device: .fit, chrome: "none")
+@Screen(title: "Workspace manager", id: "SCR-SET-02", device: .fit, chrome: "macos")
 
 struct ProjRow: View {
   var name: String
@@ -27,9 +27,9 @@ HStack(alignment: .top, spacing: 0) {
       Label("CallSheet", systemImage: "square.stack").badge(5)
       Label("Side projects", systemImage: "square.stack").badge(2)
     }
-    .id("E1")
+    .id("E1").callout(1, alignment: .topTrailing)
     .ref("F-SET-2.AC1")
-    HStack { Button("New workspace…", systemImage: "plus").id("E3"); Spacer(); Button("Close") }
+    HStack { Button("New workspace…", systemImage: "plus").id("E3").callout(3, alignment: .top); Spacer(); Button("Close") }
   }
   .padding(12).frame(width: 240)
   Divider()
@@ -38,7 +38,7 @@ HStack(alignment: .top, spacing: 0) {
       Text("CallSheet").font(.title3)
       Text("~/Projects/CallSheet · opened by SpecItOut, BuildItOut, MockItOut").font(.caption).foregroundStyle(.secondary)
       Spacer()
-      Button("Add projects…", systemImage: "folder.badge.plus").id("E4")
+      Button("Add projects…", systemImage: "folder.badge.plus").id("E4").callout(4, alignment: .top)
       Button("Initialize…", systemImage: "wand.and.stars")
     }
     List {
@@ -48,13 +48,13 @@ HStack(alignment: .top, spacing: 0) {
       ProjRow(name: "ShotList-Prototype", kind: "prototype", tint: "#7048e8", plugin: "vibeitout ✓")
       ProjRow(name: "RunOfShow-Prototype", kind: "prototype", tint: "#7048e8", plugin: "specitout ✗", flag: "Fix plugin…")
     }
-    .id("E2")
+    .id("E2").callout(2, alignment: .topTrailing)
     .ref("F-SET-2.AC4")
     HStack {
       Text("CallSheet-macOS · pin: CallSheet-Spec 1.2.0 · forge: github ana-films/CallSheet-macOS").font(.caption).foregroundStyle(.secondary)
       Spacer()
       Button("Project settings…")
-      Button("Remove from workspace").id("E5")
+      Button("Remove from workspace").id("E5").callout(5, alignment: .top)
     }
   }
   .padding(12).frame(width: 640)

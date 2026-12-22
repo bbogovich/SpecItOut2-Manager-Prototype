@@ -2,8 +2,8 @@
 id: DLG-SESS-01
 title: Start agent session
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 4
 maturity: draft
 area: SESS
 kind: Sheet
@@ -12,8 +12,9 @@ satisfies: [F-SESS-1.AC3, F-SESS-1.AC4, F-SESS-4.AC1, F-SESS-4.AC3]
 uses: [APP-6]
 over: SCR-SESS-01
 source: [SRC-8#role-sessions, SRC-8#hand-off, SRC-2#DLG-IMPL-03]
-hash: aeca3829a791
+hash: 11a44a1bce33
 pins: [definition@0.2.0]
+refs: [DLG-CMN-04, FL-SESS-01, UC-DOC-04, UC-SESS-01]
 ---
 
 E1: Item | the issue, feature or annotation batch the work is on | read-only chip and title; none when the person starts a free session

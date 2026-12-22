@@ -9,11 +9,11 @@ VStack(alignment: .leading, spacing: 8) {
     Text("Does this apply to day players?").font(.callout)
     Text("   agent definition-author · 2 days ago").font(.caption).foregroundStyle(.secondary)
     Text("   Yes; added AC4 for day players.").font(.callout)
-  }.id("E1")
-  TextEditor(text: "Reply…").frame(height: 54).id("E2")
+  }.id("E1").callout(1, alignment: .topTrailing)
+  TextEditor(text: "Reply…").frame(height: 54).id("E2").callout(2, alignment: .topTrailing)
   HStack {
-    SegmentedControl(items: ["Feedback to agent", "Comment"], selected: 1).id("E3")
-    Spacer(); Button("Cancel"); Button("Send  ⌘↩").buttonStyle(.borderedProminent).id("E4")
+    SegmentedControl(items: ["Feedback to agent", "Comment"], selected: 1).id("E3").callout(3, alignment: .topTrailing)
+    Spacer(); Button("Cancel"); Button("Send  ⌘↩").buttonStyle(.borderedProminent).id("E4").callout(4, alignment: .top)
   }
 }
 .padding(12).frame(width: 440)

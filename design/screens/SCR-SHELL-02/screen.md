@@ -2,8 +2,8 @@
 id: SCR-SHELL-02
 title: Sidebar
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 3
 maturity: draft
 area: SHELL
 kind: Pane
@@ -11,8 +11,9 @@ serves: [F-SHELL-1, F-SHELL-3]
 satisfies: [F-SHELL-1.AC1, F-SHELL-1.AC2, F-SHELL-3.AC4]
 uses: [APP-6, PAT-2]
 source: [SRC-2#SCR-SHELL-02, SRC-2#UXD-3]
-hash: 463f597d6a1c
+hash: 9cd2d4a0431f
 pins: [definition@0.2.0]
+refs: [SCR-DOC-01, SCR-SESS-01, SCR-SESS-02, SCR-SET-01, SCR-SHELL-01, SCR-SHELL-06, UC-NAV-11, UC-SET-04, UC-SHELL-01, UXR-GEN-018]
 ---
 
 E1: Inbox | the number of decisions waiting on the acting role, in all projects of the workspace | row with a badge; selecting opens the Inbox (SCR-SHELL-06); ⇧⌘I

@@ -2,8 +2,8 @@
 id: DLG-VIBE-02
 title: Graduate wizard
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 3
 maturity: draft
 area: VIBE
 kind: Sheet
@@ -12,7 +12,7 @@ satisfies: [F-VIBE-6.AC2, F-VIBE-6.AC3, F-VIBE-6.AC4, F-VIBE-6.AC5, F-VIBE-6.AC6
 uses: [APP-3, PAT-1, PAT-5]
 over: SCR-VIBE-04
 source: [SRC-4#vibe-graduate]
-hash: a4a2711fac06
+hash: 762816b638eb
 pins: [definition@0.2.0]
 ---
 

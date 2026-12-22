@@ -2,8 +2,8 @@
 id: SCR-INIT-01
 title: Initialize wizard and dry run
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 3
 maturity: draft
 area: INIT
 kind: Window
@@ -11,8 +11,9 @@ serves: [F-INIT-1, F-INIT-2]
 satisfies: [F-INIT-1.AC1, F-INIT-1.AC2, F-INIT-1.AC3, F-INIT-1.AC4, F-INIT-1.AC5, F-INIT-1.AC6, F-INIT-2.AC1, F-INIT-2.AC2]
 uses: [PAT-1, PAT-5]
 source: [SRC-2#SCR-INIT-01]
-hash: 6a35b4c3c3ee
+hash: 27438d75cecd
 pins: [definition@0.2.0]
+refs: [DLG-CMN-04, DLG-GATE-01, UC-INIT-02, UC-SET-05]
 ---
 
 E1: Steps | the wizard's steps: Product and layout, Kind language platform template, Design tier, Plan, Forge | a checkmark for answered steps; click a done step to go back

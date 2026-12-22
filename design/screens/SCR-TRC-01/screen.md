@@ -2,8 +2,8 @@
 id: SCR-TRC-01
 title: Forward and backward trace
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 2
 maturity: draft
 area: TRC
 kind: View
@@ -11,8 +11,9 @@ serves: [F-TRC-1]
 satisfies: [F-TRC-1.AC1, F-TRC-1.AC2, F-TRC-1.AC3]
 uses: [PAT-4, APP-6]
 source: [SRC-2#SCR-TRC-01]
-hash: 6b9200095d62
+hash: c989008541d4
 pins: [definition@0.2.0]
+refs: [F-99, R-CAL-004]
 ---
 
 E1: Query | an ID, a file or a symbol | typing finds the item; a dropped file traces back; Direction picks back, both or forward; Cost shows implementation cost per requirement

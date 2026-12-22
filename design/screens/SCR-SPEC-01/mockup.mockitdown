@@ -1,6 +1,6 @@
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Specification document — SpecItOut", id: "SCR-SPEC-01", device: .desktop, chrome: "none")
+@Screen(title: "Specification document — SpecItOut", id: "SCR-SPEC-01", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["Define", "Specify", "Release", "Trace"], view: "Specify", role: "Specification Maintainer", selection: "  Specification 1.2.0", inbox: 2) content: {
   VStack(alignment: .leading, spacing: 8) {
@@ -9,11 +9,11 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["De
       Spacer()
       Pill(text: "1.2.0", tint: "#868e96")
       Button("Annotations", systemImage: "bubble.left")
-    }.id("E1")
+    }.id("E1").callout(1, alignment: .topTrailing)
     VStack(alignment: .leading, spacing: 8) {
       HStack { IDChip(id: "R-CAL-004"); Text("Call time per department").font(.title3) }
       Text("The calendar stores one call time for each department on a shoot day.").font(.callout)
-      Text("A call time is a time of day in the shoot's time zone; it applies to every crew member of the department, including night shoots.").font(.callout).background("#fff3bf").id("E2").ref("F-SPEC-3.AC1")
+      Text("A call time is a time of day in the shoot's time zone; it applies to every crew member of the department, including night shoots.").font(.callout).background("#fff3bf").id("E2").callout(2, alignment: .topTrailing).ref("F-SPEC-3.AC1")
       Text("TC-CAL-011  A department with no call time inherits the day's default.").font(.caption).foregroundStyle(.secondary)
     }.padding(10).border(.separator).cornerRadius(6)
     Text("Rendered from the specification site at version 1.2.0. Select text to annotate.").font(.caption).foregroundStyle(.secondary)
@@ -33,7 +33,7 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["De
     }.padding(8).border(.separator).cornerRadius(6)
     Text("History: 1.2.0 revision · 1.0.0 added").font(.caption).foregroundStyle(.secondary)
   }
-  .padding(10).frame(width: 280).id("E3")
+  .padding(10).frame(width: 280).id("E3").callout(3, alignment: .topTrailing)
 } terminal: {
   AgentDock(tabs: ["Terminal"], lines: ["⏺ sio notes add --page specification/calendar/R-CAL-004 --body \"…\"", "⏺ sio issues create --type clarification --anchor-json …"])
 }

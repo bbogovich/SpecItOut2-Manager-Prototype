@@ -50,7 +50,7 @@ In two steps you see the design issue the hand-off filed and open the feature it
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Inbox — MockItOut", device: .desktop, chrome: "none")
+@Screen(title: "Inbox — MockItOut", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "MockItOut", context: "CallSheet ▸ Design", views: ["Features", "Canvas", "Compare", "Components"], view: "Features", role: "UX Designer", selection: "Inbox", inbox: 2) content: {
   VStack(alignment: .leading, spacing: 8) {
@@ -68,7 +68,7 @@ SIOWindow(app: "MockItOut", context: "CallSheet ▸ Design", views: ["Features",
     Text("Evidence").font(.headline)
     HStack { IDChip(id: "#57"); IDChip(id: "F-12"); Pill(text: "ready", tint: "#f08c00") }
     Text("Filed by the hand-off when F-12 was approved. The criteria and the designs the feature already has are in the Features view.").font(.caption)
-    Button("Open in Features  ⌘↩", systemImage: "square.on.square").buttonStyle(.borderedProminent).callout(2)
+    Button("Open in Features  ⌘↩", systemImage: "square.on.square").buttonStyle(.borderedProminent).callout(2, alignment: .top)
   }
   .padding(10).frame(width: 300)
 } terminal: {
@@ -92,7 +92,7 @@ SIOWindow(app: "MockItOut", context: "CallSheet ▸ Design", views: ["Features",
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Feature design workspace", device: .desktop, chrome: "none")
+@Screen(title: "Feature design workspace", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "MockItOut", context: "CallSheet ▸ Design", views: ["Features", "Canvas", "Compare", "Components"], view: "Features", role: "UX Designer", selection: "Inbox", inbox: 2) content: {
   HStack(alignment: .top, spacing: 12) {
@@ -124,7 +124,7 @@ SIOWindow(app: "MockItOut", context: "CallSheet ▸ Design", views: ["Features",
     Text("#57").font(.headline)
     Pill(text: "ready", tint: "#f08c00")
     Text("Show affected crew when a call time changes (F-12.AC2)").font(.caption)
-    Button("Start agent…  ⇧⌘R", systemImage: "sparkles").buttonStyle(.borderedProminent).callout(4)
+    Button("Start agent…  ⇧⌘R", systemImage: "sparkles").buttonStyle(.borderedProminent).callout(4, alignment: .top)
   }
   .padding(10).frame(width: 260)
 } terminal: {
@@ -159,13 +159,13 @@ import "sio/shell"
 VStack(alignment: .leading, spacing: 10) {
   Text("Start agent session").font(.title3).bold()
   HStack { Text("Item").frame(width: 110); IDChip(id: "#57"); Text("Show affected crew when a call time changes").font(.callout) }
-  HStack { Text("Skill or agent").frame(width: 110); Picker("Skill", selection: "ux-designer") { Text("ux-designer"); Text("ux-reviewer") }.callout(1); Text("from the item's stage").font(.caption).foregroundStyle(.secondary) }
+  HStack { Text("Skill or agent").frame(width: 110); Picker("Skill", selection: "ux-designer") { Text("ux-designer"); Text("ux-reviewer") }.labelsHidden().callout(1); Text("from the item's stage").font(.caption).foregroundStyle(.secondary) }
   HStack { Text("Project folder").frame(width: 110); Text("~/Projects/CallSheet/CallSheet-Design").font(.callout).monospaced() }
-  HStack { Text("Permission mode").frame(width: 110); Picker("Mode", selection: "Ask") { Text("Ask"); Text("Accept edits"); Text("Plan") } }
-  HStack { Text("Model").frame(width: 110); Picker("Model", selection: "sonnet") { Text("sonnet"); Text("opus"); Text("haiku") } }
+  HStack { Text("Permission mode").frame(width: 110); Picker("Mode", selection: "Ask") { Text("Ask"); Text("Accept edits"); Text("Plan") }.labelsHidden() }
+  HStack { Text("Model").frame(width: 110); Picker("Model", selection: "sonnet") { Text("sonnet"); Text("opus"); Text("haiku") }.labelsHidden() }
   HStack(spacing: 6) { Text("Trust").frame(width: 110); Icon(name: "checkmark.circle.fill").foregroundStyle("#2f9e44"); Text("Folder trusted by Claude · plugin specitout enabled").font(.callout) }
-  Button("Review prompt…", systemImage: "doc.text").callout(2)
-  HStack { Spacer(); Button("Cancel"); Button("Start").buttonStyle(.borderedProminent).callout(3) }
+  Button("Review prompt…", systemImage: "doc.text").callout(2, alignment: .top)
+  HStack { Spacer(); Button("Cancel"); Button("Start").buttonStyle(.borderedProminent).callout(3, alignment: .top) }
 }
 .padding(16).frame(width: 560)
 ```
@@ -187,7 +187,7 @@ VStack(alignment: .leading, spacing: 10) {
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Canvas — SCR-CALL-02", device: .desktop, chrome: "none")
+@Screen(title: "Canvas — SCR-CALL-02", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "MockItOut", context: "CallSheet ▸ Design", views: ["Features", "Canvas", "Compare", "Components"], view: "Canvas", role: "UX Designer", selection: "Inbox", inbox: 2) content: {
   VStack(alignment: .leading, spacing: 8) {
@@ -236,7 +236,7 @@ SIOWindow(app: "MockItOut", context: "CallSheet ▸ Design", views: ["Features",
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Canvas and Source — SCR-CALL-02", device: .desktop, chrome: "none")
+@Screen(title: "Canvas and Source — SCR-CALL-02", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "MockItOut", context: "CallSheet ▸ Design", views: ["Features", "Canvas", "Compare", "Components"], view: "Canvas", role: "UX Designer", selection: "Inbox", inbox: 2) content: {
   VStack(alignment: .leading, spacing: 8) {
@@ -293,7 +293,7 @@ In four steps you read the reviewer's report, revise, compare with the current d
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Design detail — SCR-CALL-02", device: .desktop, chrome: "none")
+@Screen(title: "Design detail — SCR-CALL-02", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "MockItOut", context: "CallSheet ▸ Design", views: ["Features", "Canvas", "Compare", "Components"], view: "Canvas", role: "UX Designer", selection: "Inbox", inbox: 2) content: {
   VStack(alignment: .leading, spacing: 8) {
@@ -311,7 +311,7 @@ SIOWindow(app: "MockItOut", context: "CallSheet ▸ Design", views: ["Features",
   VStack(alignment: .leading, spacing: 6) {
     Text("Report").font(.headline)
     Text("Written by agent ux-reviewer on #57 · bound to your draft").font(.caption)
-    Button("Ask the ux-designer agent to fix finding 1", systemImage: "sparkles").buttonStyle(.borderedProminent).callout(2)
+    Button("Ask the ux-designer agent to fix finding 1", systemImage: "sparkles").buttonStyle(.borderedProminent).callout(2, alignment: .top)
     Button("Mark finding resolved")
   }
   .padding(10).frame(width: 300)
@@ -336,7 +336,7 @@ SIOWindow(app: "MockItOut", context: "CallSheet ▸ Design", views: ["Features",
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Prompt — SCR-CALL-02", device: .desktop, chrome: "none")
+@Screen(title: "Prompt — SCR-CALL-02", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "MockItOut", context: "CallSheet ▸ Design", views: ["Features", "Canvas", "Compare", "Components"], view: "Canvas", role: "UX Designer", selection: "Inbox", inbox: 2) content: {
   VStack(alignment: .leading, spacing: 8) {
@@ -353,7 +353,7 @@ SIOWindow(app: "MockItOut", context: "CallSheet ▸ Design", views: ["Features",
     Text("Revisions").font(.headline)
     Row("Revision 2", subtitle: "from the agent").selected()
     Row("Revision 1", subtitle: "you")
-    Button("Compare with current").buttonStyle(.borderedProminent).callout(2)
+    Button("Compare with current").buttonStyle(.borderedProminent).callout(2, alignment: .top)
   }
   .padding(10).frame(width: 260)
 } terminal: {
@@ -377,7 +377,7 @@ SIOWindow(app: "MockItOut", context: "CallSheet ▸ Design", views: ["Features",
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Revision compare", device: .desktop, chrome: "none")
+@Screen(title: "Revision compare", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "MockItOut", context: "CallSheet ▸ Design", views: ["Features", "Canvas", "Compare", "Components"], view: "Compare", role: "UX Designer", selection: "Inbox", inbox: 2) content: {
   VStack(alignment: .leading, spacing: 8) {
@@ -398,7 +398,7 @@ SIOWindow(app: "MockItOut", context: "CallSheet ▸ Design", views: ["Features",
       }
     }
     .callout(2)
-    HStack { Button("Comment"); Spacer(); Button("Submit change").buttonStyle(.borderedProminent).callout(3) }
+    HStack { Button("Comment"); Spacer(); Button("Submit change").buttonStyle(.borderedProminent).callout(3, alignment: .top) }
     Spacer()
   }
   .padding(12)
@@ -434,7 +434,7 @@ SIOWindow(app: "MockItOut", context: "CallSheet ▸ Design", views: ["Features",
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Feature design workspace", device: .desktop, chrome: "none")
+@Screen(title: "Feature design workspace", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "MockItOut", context: "CallSheet ▸ Design", views: ["Features", "Canvas", "Compare", "Components"], view: "Features", role: "UX Designer", selection: "Inbox", inbox: 1) content: {
   VStack(alignment: .leading, spacing: 8) {
@@ -481,7 +481,7 @@ In three steps you glimpse the Product Owner's approval, then handle the suspect
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Inbox — SpecItOut", device: .desktop, chrome: "none")
+@Screen(title: "Inbox — SpecItOut", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "SpecItOut", context: "CallSheet", views: ["Define", "Specify", "Release", "Trace"], view: "Define", role: "Product Owner", selection: "Inbox", inbox: 2) content: {
   VStack(alignment: .leading, spacing: 8) {
@@ -502,7 +502,7 @@ SIOWindow(app: "SpecItOut", context: "CallSheet", views: ["Define", "Specify", "
     HStack { IDChip(id: "SCR-CALL-02"); IDChip(id: "#57"); Pill(text: "ready", tint: "#f08c00") }
     Text("Comparison: 1 added, 1 changed · Verdict: feasible · UX review: finding 1 resolved, 2 and 3 noted · 4 checks passed. Approving raises the design from 0.3.1 to 0.4.0.").font(.caption)
     Button("Diff against 0.3.1  ⌘D")
-    Button("Decide…  ⌘↩").buttonStyle(.borderedProminent).callout(2)
+    Button("Decide…  ⌘↩").buttonStyle(.borderedProminent).callout(2, alignment: .top)
     Text("Decided by a person acting as Product Owner (ana). Agents cannot approve.").font(.caption).foregroundStyle(.secondary)
   }
   .padding(10).frame(width: 300)
@@ -527,7 +527,7 @@ SIOWindow(app: "SpecItOut", context: "CallSheet", views: ["Define", "Specify", "
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Suspect design — SCR-CALL-02", device: .desktop, chrome: "none")
+@Screen(title: "Suspect design — SCR-CALL-02", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "MockItOut", context: "CallSheet ▸ Design", views: ["Features", "Canvas", "Compare", "Components"], view: "Features", role: "UX Designer", selection: "Inbox", inbox: 1) content: {
   HStack(alignment: .top, spacing: 12) {
@@ -554,7 +554,7 @@ SIOWindow(app: "MockItOut", context: "CallSheet ▸ Design", views: ["Features",
     Text("Upstream change").font(.headline)
     HStack { IDChip(id: "F-12.AC2"); Text("pinned 0.4.0, now 0.5.0").font(.caption) }
     Text("AC2 changed: the affected crew are shown with their call times, not only counted. Change request F-12.CR-2 applied.").font(.callout)
-    HStack { Button("Confirm still holds…").callout(2); Button("Revise").buttonStyle(.borderedProminent).callout(3) }
+    HStack { Button("Confirm still holds…").callout(2, alignment: .top); Button("Revise").buttonStyle(.borderedProminent).callout(3, alignment: .top) }
     Button("Ask the ux-designer agent", systemImage: "sparkles")
   }
   .padding(10).frame(width: 300)
@@ -580,7 +580,7 @@ SIOWindow(app: "MockItOut", context: "CallSheet ▸ Design", views: ["Features",
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Revision compare", device: .desktop, chrome: "none")
+@Screen(title: "Revision compare", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "MockItOut", context: "CallSheet ▸ Design", views: ["Features", "Canvas", "Compare", "Components"], view: "Compare", role: "UX Designer", selection: "Inbox", inbox: 1) content: {
   VStack(alignment: .leading, spacing: 8) {
@@ -600,7 +600,7 @@ SIOWindow(app: "MockItOut", context: "CallSheet ▸ Design", views: ["Features",
         List { Row("Camera · 06:30"); Row("Sound · 07:15"); Row("Affected crew: 6 · Ben 06:00, Chris 06:30 …", subtitle: "changed").background("#fff3bf").callout(1) }
       }
     }
-    HStack { Button("Comment"); Spacer(); Button("Submit change").buttonStyle(.borderedProminent).callout(2) }
+    HStack { Button("Comment"); Spacer(); Button("Submit change").buttonStyle(.borderedProminent).callout(2, alignment: .top) }
     Spacer()
   }
   .padding(12)

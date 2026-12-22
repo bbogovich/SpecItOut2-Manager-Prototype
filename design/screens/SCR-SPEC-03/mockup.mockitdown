@@ -1,6 +1,6 @@
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Change set review — SpecItOut", id: "SCR-SPEC-03", device: .desktop, chrome: "none")
+@Screen(title: "Change set review — SpecItOut", id: "SCR-SPEC-03", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["Define", "Specify", "Release", "Trace"], view: "Specify", role: "Architect", selection: "  Specification 1.2.0", inbox: 2) content: {
   VStack(alignment: .leading, spacing: 8) {
@@ -9,7 +9,7 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["De
       Pill(text: "ready for approval", tint: "#f08c00")
       Text("1.2.0 → 1.3.0").font(.caption).foregroundStyle(.secondary)
       Spacer()
-      Button("Approve change set…").buttonStyle(.borderedProminent).id("E1").ref("F-SPEC-4.AC1")
+      Button("Approve change set…").buttonStyle(.borderedProminent).id("E1").callout(1, alignment: .top).ref("F-SPEC-4.AC1")
     }
     HStack(alignment: .top, spacing: 10) {
       List {
@@ -17,16 +17,16 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["De
         Row("R-CAL-009 new", subtitle: "5 clauses · 3 test cases", detail: "ready")
         Row("R-CAL-010 new", subtitle: "4 clauses · 2 test cases", detail: "ready")
         Row("R-CAL-011 new", subtitle: "check: C3 names no condition", detail: "failing")
-      }.frame(width: 300).id("E2")
+      }.frame(width: 300).id("E2").callout(2, alignment: .topTrailing)
       VStack(alignment: .leading, spacing: 6) {
         HStack { IDChip(id: "R-CAL-004"); Text("Base 1.2.0 → draft").font(.caption).foregroundStyle(.secondary) }
         Text("− C2: The calendar stores one call time for each shoot day.").font(.caption).foregroundStyle("#e03131")
         Text("+ C2: The calendar stores one call time for each department on a shoot day.").font(.caption).foregroundStyle("#2f9e44")
         Text("  C3: A call time is a time of day in the shoot's time zone.").font(.caption)
         Text("+ TC-CAL-011: A department with no call time inherits the day's default.").font(.caption).foregroundStyle("#2f9e44")
-      }.frame(maxWidth: .infinity, alignment: .topLeading).padding(8).border(.separator).cornerRadius(6).id("E3").ref("F-SPEC-2.AC1")
+      }.frame(maxWidth: .infinity, alignment: .topLeading).padding(8).border(.separator).cornerRadius(6).id("E3").callout(3, alignment: .topTrailing).ref("F-SPEC-2.AC1")
     }
-    Text("R-CAL-011 fails the check; it is left out of the decision until it is ready.").font(.caption).foregroundStyle("#e03131").id("E4")
+    Text("R-CAL-011 fails the check; it is left out of the decision until it is ready.").font(.caption).foregroundStyle("#e03131").id("E4").callout(4, alignment: .topTrailing)
   }
   .padding(12)
 } inspector: {
@@ -37,7 +37,7 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["De
     Text("Will become suspect: SCR-12, TC-MAC-30").font(.caption).foregroundStyle(.secondary)
     Button("Comment…")
   }
-  .padding(10).frame(width: 250).id("E5")
+  .padding(10).frame(width: 250).id("E5").callout(5, alignment: .topTrailing)
 } terminal: {
   AgentDock(tabs: ["Spec author · F-12", "Terminal"], lines: ["⏺ sio change validate 62", "  R-CAL-011 C3: names no condition", "⏺ revising R-CAL-011"])
 }

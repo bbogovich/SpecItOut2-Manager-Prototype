@@ -14,39 +14,39 @@ DLG-ARC-01 | screens | active | 0.1.0 r0 | - | Feasibility verdict
 DLG-ARC-02 | screens | active | 0.1.0 r0 | - | Return to Product Owner
 DLG-ARC-03 | screens | active | 0.1.0 r0 | - | Architecture feedback
 DLG-ARC-04 | screens | active | 0.1.0 r0 | - | Declare spec-ready
-DLG-CMN-02 | screens | active | 0.1.0 r0 | - | Comment and reply
-DLG-CMN-03 | screens | active | 0.1.0 r0 | - | Confirm a consequential action
-DLG-CMN-04 | screens | active | 0.1.0 r0 | - | Problem and recovery
-DLG-COR-01 | screens | active | 0.1.0 r0 | - | Diagnosis
-DLG-DEF-01 | screens | active | 0.1.0 r0 | - | New feature
-DLG-DEF-02 | screens | active | 0.1.0 r0 | - | New change request
-DLG-DEF-03 | screens | active | 0.1.0 r0 | - | Hold or withdraw work item
+DLG-CMN-02 | screens | active | 0.1.2 r3 | - | Comment and reply
+DLG-CMN-03 | screens | active | 0.1.2 r3 | - | Confirm a consequential action
+DLG-CMN-04 | screens | active | 0.1.2 r4 | - | Problem and recovery
+DLG-COR-01 | screens | active | 0.1.2 r3 | - | Diagnosis
+DLG-DEF-01 | screens | active | 0.1.2 r3 | - | New feature
+DLG-DEF-02 | screens | active | 0.1.2 r3 | - | New change request
+DLG-DEF-03 | screens | active | 0.1.2 r3 | - | Hold or withdraw work item
 DLG-DEF-04 | screens | active | 0.1.0 r0 | - | Tie-break decision
 DLG-DEF-05 | screens | active | 0.1.0 r0 | - | Research spike
 DLG-DES-01 | screens | active | 0.1.0 r0 | - | New design
 DLG-DES-02 | screens | active | 0.1.0 r0 | - | Open in MockItOut
-DLG-DOC-01 | screens | active | 0.1.0 r0 | - | Annotation composer
-DLG-GATE-01 | screens | active | 0.1.0 r0 | - | Gate decision
-DLG-IMPL-01 | screens | active | 0.1.0 r0 | - | Accept batch
-DLG-IMPL-02 | screens | active | 0.1.0 r0 | - | Answer clarification
+DLG-DOC-01 | screens | active | 0.1.2 r3 | - | Annotation composer
+DLG-GATE-01 | screens | active | 0.1.2 r3 | - | Gate decision
+DLG-IMPL-01 | screens | active | 0.1.2 r3 | - | Accept batch
+DLG-IMPL-02 | screens | active | 0.1.2 r3 | - | Answer clarification
 DLG-INIT-02 | screens | active | 0.1.0 r0 | - | Adopt prototype
-DLG-INIT-03 | screens | active | 0.1.1 r1 | - | New prototype
+DLG-INIT-03 | screens | active | 0.1.2 r4 | - | New prototype
 DLG-REV-01 | screens | active | 0.1.0 r0 | - | Request correction
-DLG-SESS-01 | screens | active | 0.1.0 r0 | - | Start agent session
-DLG-SESS-02 | screens | active | 0.1.0 r0 | - | Permission request card
-DLG-SET-01 | screens | active | 0.1.0 r0 | - | New workspace
-DLG-SET-02 | screens | active | 0.1.0 r0 | - | Add projects
-DLG-SET-03 | screens | active | 0.1.0 r0 | - | Enable plugin for project
-DLG-SHELL-01 | screens | active | 0.1.0 r0 | - | Quick open and search
-DLG-SHELL-02 | screens | active | 0.1.0 r0 | - | Acting as menu
-DLG-SHELL-03 | screens | active | 0.1.0 r0 | - | Workspace and project context menu
-DLG-SHELL-04 | screens | active | 0.1.0 r0 | - | Re-entry note
-DLG-SHELL-05 | screens | active | 0.1.0 r0 | - | New issue
-DLG-TEST-01 | screens | active | 0.1.0 r0 | - | File bug
-DLG-TRC-01 | screens | active | 0.1.0 r0 | - | Confirm suspect
-DLG-VIBE-01 | screens | active | 0.1.0 r0 | - | Answer a parked question
-DLG-VIBE-02 | screens | active | 0.1.0 r0 | - | Graduate wizard
-DLG-VIBE-03 | screens | active | 0.1.0 r0 | - | Prompt about this
+DLG-SESS-01 | screens | active | 0.1.2 r4 | - | Start agent session
+DLG-SESS-02 | screens | active | 0.1.2 r2 | - | Permission request card
+DLG-SET-01 | screens | active | 0.1.2 r3 | - | New workspace
+DLG-SET-02 | screens | active | 0.1.2 r3 | - | Add projects
+DLG-SET-03 | screens | active | 0.1.2 r3 | - | Enable plugin for project
+DLG-SHELL-01 | screens | active | 0.1.2 r3 | - | Quick open and search
+DLG-SHELL-02 | screens | active | 0.1.2 r2 | - | Acting as menu
+DLG-SHELL-03 | screens | active | 0.1.2 r2 | - | Workspace and project context menu
+DLG-SHELL-04 | screens | active | 0.1.2 r3 | - | Re-entry note
+DLG-SHELL-05 | screens | active | 0.1.2 r3 | - | New issue
+DLG-TEST-01 | screens | active | 0.1.2 r3 | - | File bug
+DLG-TRC-01 | screens | active | 0.1.2 r3 | - | Confirm suspect
+DLG-VIBE-01 | screens | active | 0.1.2 r3 | - | Answer a parked question
+DLG-VIBE-02 | screens | active | 0.1.2 r3 | - | Graduate wizard
+DLG-VIBE-03 | screens | active | 0.1.2 r3 | - | Prompt about this
 FL-ARC-01 | flows | active | 0.1.0 r0 | - | The architect bridge
 FL-COR-01 | flows | active | 0.1.0 r0 | - | A bug from triage to a verified fix
 FL-DEF-01 | flows | active | 0.1.0 r0 | - | Capture and approve a feature
@@ -80,70 +80,70 @@ PAT-6 | patterns | active | 0.1.0 r0 | - | Annotation to issue or prompt
 PAT-7 | patterns | active | 0.1.0 r0 | - | Sittings and re-entry notes
 PAT-8 | patterns | active | 0.1.0 r0 | - | Hand-off to a sibling app
 PAT-9 | patterns | active | 0.1.0 r0 | - | Freshness and changed-meanwhile
-SCR-ARC-01 | screens | active | 0.1.0 r0 | - | Architect queue
+SCR-ARC-01 | screens | active | 0.1.2 r2 | - | Architect queue
 SCR-ARC-02 | screens | active | 0.1.0 r0 | - | Feasibility evaluation
 SCR-ARC-03 | screens | active | 0.1.0 r0 | - | Allocation: components and specifications
-SCR-ARC-04 | screens | active | 0.1.0 r0 | - | Architect review
+SCR-ARC-04 | screens | active | 0.1.2 r3 | - | Architect review
 SCR-ARC-05 | screens | active | 0.1.0 r0 | - | Upstream watch
 SCR-ARC-06 | screens | active | 0.1.0 r0 | - | Architecture items
-SCR-COR-01 | screens | active | 0.1.0 r0 | - | Bug triage and diagnosis
-SCR-CST-01 | screens | active | 0.1.0 r0 | - | Cost report
+SCR-COR-01 | screens | active | 0.1.2 r3 | - | Bug triage and diagnosis
+SCR-CST-01 | screens | active | 0.1.2 r2 | - | Cost report
 SCR-CST-02 | screens | active | 0.1.0 r0 | - | Process health
-SCR-DEF-01 | screens | active | 0.1.0 r0 | - | Feature board
-SCR-DEF-02 | screens | active | 0.1.0 r0 | - | Feature detail
+SCR-DEF-01 | screens | active | 0.1.2 r2 | - | Feature board
+SCR-DEF-02 | screens | active | 0.1.2 r3 | - | Feature detail
 SCR-DEF-03 | screens | active | 0.1.0 r0 | - | Feature edit mode (edit as change request)
 SCR-DEF-04 | screens | active | 0.1.0 r0 | - | Ingest
 SCR-DEF-05 | screens | active | 0.1.0 r0 | - | Personas
 SCR-DEF-06 | screens | active | 0.1.0 r0 | - | Roadmap and releases
-SCR-DEF-07 | screens | active | 0.1.0 r0 | - | Release readiness and go/no-go
+SCR-DEF-07 | screens | active | 0.1.2 r4 | - | Release readiness and go/no-go
 SCR-DEF-08 | screens | active | 0.1.0 r0 | - | Definition overview pages
-SCR-DEL-01 | screens | active | 0.1.0 r0 | - | Acceptance items
-SCR-DES-01 | screens | active | 0.1.0 r0 | - | Feature design workspace
-SCR-DES-02 | screens | active | 0.1.0 r0 | - | Revision compare
+SCR-DEL-01 | screens | active | 0.1.2 r3 | - | Acceptance items
+SCR-DES-01 | screens | active | 0.1.2 r2 | - | Feature design workspace
+SCR-DES-02 | screens | active | 0.1.2 r3 | - | Revision compare
 SCR-DES-03 | screens | active | 0.1.0 r0 | - | Design detail with feasibility review
 SCR-DES-04 | screens | active | 0.1.0 r0 | - | Consumers
-SCR-DOC-01 | screens | active | 0.1.0 r0 | - | Documentation site viewer
+SCR-DOC-01 | screens | active | 0.1.2 r2 | - | Documentation site viewer
 SCR-DOC-02 | screens | active | 0.1.0 r0 | - | Annotation list
-SCR-DOC-03 | screens | active | 0.1.0 r0 | - | Draft review
-SCR-IMPL-01 | screens | active | 0.1.0 r0 | - | Queue by work item
-SCR-IMPL-02 | screens | active | 0.1.0 r0 | - | Issue detail
+SCR-DOC-03 | screens | active | 0.1.2 r2 | - | Draft review
+SCR-IMPL-01 | screens | active | 0.1.2 r2 | - | Queue by work item
+SCR-IMPL-02 | screens | active | 0.1.2 r2 | - | Issue detail
 SCR-IMPL-04 | screens | active | 0.1.0 r0 | - | Requirements status (ledger)
 SCR-IMPL-05 | screens | active | 0.1.0 r0 | - | Handoffs and reconciliation
 SCR-IMPL-06 | screens | active | 0.1.0 r0 | - | Forge sync
-SCR-INIT-01 | screens | active | 0.1.0 r0 | - | Initialize wizard and dry run
+SCR-INIT-01 | screens | active | 0.1.2 r3 | - | Initialize wizard and dry run
 SCR-INIT-02 | screens | active | 0.1.0 r0 | - | Domain registry
-SCR-KNW-01 | screens | active | 0.1.0 r0 | - | Vault monitor
+SCR-KNW-01 | screens | active | 0.1.2 r2 | - | Vault monitor
 SCR-KNW-02 | screens | active | 0.1.0 r0 | - | Query detail and graph
-SCR-KNW-03 | screens | active | 0.1.0 r0 | - | Vault note
-SCR-REV-01 | screens | active | 0.1.0 r0 | - | Review: change map
+SCR-KNW-03 | screens | active | 0.1.2 r2 | - | Vault note
+SCR-REV-01 | screens | active | 0.1.2 r2 | - | Review: change map
 SCR-REV-02 | screens | active | 0.1.0 r0 | - | Knowledge pack
 SCR-REV-03 | screens | active | 0.1.0 r0 | - | Diff viewer
-SCR-SESS-01 | screens | active | 0.1.0 r0 | - | Agent dock
-SCR-SESS-02 | screens | active | 0.1.0 r0 | - | Agents and session detail
-SCR-SET-01 | screens | active | 0.1.0 r0 | - | Welcome and setup checklist
-SCR-SET-02 | screens | active | 0.1.1 r1 | - | Workspace manager
-SCR-SET-03 | screens | active | 0.1.0 r0 | - | Settings
-SCR-SET-04 | screens | active | 0.1.0 r0 | - | Project settings: roles, identities, pins
+SCR-SESS-01 | screens | active | 0.1.2 r3 | - | Agent dock
+SCR-SESS-02 | screens | active | 0.1.2 r2 | - | Agents and session detail
+SCR-SET-01 | screens | active | 0.1.2 r3 | - | Welcome and setup checklist
+SCR-SET-02 | screens | active | 0.1.2 r4 | - | Workspace manager
+SCR-SET-03 | screens | active | 0.1.2 r4 | - | Settings
+SCR-SET-04 | screens | active | 0.1.2 r3 | - | Project settings: roles, identities, pins
 SCR-SET-05 | screens | active | 0.1.0 r0 | - | Settings: process policy
 SCR-SET-06 | screens | active | 0.1.0 r0 | - | Settings: organization
-SCR-SHELL-01 | screens | active | 0.1.0 r0 | - | Main window
-SCR-SHELL-02 | screens | active | 0.1.0 r0 | - | Sidebar
+SCR-SHELL-01 | screens | active | 0.1.2 r3 | - | Main window
+SCR-SHELL-02 | screens | active | 0.1.2 r3 | - | Sidebar
 SCR-SHELL-03 | screens | active | 0.1.0 r0 | - | Sidebar: Items
-SCR-SHELL-04 | screens | active | 0.1.0 r0 | - | Inspector: trace and decisions
-SCR-SHELL-06 | screens | active | 0.1.0 r0 | - | Inbox: awaiting my decision
-SCR-SPEC-01 | screens | active | 0.1.0 r0 | - | Specification document with annotations
-SCR-SPEC-02 | screens | active | 0.1.0 r0 | - | Incoming batches and spec issues
-SCR-SPEC-03 | screens | active | 0.1.0 r0 | - | Change set review
+SCR-SHELL-04 | screens | active | 0.1.2 r3 | - | Inspector: trace and decisions
+SCR-SHELL-06 | screens | active | 0.1.2 r3 | - | Inbox: awaiting my decision
+SCR-SPEC-01 | screens | active | 0.1.2 r2 | - | Specification document with annotations
+SCR-SPEC-02 | screens | active | 0.1.2 r3 | - | Incoming batches and spec issues
+SCR-SPEC-03 | screens | active | 0.1.2 r3 | - | Change set review
 SCR-TEST-01 | screens | active | 0.1.0 r0 | - | Test items
-SCR-TEST-02 | screens | active | 0.1.0 r0 | - | Item run
-SCR-TRC-01 | screens | active | 0.1.0 r0 | - | Forward and backward trace
-SCR-TRC-02 | screens | active | 0.1.0 r0 | - | Gaps and suspects
+SCR-TEST-02 | screens | active | 0.1.2 r2 | - | Item run
+SCR-TRC-01 | screens | active | 0.1.2 r2 | - | Forward and backward trace
+SCR-TRC-02 | screens | active | 0.1.2 r2 | - | Gaps and suspects
 SCR-TRC-03 | screens | active | 0.1.0 r0 | - | Change log
 SCR-TRC-04 | screens | active | 0.1.0 r0 | - | Domain report
-SCR-VIBE-01 | screens | active | 0.1.0 r0 | - | Prototype window: Run view
-SCR-VIBE-02 | screens | active | 0.1.0 r0 | - | Prompt view
-SCR-VIBE-03 | screens | active | 0.1.0 r0 | - | As-built site with changes
-SCR-VIBE-04 | screens | active | 0.1.0 r0 | - | Health and audit
+SCR-VIBE-01 | screens | active | 0.1.2 r2 | - | Prototype window: Run view
+SCR-VIBE-02 | screens | active | 0.1.2 r2 | - | Prompt view
+SCR-VIBE-03 | screens | active | 0.1.2 r3 | - | As-built site with changes
+SCR-VIBE-04 | screens | active | 0.1.2 r3 | - | Health and audit
 ST-1 | states | active | 0.1.0 r0 | - | Work item (derived)
 ST-2 | states | active | 0.1.0 r0 | - | Document-tier issue labels
 ST-3 | states | active | 0.1.0 r0 | - | Implementation issue labels (SpecItOut projects)

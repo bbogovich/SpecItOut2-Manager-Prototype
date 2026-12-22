@@ -2,8 +2,8 @@
 id: DLG-INIT-03
 title: New prototype
 status: active
-version: 0.1.1
-rev: 1
+version: 0.1.2
+rev: 4
 maturity: draft
 area: INIT
 kind: Sheet
@@ -12,7 +12,7 @@ satisfies: [F-INIT-3.AC1, F-INIT-3.AC2, F-INIT-3.AC3, F-INIT-3.AC4]
 uses: [PAT-8]
 over: SCR-SHELL-01
 source: [SRC-2#UC-INIT-01, SRC-4]
-hash: 1a96946a2dfe
+hash: 4d9c707b74d4
 pins: [definition@0.2.0]
 ---
 

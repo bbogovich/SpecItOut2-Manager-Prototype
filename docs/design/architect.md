@@ -515,11 +515,15 @@ flowchart TD
 
 **States.** _Empty · loading · populated · error · read-only._
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
 | _…_ | | |
+
+</div>
 
 **Entry and exit.**
 
@@ -535,11 +539,15 @@ flowchart TD
 
 **States.** _Empty · loading · populated · error · read-only._
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
 | _…_ | | |
+
+</div>
 
 **Entry and exit.**
 
@@ -555,11 +563,15 @@ flowchart TD
 
 **States.** _Empty · loading · populated · error · read-only._
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
 | _…_ | | |
+
+</div>
 
 **Entry and exit.**
 
@@ -575,11 +587,15 @@ flowchart TD
 
 **States.** _Empty · loading · populated · error · read-only._
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
 | _…_ | | |
+
+</div>
 
 **Entry and exit.**
 
@@ -596,7 +612,7 @@ flowchart TD
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Architect queue", id: "SCR-ARC-01", device: .desktop, chrome: "none")
+@Screen(title: "Architect queue", id: "SCR-ARC-01", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "ArchItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["Queue", "Review", "Architecture", "Watch"], view: "Queue", role: "Architect", selection: "Inbox", inbox: 4) content: {
   VStack(alignment: .leading, spacing: 8) {
@@ -608,8 +624,8 @@ SIOWindow(app: "ArchItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["Qu
       Row("Spec-ready · F-09 Crew roster", subtitle: "applied in 1 of 2 targets", detail: "spec-ready")
       Row("Draft · A-DATA-3 Roster model", subtitle: "architecture item · drafted", detail: "item")
     }
-    .id("E1")
-    Text("Open in SpecItOut for Product Owner gates").font(.caption).foregroundStyle(.secondary).id("E3")
+    .id("E1").callout(1, alignment: .topTrailing)
+    Text("Open in SpecItOut for Product Owner gates").font(.caption).foregroundStyle(.secondary).id("E3").callout(3, alignment: .topTrailing)
   }
   .padding(12)
 } inspector: {
@@ -619,7 +635,7 @@ SIOWindow(app: "ArchItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["Qu
     Text("Feasible, drafted by verdict-drafter").font(.caption)
     Button("Give verdict…").buttonStyle(.borderedProminent)
   }
-  .padding(10).frame(width: 280).id("E2")
+  .padding(10).frame(width: 280).id("E2").callout(2, alignment: .topTrailing)
 } terminal: {
   AgentDock(tabs: ["verdict-drafter · SCR-CALL-02"], lines: ["⏺ draft verdict: feasible; owner M-ROSTER"])
 }
@@ -629,13 +645,17 @@ SIOWindow(app: "ArchItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["Qu
 
 - state empty: nothing waits → "Nothing waits on you as Architect" and what agents are doing
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
 | Queue | designs awaiting a verdict, features to evaluate, features awaiting architect review, spec-ready items and architecture items | grouped by kind, oldest first; a review row shows whether the impact analysis has run and how many specification issues are pending |
 | Evidence inspector | the selected row's item, report and the action it needs | the primary action is Give verdict…, Review, Declare spec-ready or Open in SpecItOut |
 | Ownership note | decisions that belong to other roles | Product Owner gates open in SpecItOut |
+
+</div>
 
 **Entry and exit.**
 
@@ -652,11 +672,15 @@ SIOWindow(app: "ArchItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["Qu
 
 **States.** _Empty · loading · populated · error · read-only._
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
 | _…_ | | |
+
+</div>
 
 **Entry and exit.**
 
@@ -672,11 +696,15 @@ SIOWindow(app: "ArchItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["Qu
 
 **States.** _Empty · loading · populated · error · read-only._
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
 | _…_ | | |
+
+</div>
 
 **Entry and exit.**
 
@@ -693,7 +721,7 @@ SIOWindow(app: "ArchItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["Qu
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Architect review", id: "SCR-ARC-04", device: .desktop, chrome: "none")
+@Screen(title: "Architect review", id: "SCR-ARC-04", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "ArchItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["Queue", "Review", "Architecture", "Watch"], view: "Review", role: "Architect", selection: "Inbox", inbox: 4) content: {
   VStack(alignment: .leading, spacing: 8) {
@@ -703,20 +731,20 @@ SIOWindow(app: "ArchItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["Qu
       Row("M-CALL added", subtitle: "data model · CallTime, Department link")
       Row("A-SCHED changed", subtitle: "component · adds notify-affected")
     }
-    .id("E1")
+    .id("E1").callout(1, alignment: .topTrailing)
     VStack(alignment: .leading, spacing: 4) {
       Text("Integrity checks").font(.headline)
       Label("References resolve", systemImage: "checkmark.circle.fill")
       Label("Layer rule: no UI-to-data call", systemImage: "exclamationmark.triangle.fill")
     }
-    .id("E2")
+    .id("E2").callout(2, alignment: .topTrailing)
     VStack(alignment: .leading, spacing: 4) {
       Text("Requirements mapped onto architecture").font(.headline)
       Row("R-CAL-004 call time per department", subtitle: "→ M-CALL, A-SCHED")
       Row("R-CAL-005 affected crew shown", subtitle: "→ A-SCHED")
     }
-    .id("E3")
-    HStack { Button("Open in Architecture"); Spacer(); Button("Send feedback…"); Button("Approve requirements…").buttonStyle(.borderedProminent).id("E4") }
+    .id("E3").callout(3, alignment: .topTrailing)
+    HStack { Button("Open in Architecture"); Spacer(); Button("Send feedback…"); Button("Approve requirements…").buttonStyle(.borderedProminent).id("E4").callout(4, alignment: .top) }
     Spacer()
   }
   .padding(12)
@@ -726,7 +754,7 @@ SIOWindow(app: "ArchItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["Qu
     IDChip(id: "#61")
     Text("3 requirement sub-issues").font(.caption)
   }
-  .padding(10).frame(width: 260).id("E5")
+  .padding(10).frame(width: 260).id("E5").callout(5, alignment: .topTrailing)
 } terminal: {
   AgentDock(tabs: ["architecture-reviewer · F-12"], lines: ["⏺ integrity: 1 warning (layer rule)"])
 }
@@ -737,7 +765,9 @@ SIOWindow(app: "ArchItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["Qu
 - state not run: no analysis → the summary is empty with Run review
 - state running: the review session is working → progress and the dock tab (PAT-2)
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
@@ -746,6 +776,8 @@ SIOWindow(app: "ArchItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["Qu
 | Requirement mapping | each planned requirement mapped to the architecture items it touches | read-only; a requirement mapped to nothing is marked |
 | Approve requirements… | opens the gate sheet (DLG-GATE-01) | disabled until the analysis has run; Send feedback… opens DLG-ARC-03 |
 | Parent issue | the flagged feature's parent issue and its requirement sub-issues | needs a client command not yet in the plugins (UXQ-1) |
+
+</div>
 
 **Entry and exit.**
 
@@ -761,11 +793,15 @@ SIOWindow(app: "ArchItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["Qu
 
 **States.** _Empty · loading · populated · error · read-only._
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
 | _…_ | | |
+
+</div>
 
 **Entry and exit.**
 
@@ -781,11 +817,15 @@ SIOWindow(app: "ArchItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["Qu
 
 **States.** _Empty · loading · populated · error · read-only._
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
 | _…_ | | |
+
+</div>
 
 **Entry and exit.**
 

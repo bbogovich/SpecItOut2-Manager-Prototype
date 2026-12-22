@@ -2,8 +2,8 @@
 id: DLG-VIBE-03
 title: Prompt about this
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 3
 maturity: draft
 area: VIBE
 kind: Sheet
@@ -12,8 +12,9 @@ satisfies: [F-VIBE-5.AC4, F-VIBE-5.AC5]
 uses: [APP-3, PAT-6]
 over: SCR-VIBE-03
 source: [SRC-4#16, SRC-10#annotations]
-hash: 86a83231a45b
+hash: c5ebd25ef68b
 pins: [definition@0.2.0]
+refs: [R-SHOT-004]
 ---
 
 E1: Citation | the selected item and clause, or file and line range, with its text | read-only; Add another citation adds more

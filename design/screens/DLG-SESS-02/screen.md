@@ -2,8 +2,8 @@
 id: DLG-SESS-02
 title: Permission request card
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 2
 maturity: draft
 area: SESS
 kind: Popover
@@ -12,8 +12,9 @@ satisfies: [F-SESS-3.AC3, F-SESS-3.AC4]
 uses: [PAT-2, ST-6]
 over: SCR-SESS-01
 source: [SRC-9#permission-cards]
-hash: aa25fd7629ae
+hash: 0033d60943d7
 pins: [definition@0.2.0]
+refs: [UXR-SESS-001]
 ---
 
 E1: Tool | the tool name in the request | read-only

@@ -2,8 +2,8 @@
 id: SCR-SPEC-03
 title: Change set review
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 3
 maturity: draft
 area: SPEC
 kind: View
@@ -11,8 +11,9 @@ serves: [F-SPEC-2, F-SPEC-4]
 satisfies: [F-SPEC-2.AC1, F-SPEC-2.AC3, F-SPEC-4.AC1, F-SPEC-4.AC3]
 uses: [APP-1, PAT-1, PAT-3, SCR-DOC-03]
 source: [SRC-2#SCR-SPEC-03, SRC-2#UXD-33]
-hash: 4b8f4fccb408
+hash: 17df694d840c
 pins: [definition@0.2.0]
+refs: [DLG-GATE-01, F-12, SCR-ARC-04, SCR-SPEC-02]
 ---
 
 E1: Approve change set… | the Specify gate | primary; visible to the Architect only; disabled with the reason while no item is ready; opens the gate sheet (DLG-GATE-01) on the ready items

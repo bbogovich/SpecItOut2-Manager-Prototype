@@ -1,0 +1,155 @@
+/* SpecItOut suite documentation theme.
+   Four hues split around the colour wheel (a rectangle tetrad) from wine red:
+     wine   #722F37  (h 353)  primary: header, tab bar, page titles
+     ochre  #C99A3E  (h  40)  accents on wine: header text, active tab, table heads
+     teal   #1F7A72  (h 175)  section bars
+     indigo #34449A  (h 230)  links and sub-headings
+   Body text sits on white in light mode and on black in dark mode, in one full-width panel over brushed
+   steel (after the HackCAD/HackPGH documentation, with gentler corners). */
+
+:root {
+  --sio-wine: #722F37;
+  --sio-wine-deep: #4f1d24;
+  --sio-ochre: #C99A3E;
+  --sio-ochre-light: #e6c27a;
+  --sio-teal: #1F7A72;
+  --sio-indigo: #34449A;
+  --sio-callout: #e8590c;   /* mockitdown's callout colour, so table numbers match the mockup markers */
+}
+
+/* ---- colours: light (white body) and dark (black body) ---- */
+[data-md-color-scheme="default"], [data-md-color-scheme="default"][data-md-color-primary] {
+  --md-default-bg-color: #fff;
+  --md-default-fg-color: #16161a;
+  --md-typeset-color: #16161a;
+  --md-typeset-a-color: var(--sio-indigo);
+  --md-accent-fg-color: var(--sio-wine);
+  --md-accent-fg-color--transparent: #722f371f;
+  --md-typeset-table-color: #722f3740;
+  --md-code-bg-color: #f5f3f1;
+  --sio-h2-fg: #fff;
+  --sio-h3-fg: var(--sio-indigo);
+}
+[data-md-color-scheme="slate"], [data-md-color-scheme="slate"][data-md-color-primary] {
+  --md-default-bg-color: #000;
+  --md-default-bg-color--light: #000000b3;
+  --md-default-fg-color: #ececec;
+  --md-default-fg-color--light: #c4c4c8;
+  --md-default-fg-color--lighter: #8e8e96;
+  --md-default-fg-color--lightest: #c99a3e33;
+  --md-typeset-color: #ececec;
+  --md-typeset-a-color: #9fb0ff;
+  --md-accent-fg-color: var(--sio-ochre-light);
+  --md-accent-fg-color--transparent: #c99a3e26;
+  --md-typeset-table-color: #c99a3e55;
+  --md-typeset-table-color--light: #c99a3e0f;
+  --md-code-bg-color: #141414;
+  --md-code-fg-color: #e9e2d0;
+  --md-footer-bg-color: #000;
+  --md-footer-bg-color--dark: #000;
+  --sio-h2-fg: #fff;
+  --sio-h3-fg: #9fb0ff;
+}
+[data-md-color-scheme], [data-md-color-scheme][data-md-color-primary] {
+  --md-primary-fg-color: var(--sio-wine);
+  --md-primary-fg-color--dark: var(--sio-wine-deep);
+  --md-primary-bg-color: #fff;
+}
+
+/* ---- brushed steel behind everything (fractal noise stretched along the grain), as in HackCAD ---- */
+body {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.002 0.9' numOctaves='3' seed='4'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E"),
+    linear-gradient(190deg, #63666a 0%, #989a9c 35%, #727578 55%, #a0a1a2 75%, #63666a 100%);
+  background-blend-mode: overlay;
+  background-attachment: fixed;
+}
+
+/* ---- full page width: one panel with a margin of steel around it ---- */
+.md-grid { max-width: none; }
+.md-main { background: transparent; }
+.md-main__inner {
+  margin: 1rem;
+  padding: 0 .4rem;
+  background: var(--md-default-bg-color);
+  border-bottom: 2px solid var(--sio-wine);
+  border-radius: 10px 0 6px 0;
+  box-shadow: 3px 3px 4px 4px #00000080;
+}
+.md-content { max-width: none; }
+.md-typeset .mkd-figure { max-width: 100%; }
+
+/* ---- header and tab bar: wine, with ochre lettering ---- */
+.md-header, .md-header[data-md-state] { background: var(--sio-wine); color: #fff; backdrop-filter: none; }
+.md-header__title, .md-header .md-header__topic { color: var(--sio-ochre-light); font-weight: 700; }
+.md-header__button, .md-header__button.md-logo { color: var(--sio-ochre-light); }
+.md-header .md-search__button { color: #fff; background: #ffffff1f; }
+.md-tabs { background: var(--sio-wine); color: var(--sio-ochre-light); border-bottom: 2px solid var(--sio-ochre); }
+.md-tabs__link { color: var(--sio-ochre-light); opacity: 1; margin-top: 0; padding: .55rem .8rem; display: block; font-weight: 500; }
+.md-tabs__item { height: auto; padding: 0; }
+.md-tabs__item--active .md-tabs__link { background: var(--sio-ochre); color: var(--sio-wine-deep); font-weight: 800; border-radius: 6px 6px 0 0; }
+.md-tabs__link:is(:hover, :focus) { color: #fff; }
+.md-tabs__item--active .md-tabs__link:is(:hover, :focus) { color: #000; }
+
+/* ---- headings: wine title bar, teal section bars, indigo sub-headings ---- */
+.md-typeset h1 {
+  margin: 0 0 1.2rem;
+  padding: .45rem 1rem;
+  background: var(--sio-wine);
+  color: #fff;
+  font-weight: 700;
+  border-radius: 8px 0 0 0;
+  border-bottom: 2px solid var(--sio-ochre);
+}
+.md-typeset h1 .headerlink { color: var(--sio-ochre-light); }
+.md-typeset h2 {
+  padding: .3rem .8rem;
+  background: var(--sio-teal);
+  color: var(--sio-h2-fg);
+  border-bottom: 2px solid var(--sio-ochre);
+  border-radius: 6px 0 0 0;
+}
+.md-typeset h2 .headerlink { color: var(--sio-ochre-light); }
+.md-typeset h3 { padding-bottom: .2rem; border-bottom: 1px solid var(--sio-ochre); color: var(--sio-h3-fg); }
+
+/* ---- a screen's elements, numbered as the markers in its mockup ---- */
+.sio-elements table { counter-reset: sio-element; width: 100%; }
+.sio-elements tbody tr { counter-increment: sio-element; }
+.sio-elements tbody td:first-child { white-space: nowrap; }
+.sio-elements tbody td:first-child::before {
+  content: counter(sio-element);
+  display: inline-block;
+  min-width: 1.6em;
+  margin-right: .5em;
+  padding: .05em .35em;
+  border-radius: 1em;
+  background: var(--sio-callout);
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ---- tables and small parts ---- */
+.md-typeset table:not([class]) { display: table; width: 100%; border: 1px solid var(--md-typeset-table-color); }
+.md-typeset table:not([class]) th { background: var(--sio-ochre); color: #1d1206; }
+.md-typeset .md-button { border-radius: 8px; background: var(--sio-wine); border-color: var(--sio-wine); color: #fff; }
+.md-nav__link--active, .md-nav__item .md-nav__link--active { color: var(--md-typeset-a-color); font-weight: 700; }
+.md-footer { background: #000; color: #fff; border-top: 2px solid var(--sio-wine); }
+
+/* ---- mockup markers: small, just outside the element's leading edge, so they never cover its text
+   (the default overlay sits on the element's corner). Containers' padding gives them room. ---- */
+.md-typeset .mkd-frame .mkd-deco__callout,
+.md-typeset .mkd-frame .mkd-deco__callout[data-align] {
+  left: 0; top: 50%; translate: calc(-100% - 3px) -50%; flex-direction: row-reverse;
+}
+.md-typeset .mkd-frame .mkd-callout__badge {
+  min-width: 18px; height: 18px; padding: 0 4px; font-size: 11px;
+  box-shadow: 0 0 0 1.5px #fff, 0 1px 3px rgb(0 0 0 / .35);
+}
+/* alignment .top: centred above the element (buttons in a row); .bottom: below; .trailing: outside its trailing edge */
+.md-typeset .mkd-frame .mkd-deco__callout[data-align="top"] { left: 50%; top: 0; translate: -50% calc(-100% - 2px); }
+.md-typeset .mkd-frame .mkd-deco__callout[data-align="bottom"] { left: 50%; top: 100%; translate: -50% 2px; }
+.md-typeset .mkd-frame .mkd-deco__callout[data-align="trailing"] { left: 100%; top: 50%; translate: 3px -50%; flex-direction: row; }
+/* room for the marker: an element carrying a side marker is moved right by the badge's width, so the badge sits
+   in that gap and never on the text before it (an element marked .top keeps its place) */
+.md-typeset .mkd-frame :has(> .mkd-deco__layer > .mkd-deco__callout:not([data-align="top"], [data-align="bottom"], [data-align="trailing"])) { margin-left: 22px; }

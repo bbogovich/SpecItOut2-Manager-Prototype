@@ -2,8 +2,8 @@
 id: DLG-CMN-04
 title: Problem and recovery
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 4
 maturity: draft
 area: CMN
 kind: Sheet
@@ -11,8 +11,9 @@ serves: [F-GEN-1, F-GEN-2]
 satisfies: [F-GEN-2.AC1]
 uses: [PAT-5]
 source: [SRC-2#DLG-CMN-04, SRC-2#UXR-GEN-012]
-hash: e8d2fc2630d1
+hash: 9a9f6b11e263
 pins: [definition@0.2.0]
+refs: [SCR-SET-01]
 ---
 
 E1: What failed | the plain-language action that did not happen, for example "Could not read the issues of CallSheet-macOS" | read-only; the first line is the cause in words

@@ -2,8 +2,8 @@
 id: DLG-DEF-02
 title: New change request
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 3
 maturity: draft
 area: DEF
 kind: Sheet
@@ -12,8 +12,9 @@ satisfies: [F-DEF-1.AC2, F-DEF-1.AC3, F-DEF-1.AC5]
 uses: [PAT-5, PAT-4]
 over: SCR-DEF-02
 source: [SRC-2#DLG-DEF-02, SRC-2#UC-DEF-05]
-hash: 586c6e18af3c
+hash: 4b5e5242e12a
 pins: [definition@0.2.0]
+refs: [SCR-DEF-01, SCR-DEF-02]
 ---
 
 E1: Kind | Additive or Revision | Additive adds criteria; Revision replaces criteria and enables E2; the sheet explains both when the person is unsure

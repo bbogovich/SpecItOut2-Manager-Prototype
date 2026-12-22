@@ -2,8 +2,8 @@
 id: SCR-DEF-07
 title: Release readiness and go/no-go
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 4
 maturity: draft
 area: DEF
 kind: View
@@ -11,8 +11,9 @@ serves: [F-DEL-2]
 satisfies: [F-DEL-2.AC1, F-DEL-2.AC2, F-DEL-2.AC5]
 uses: [APP-1, PAT-1, PAT-4]
 source: [SRC-2#SCR-DEF-07, SRC-2#UXD-34]
-hash: dc7fddad8938
+hash: e37327c14187
 pins: [definition@0.2.0]
+refs: [DLG-GATE-01, F-9, UC-DEL-06]
 ---
 
 E1: Decide release… | the Release gate | primary; disabled while blockers remain, with a reason, unless the person has chosen Override and given one; opens the gate sheet (DLG-GATE-01)

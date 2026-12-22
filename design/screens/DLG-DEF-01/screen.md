@@ -2,8 +2,8 @@
 id: DLG-DEF-01
 title: New feature
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 3
 maturity: draft
 area: DEF
 kind: Sheet
@@ -12,8 +12,9 @@ satisfies: [F-DEF-1.AC1, F-DEF-1.AC4]
 uses: [PAT-5]
 over: SCR-DEF-01
 source: [SRC-2#DLG-DEF-01]
-hash: 8f90a0488c4a
+hash: 7fe0f07d15fa
 pins: [definition@0.2.0]
+refs: [SCR-DEF-01]
 ---
 
 E1: Title | suggested from the first sentence of the brief | editable; required

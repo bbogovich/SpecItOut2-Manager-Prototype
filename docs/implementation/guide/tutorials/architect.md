@@ -52,7 +52,7 @@ In three steps you read the architect queue, check the verdict the agent drafted
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Architect queue — ArchItOut", device: .desktop, chrome: "none")
+@Screen(title: "Architect queue — ArchItOut", device: .desktop, chrome: "macos")
 SIOWindow(app: "ArchItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["Queue", "Review", "Architecture", "Watch"], view: "Queue", role: "Architect", selection: "Inbox", inbox: 4) content: {
   VStack(alignment: .leading, spacing: 8) {
     Text("Waiting on you as Architect").font(.title2)
@@ -70,7 +70,7 @@ SIOWindow(app: "ArchItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["Qu
     Text("Evidence").font(.headline)
     IDChip(id: "SCR-CALL-02")
     Text("Feasible, drafted by verdict-drafter").font(.caption)
-    Button("Give verdict…").buttonStyle(.borderedProminent).callout(2)
+    Button("Give verdict…").buttonStyle(.borderedProminent).callout(2, alignment: .top)
   }
   .padding(10).frame(width: 280)
 } terminal: {
@@ -95,7 +95,7 @@ SIOWindow(app: "ArchItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["Qu
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Feasibility evaluation — ArchItOut", device: .desktop, chrome: "none")
+@Screen(title: "Feasibility evaluation — ArchItOut", device: .desktop, chrome: "macos")
 SIOWindow(app: "ArchItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["Queue", "Review", "Architecture", "Watch"], view: "Queue", role: "Architect", selection: "Inbox", inbox: 4) content: {
   VStack(alignment: .leading, spacing: 8) {
     HStack { Text("Verdict · F-12 design").font(.title3); IDChip(id: "SCR-CALL-02"); Spacer(); Button("Record verdict…").buttonStyle(.borderedProminent) }
@@ -110,7 +110,7 @@ SIOWindow(app: "ArchItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["Qu
     }
     VStack(alignment: .leading, spacing: 4) {
       Text("Allocation").font(.headline)
-      HStack { Text("Components").font(.caption); IDChip(id: "M-ROSTER"); Button("Add component…").callout(2) }
+      HStack { Text("Components").font(.caption); IDChip(id: "M-ROSTER"); Button("Add component…").callout(2, alignment: .top) }
       HStack { Text("Specifications").font(.caption); Pill(text: "CallSheet-Spec", tint: "#1c7ed6") }
     }
     Spacer()
@@ -152,7 +152,7 @@ VStack(alignment: .leading, spacing: 10) {
   TextEditor(text: "Reason: M-CALL holds one call time per department; the department list needs no new component.").frame(height: 60).callout(2)
   HStack { Text("Allocation").font(.caption); IDChip(id: "M-ROSTER"); IDChip(id: "A-SCHED"); Pill(text: "CallSheet-Spec", tint: "#1c7ed6") }
   Text("Recording marks the design ready for the Product Owner's approval.").font(.caption).foregroundStyle(.secondary)
-  HStack { Spacer(); Button("Cancel"); Button("Record verdict").buttonStyle(.borderedProminent).callout(3) }
+  HStack { Spacer(); Button("Cancel"); Button("Record verdict").buttonStyle(.borderedProminent).callout(3, alignment: .top) }
 }
 .padding(16).frame(width: 520)
 ```
@@ -177,7 +177,7 @@ In four steps you start the review of a flagged feature, read its impact, send o
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Architect queue — ArchItOut", device: .desktop, chrome: "none")
+@Screen(title: "Architect queue — ArchItOut", device: .desktop, chrome: "macos")
 SIOWindow(app: "ArchItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["Queue", "Review", "Architecture", "Watch"], view: "Queue", role: "Architect", selection: "Inbox", inbox: 3) content: {
   VStack(alignment: .leading, spacing: 8) {
     Text("Waiting on you as Architect").font(.title2)
@@ -194,7 +194,7 @@ SIOWindow(app: "ArchItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["Qu
     Text("Evidence").font(.headline)
     IDChip(id: "F-15")
     Text("Flagged for architect review. Parent issue #66, 3 requirement sub-issues. The impact analysis has not run.").font(.caption)
-    Button("Review").buttonStyle(.borderedProminent).callout(2)
+    Button("Review").buttonStyle(.borderedProminent).callout(2, alignment: .top)
   }
   .padding(10).frame(width: 280)
 } terminal: {
@@ -218,10 +218,10 @@ SIOWindow(app: "ArchItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["Qu
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Architect review — ArchItOut", device: .desktop, chrome: "none")
+@Screen(title: "Architect review — ArchItOut", device: .desktop, chrome: "macos")
 SIOWindow(app: "ArchItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["Queue", "Review", "Architecture", "Watch"], view: "Review", role: "Architect", selection: "Inbox", inbox: 3) content: {
   VStack(alignment: .leading, spacing: 8) {
-    HStack { Text("F-15 Shot list import").font(.title3); Pill(text: "architect review", tint: "#7048e8"); Spacer(); Button("Run review", systemImage: "play.fill").callout(1) }
+    HStack { Text("F-15 Shot list import").font(.title3); Pill(text: "architect review", tint: "#7048e8"); Spacer(); Button("Run review", systemImage: "play.fill").callout(1, alignment: .top) }
     VStack(alignment: .leading, spacing: 4) {
       Text("Impact on architecture and data model").font(.headline)
       Row("M-SHOT added", subtitle: "data model · Shot, ShotList")
@@ -277,7 +277,7 @@ VStack(alignment: .leading, spacing: 10) {
   HStack { Text("About").font(.caption); Pill(text: "Layer rule: no UI-to-data call", tint: "#f08c00") }
   TextEditor(text: "ShotGrid must not call M-SHOT. Route the import through A-IMPORT and let the grid read the result.").frame(height: 70).callout(1)
   Text("The agents process this as feedback-provided and run the review again.").font(.caption).foregroundStyle(.secondary)
-  HStack { Spacer(); Button("Cancel"); Button("Send feedback").buttonStyle(.borderedProminent).callout(2) }
+  HStack { Spacer(); Button("Cancel"); Button("Send feedback").buttonStyle(.borderedProminent).callout(2, alignment: .top) }
 }
 .padding(16).frame(width: 520)
 ```
@@ -315,8 +315,8 @@ VStack(alignment: .leading, spacing: 10) {
     Text("· remove the architect-review flag from F-15").font(.caption)
     Text("· let the Spec Maintainer prepare the change set").font(.caption)
   }
-  HStack { Text("Acting as").font(.caption); Picker("Role", selection: "Architect") { Text("Architect") } }
-  HStack { Button("Reject  ⌘⌫").foregroundStyle("#e03131"); Button("Request changes  ⌥⌘↩"); Spacer(); Button("Cancel"); Button("Approve  ⌘↩").buttonStyle(.borderedProminent).callout(2) }
+  HStack { Text("Acting as").font(.caption); Picker("Role", selection: "Architect") { Text("Architect") }.labelsHidden() }
+  HStack { Button("Reject  ⌘⌫").foregroundStyle("#e03131"); Button("Request changes  ⌥⌘↩"); Spacer(); Button("Cancel"); Button("Approve  ⌘↩").buttonStyle(.borderedProminent).callout(2, alignment: .top) }
 }
 .padding(16).frame(width: 520)
 ```
@@ -341,7 +341,7 @@ In three steps you follow the inbox into SpecItOut and approve the change set th
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Inbox — ArchItOut", device: .desktop, chrome: "none")
+@Screen(title: "Inbox — ArchItOut", device: .desktop, chrome: "macos")
 SIOWindow(app: "ArchItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["Queue", "Review", "Architecture", "Watch"], view: "Queue", role: "Architect", selection: "Inbox", inbox: 1) content: {
   VStack(alignment: .leading, spacing: 8) {
     HStack { Text("Waiting on you as Architect").font(.title2); Text("1 decision").font(.callout).foregroundStyle(.secondary) }
@@ -357,7 +357,7 @@ SIOWindow(app: "ArchItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["Qu
     Text("Evidence").font(.headline)
     HStack { IDChip(id: "F-15"); IDChip(id: "#70"); Pill(text: "ready", tint: "#f08c00") }
     Text("3 drafts ready, check clean. Approving moves the specification from 1.2.0 to 1.3.0.").font(.caption)
-    Button("Open in SpecItOut").buttonStyle(.borderedProminent).callout(2)
+    Button("Open in SpecItOut").buttonStyle(.borderedProminent).callout(2, alignment: .top)
   }
   .padding(10).frame(width: 300)
 } terminal: {
@@ -381,7 +381,7 @@ SIOWindow(app: "ArchItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["Qu
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Change set review — SpecItOut", device: .desktop, chrome: "none")
+@Screen(title: "Change set review — SpecItOut", device: .desktop, chrome: "macos")
 SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["Define", "Specify", "Release", "Trace"], view: "Specify", role: "Architect", selection: "  Specification 1.2.0", inbox: 1) content: {
   VStack(alignment: .leading, spacing: 8) {
     HStack(spacing: 8) {
@@ -389,7 +389,7 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["De
       Pill(text: "ready for approval", tint: "#f08c00")
       Text("1.2.0 → 1.3.0").font(.caption).foregroundStyle(.secondary)
       Spacer()
-      Button("Approve change set…").buttonStyle(.borderedProminent).callout(3)
+      Button("Approve change set…").buttonStyle(.borderedProminent).callout(3, alignment: .top)
     }
     HStack(alignment: .top, spacing: 10) {
       List {
@@ -454,8 +454,8 @@ VStack(alignment: .leading, spacing: 10) {
     Text("· move CallSheet-Spec from 1.2.0 to 1.3.0 when applied").font(.caption)
     Text("· raise SCR-14 as a suspect; tell the CallSheet-macOS target").font(.caption)
   }
-  HStack { Text("Acting as").font(.caption); Picker("Role", selection: "Architect") { Text("Architect") } }
-  HStack { Button("Reject  ⌘⌫").foregroundStyle("#e03131"); Button("Request changes  ⌥⌘↩"); Spacer(); Button("Cancel"); Button("Approve  ⌘↩").buttonStyle(.borderedProminent).callout(2) }
+  HStack { Text("Acting as").font(.caption); Picker("Role", selection: "Architect") { Text("Architect") }.labelsHidden() }
+  HStack { Button("Reject  ⌘⌫").foregroundStyle("#e03131"); Button("Request changes  ⌥⌘↩"); Spacer(); Button("Cancel"); Button("Approve  ⌘↩").buttonStyle(.borderedProminent).callout(2, alignment: .top) }
 }
 .padding(16).frame(width: 520)
 ```
@@ -480,7 +480,7 @@ In two steps you declare the specification ready and see the developer's queue r
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Declare spec-ready — ArchItOut", device: .desktop, chrome: "none")
+@Screen(title: "Declare spec-ready — ArchItOut", device: .desktop, chrome: "macos")
 SIOWindow(app: "ArchItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["Queue", "Review", "Architecture", "Watch"], view: "Queue", role: "Architect", selection: "Inbox", inbox: 1) content: {
   VStack(alignment: .leading, spacing: 8) {
     Text("Waiting on you as Architect").font(.title2)
@@ -491,7 +491,7 @@ SIOWindow(app: "ArchItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["Qu
       Text("Declare spec-ready").font(.headline)
       HStack { Toggle("CallSheet-macOS", isOn: true).callout(2); Text("R-SHOT-001…003 applied in 1.3.0").font(.caption).foregroundStyle(.secondary) }
       HStack { Toggle("CallSheet-iOS", isOn: false); Text("not applied there yet").font(.caption).foregroundStyle("#e03131") }
-      HStack { Spacer(); Button("Cancel"); Button("Declare spec-ready").buttonStyle(.borderedProminent).callout(3) }
+      HStack { Spacer(); Button("Cancel"); Button("Declare spec-ready").buttonStyle(.borderedProminent).callout(3, alignment: .top) }
     }.padding(12).border(.separator).cornerRadius(8)
   }
   .padding(12)
@@ -525,7 +525,7 @@ SIOWindow(app: "ArchItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["Qu
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Queue by work item — BuildItOut", device: .desktop, chrome: "none")
+@Screen(title: "Queue by work item — BuildItOut", device: .desktop, chrome: "macos")
 SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["Queue", "Sessions", "Review", "Verify", "Bugs", "Ledger"], view: "Queue", role: "Architect", selection: "CallSheet-macOS", inbox: 1) content: {
   VStack(alignment: .leading, spacing: 8) {
     Text("Queue").font(.title2)
@@ -534,7 +534,7 @@ SIOWindow(app: "BuildItOut", context: "CallSheet ▸ CallSheet-macOS", views: ["
         IDChip(id: "F-15"); Text("Shot list import").font(.headline)
         Pill(text: "spec-ready", tint: "#2f9e44")
         Spacer()
-        Button("Decompose").buttonStyle(.borderedProminent).callout(2)
+        Button("Decompose").buttonStyle(.borderedProminent).callout(2, alignment: .top)
       }
       Text("Declared spec-ready by eli for CallSheet-macOS. No implementation issues yet.").font(.callout).padding(6).border(.separator).cornerRadius(6).callout(1)
     }

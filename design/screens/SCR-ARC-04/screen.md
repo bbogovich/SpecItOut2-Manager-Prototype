@@ -2,8 +2,8 @@
 id: SCR-ARC-04
 title: Architect review
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 3
 maturity: draft
 area: ARC
 kind: View
@@ -11,8 +11,9 @@ serves: [F-ARC-2]
 satisfies: [F-ARC-2.AC1, F-ARC-2.AC2, F-ARC-2.AC3, F-ARC-2.AC4]
 uses: [APP-5, PAT-1, PAT-2]
 source: [SRC-2#SCR-ARC-04]
-hash: 7ee6dbd268e9
+hash: 9be685a664b3
 pins: [definition@0.2.0]
+refs: [DLG-ARC-03, DLG-GATE-01, UXQ-1]
 ---
 
 E1: Impact summary | architecture and data-model items added, changed or removed by the feature | each links to the Architecture view

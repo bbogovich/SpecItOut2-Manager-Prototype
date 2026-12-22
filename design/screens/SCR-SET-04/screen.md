@@ -2,8 +2,8 @@
 id: SCR-SET-04
 title: "Project settings: roles, identities, pins"
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 3
 maturity: draft
 area: SET
 kind: Sheet
@@ -12,8 +12,9 @@ satisfies: [F-SET-4.AC1, F-SET-4.AC3, F-SET-4.AC4, F-SET-4.AC5, F-INIT-2.AC3, F-
 uses: [PAT-3]
 over: SCR-SET-02
 source: [SRC-2#SCR-SET-04]
-hash: d96ec06c4383
+hash: 9626d8a41745
 pins: [definition@0.2.0]
+refs: [SCR-SET-02, UC-SET-12]
 ---
 
 E1: Roles | `roles` of the project's `sdd.json` | a row per role with handle chips; Add chooses from the organization's aliases; a chip's remove button removes the handle

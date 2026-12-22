@@ -3,4 +3,5 @@
 # Install: python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 zensical>=0.1.4,<0.2
 pymdown-extensions>=10,<14
-mockitdown[markdown]==0.4.0
+# mockitdown: pinned to a main commit after 0.5.0 (sidebar counts, toolbar rows, Terminal argument warnings); move to the next PyPI release when it ships
+mockitdown[markdown] @ git+https://github.com/bbogovich/mockitdown@d464900ab3b5da3ad2a8c5c8f1b9734b22a696a0#subdirectory=python

@@ -58,7 +58,7 @@ import "sio/shell"
 @Screen(title: "Quick open and search", id: "DLG-SHELL-01", device: .fit, chrome: "none")
 
 VStack(alignment: .leading, spacing: 8) {
-  HStack { SearchField("Open or search…").id("E1"); Button("All projects", systemImage: "chevron.up.down").id("E2") }
+  HStack { SearchField("Open or search…").id("E1").callout(1, alignment: .topTrailing); Button("All projects", systemImage: "chevron.up.down").id("E2").callout(2, alignment: .top) }
   HStack(alignment: .top, spacing: 0) {
     VStack(alignment: .leading, spacing: 6) {
       Text("ITEMS").font(.caption).foregroundStyle(.secondary)
@@ -70,13 +70,13 @@ VStack(alignment: .leading, spacing: 8) {
       List {
         Row("#41 · Round call times to 5 minutes", subtitle: "CallSheet-macOS · implemented", detail: "Opens in BuildItOut")
       }
-    }.frame(width: 380).id("E3")
+    }.frame(width: 380).id("E3").callout(3, alignment: .topTrailing)
     Divider()
     VStack(alignment: .leading, spacing: 4) {
       IDChip(id: "R-CAL-004")
       Text("Call times are rounded to the nearest five minutes.").font(.caption)
       Pill(text: "applied", tint: "#2f9e44")
-    }.padding(10).frame(width: 240).id("E4")
+    }.padding(10).frame(width: 240).id("E4").callout(4, alignment: .topTrailing)
   }
   Text("↩ open   ⌥↩ new window   ⎋ close").font(.caption).foregroundStyle(.secondary)
 }
@@ -90,7 +90,9 @@ VStack(alignment: .leading, spacing: 8) {
 - state unresolved ID: a well-formed ID that names nothing → "No item with this ID" and the projects searched
 - state partial: a source could not be read → results from the others and a line naming the failed command (DLG-CMN-04)
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
@@ -98,6 +100,8 @@ VStack(alignment: .leading, spacing: 8) {
 | Scope | the projects searched, defaulting to every project of the workspace | a pop-up; the scope in use is always visible in the field row |
 | Results | items, issues, pages, notes, commands, each with ID chip, title, snippet and project | grouped; ↑ and ↓ select; Return opens; ⌥Return opens in a new window; a result owned by another app says "Opens in BuildItOut" |
 | Preview | the selected result's first lines and status | read-only; shown beside the list when there is room |
+
+</div>
 
 **Entry and exit.**
 
@@ -123,10 +127,10 @@ VStack(alignment: .leading, spacing: 8) {
     Row("✓ Product Owner", subtitle: "Define gate, acceptance, go or no-go", detail: "3").selected()
     Row("Reviewer", subtitle: "Review gate", detail: "1")
     Row("Spec Maintainer", subtitle: "Specify", detail: "0")
-  }.id("E1")
+  }.id("E1").callout(1, alignment: .topTrailing)
   Divider()
-  Row("All my roles", subtitle: "4 decisions, each marked with its role").id("E2")
-  Text("Changing the role changes the Inbox, the default view and the decision controls. Your decisions are recorded in this role.").font(.caption).foregroundStyle(.secondary).id("E3")
+  Row("All my roles", subtitle: "4 decisions, each marked with its role").id("E2").callout(2, alignment: .topTrailing)
+  Text("Changing the role changes the Inbox, the default view and the decision controls. Your decisions are recorded in this role.").font(.caption).foregroundStyle(.secondary).id("E3").callout(3, alignment: .topTrailing)
 }
 .padding(12).frame(width: 380)
 ```
@@ -136,13 +140,17 @@ VStack(alignment: .leading, spacing: 8) {
 - state one role: the person holds one role → there is no menu; the toolbar shows the role as text
 - state unreadable: roles cannot be read → the last known roles and a line naming the failed command (DLG-CMN-04)
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
 | Roles | the roles the person holds in this project (from the project's roles), each with the number of decisions waiting on it | a checked list; choosing one makes it the acting role of this window |
 | All my roles | an entry that lists decisions of every held role in the Inbox, each row naming its role | the acting role stays the last chosen one for decisions it did not own |
 | Role note | one line saying what the role owns (for example the Define gate and acceptance) and what the window will change | read-only |
+
+</div>
 
 **Entry and exit.**
 
@@ -167,16 +175,16 @@ VStack(alignment: .leading, spacing: 8) {
   List {
     Row("✓ CallSheet", subtitle: "~/Projects/CallSheet", detail: "5").selected()
     Row("Side projects", subtitle: "~/Projects/Side", detail: "2")
-  }.id("E1")
+  }.id("E1").callout(1, alignment: .topTrailing)
   Text("PROJECTS IN CALLSHEET").font(.caption).foregroundStyle(.secondary)
   List {
     Row("CallSheet-Definition", subtitle: "definition 0.4.0", detail: "1")
     Row("CallSheet-Spec", subtitle: "specification 1.2.0")
     Row("CallSheet-macOS", subtitle: "implementation · pin 1.2.0", detail: "Open in BuildItOut")
     Row("ShotList-Prototype", subtitle: "prototype", detail: "Open in VibeItOut")
-  }.id("E2")
+  }.id("E2").callout(2, alignment: .topTrailing)
   Divider()
-  VStack(alignment: .leading, spacing: 4) { Text("Open in New Window"); Text("Add Projects…"); Text("Manage Workspaces…") }.id("E3")
+  VStack(alignment: .leading, spacing: 4) { Text("Open in New Window"); Text("Add Projects…"); Text("Manage Workspaces…") }.id("E3").callout(3, alignment: .topTrailing)
 }
 .padding(12).frame(width: 420)
 ```
@@ -186,13 +194,17 @@ VStack(alignment: .leading, spacing: 8) {
 - state one workspace: only one exists → the list shows it as plain text with the actions below
 - state missing project: a project's folder is gone → the row shows "Not found" and Fix setup (DLG-CMN-04)
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
 | Workspaces | every workspace on this machine, the current one checked, each with the number of decisions waiting | choosing one switches this window to it at the place last held there (UXR-SHELL-002) |
 | Projects | the projects of the current workspace by kind: definition, design, specification, implementation, prototype | choosing one sets the window's project context; projects this app does not work on are dimmed with "Open in <App>" |
 | Window actions | Open in New Window, Add Projects…, Manage Workspaces… | Open in New Window opens another window on the choice (UC-SHELL-01); the other two open the setup window (SCR-SET-01) |
+
+</div>
 
 **Entry and exit.**
 
@@ -214,14 +226,14 @@ import "sio/shell"
 
 VStack(alignment: .leading, spacing: 10) {
   Text("End sitting · CallSheet").font(.title3)
-  Text("Last note, ben, Tuesday: F-12 waits on the rounding decision; #41 passing; ask ana about time zones.").font(.caption).foregroundStyle(.secondary).id("E1")
+  Text("Last note, ben, Tuesday: F-12 waits on the rounding decision; #41 passing; ask ana about time zones.").font(.caption).foregroundStyle(.secondary).id("E1").callout(1, alignment: .topTrailing)
   Form {
-    TextEditor(text: "F-12 approved. #41 implemented, review report generated.").frame(height: 50).id("E2")
-    TextEditor(text: "Approve #41 review. Answer #57 (time zone). Start F-14 design.").frame(height: 50).id("E3")
-    TextEditor(text: "Does F-14 need paper output? Ask the production office.").frame(height: 50).id("E4")
+    TextEditor(text: "F-12 approved. #41 implemented, review report generated.").frame(height: 50).id("E2").callout(2, alignment: .topTrailing)
+    TextEditor(text: "Approve #41 review. Answer #57 (time zone). Start F-14 design.").frame(height: 50).id("E3").callout(3, alignment: .topTrailing)
+    TextEditor(text: "Does F-14 need paper output? Ask the production office.").frame(height: 50).id("E4").callout(4, alignment: .topTrailing)
   }
-  Text("Still running after you leave: Implementer · #43").font(.caption).id("E5")
-  HStack { Button("Draft with agent", systemImage: "sparkles").id("E6"); Spacer(); Button("Cancel"); Button("Save").buttonStyle(.borderedProminent).id("E7") }
+  Text("Still running after you leave: Implementer · #43").font(.caption).id("E5").callout(5, alignment: .topTrailing)
+  HStack { Button("Draft with agent", systemImage: "sparkles").id("E6").callout(6, alignment: .top); Spacer(); Button("Cancel"); Button("Save").buttonStyle(.borderedProminent).id("E7").callout(7, alignment: .top) }
 }
 .padding(16).frame(width: 560)
 ```
@@ -233,7 +245,9 @@ VStack(alignment: .leading, spacing: 10) {
 - state drafting: the agent is working → fields locked, "Drafting…" with Stop
 - state draft failed: the session failed → the person's text is kept and a line names the failed command (DLG-CMN-04)
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
@@ -244,6 +258,8 @@ VStack(alignment: .leading, spacing: 10) {
 | Agents still running | the sessions that will go on after the sitting | read-only list; shown only when sessions exist |
 | Draft with agent | a short agent session that reads the day's activity and writes a proposal into the three fields | the proposal is shown for editing and is kept only after Save (UXD-7) |
 | Save | the primary action when ending a sitting; Continue when starting | records the note; closes the sheet |
+
+</div>
 
 **Entry and exit.**
 
@@ -266,14 +282,14 @@ import "sio/shell"
 VStack(alignment: .leading, spacing: 10) {
   Text("New issue").font(.title3)
   Form {
-    Picker("Project", selection: "CallSheet-Spec") { Text("CallSheet-Spec"); Text("CallSheet-macOS") }.id("E1")
-    Picker("Type", selection: "Question") { Text("Question"); Text("Defect"); Text("Need") }.id("E2")
-    TextField("Title", text: "R-CAL-004 does not say what happens at midnight").id("E3")
+    Picker("Project", selection: "CallSheet-Spec") { Text("CallSheet-Spec"); Text("CallSheet-macOS") }.id("E1").callout(1, alignment: .topTrailing)
+    Picker("Type", selection: "Question") { Text("Question"); Text("Defect"); Text("Need") }.id("E2").callout(2, alignment: .topTrailing)
+    TextField("Title", text: "R-CAL-004 does not say what happens at midnight").id("E3").callout(3, alignment: .topTrailing)
     TextEditor(text: "Does a call time after 23:55 round to 00:00 of the next day?")
   }
-  HStack(alignment: .top, spacing: 6) { Icon("doc.text"); Text("\"Call times are rounded to the nearest five minutes.\"  CallSheet-Spec · R-CAL-004").font(.caption) }.id("E4")
-  HStack { Text("Intake: an unclear passage belongs to CallSheet-Spec").font(.caption); Spacer(); Button("Check where it belongs") }.id("E5")
-  HStack { Spacer(); Button("Cancel"); Button("File").buttonStyle(.borderedProminent).id("E6") }
+  HStack(alignment: .top, spacing: 6) { Icon("doc.text"); Text("\"Call times are rounded to the nearest five minutes.\"  CallSheet-Spec · R-CAL-004").font(.caption) }.id("E4").callout(4, alignment: .topTrailing)
+  HStack { Text("Intake: an unclear passage belongs to CallSheet-Spec").font(.caption); Spacer(); Button("Check where it belongs") }.id("E5").callout(5, alignment: .topTrailing)
+  HStack { Spacer(); Button("Cancel"); Button("File").buttonStyle(.borderedProminent).id("E6").callout(6, alignment: .top) }
 }
 .padding(16).frame(width: 560)
 ```
@@ -284,7 +300,9 @@ VStack(alignment: .leading, spacing: 10) {
 - state redirected: intake proposes another project → the sheet shows both and the reason
 - state failed: filing failed → the draft stays and a line names the failed command (DLG-CMN-04)
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
@@ -294,6 +312,8 @@ VStack(alignment: .leading, spacing: 10) {
 | Quotation | the selected text or annotation the issue starts from, with its source reference | read-only; shown only when the issue began from a selection (PAT-6) |
 | Where it belongs | intake's proposal: a need goes to Define, a defect to Implement, an unclear passage to the repository that owns it | Check where it belongs runs intake; the person may keep or change the proposal |
 | File | the primary action | files the issue and shows its ID chip with Withdraw for ten minutes; disabled until title and project are set |
+
+</div>
 
 **Entry and exit.**
 
@@ -311,7 +331,7 @@ VStack(alignment: .leading, spacing: 10) {
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Main window — SpecItOut", id: "SCR-SHELL-01", device: .desktop, chrome: "none")
+@Screen(title: "Main window — SpecItOut", id: "SCR-SHELL-01", device: .desktop, chrome: "macos")
 
 struct AnatomyWindow: View {
   @ViewBuilder var content: some View
@@ -319,25 +339,25 @@ struct AnatomyWindow: View {
   @ViewBuilder var terminal: some View
   var body: some View {
     NavigationSplitView {
-      WorkspaceSidebar(selection: "Inbox", inbox: 3).id("E1")
+      WorkspaceSidebar(selection: "Inbox", inbox: 3).id("E1").callout(1, alignment: .topTrailing)
     } detail: {
       VStack(alignment: .leading, spacing: 0) {
         Toolbar {
           Text("SpecItOut").font(.headline)
-          Button("CallSheet ▸ CallSheet-Definition", systemImage: "folder").id("E2")
+          Button("CallSheet ▸ CallSheet-Definition", systemImage: "folder").id("E2").callout(2, alignment: .top)
           Spacer()
-          Picker("View", selection: "Define") { ForEach(["Define", "Specify", "Release", "Trace"]) { v in Text(v) } }.pickerStyle(.segmented).id("E3")
+          Picker("View", selection: "Define") { ForEach(["Define", "Specify", "Release", "Trace"]) { v in Text(v) } }.pickerStyle(.segmented).id("E3").callout(3, alignment: .topTrailing)
           Spacer()
-          Button("Acting as Product Owner", systemImage: "person.crop.circle").id("E4")
-          ControlGroup { Button("Search", systemImage: "magnifyingglass"); Button("Inspector", systemImage: "panel.left") }.id("E5")
+          Button("Acting as Product Owner", systemImage: "person.crop.circle").id("E4").callout(4, alignment: .top)
+          ControlGroup { Button("Search", systemImage: "magnifyingglass"); Button("Inspector", systemImage: "panel.left") }.id("E5").callout(5, alignment: .topTrailing)
         }
         HStack(alignment: .top, spacing: 0) {
-          VStack(alignment: .leading, spacing: 0) { content }.frame(maxWidth: .infinity, maxHeight: .infinity).id("E6")
-          inspector.id("E7")
+          VStack(alignment: .leading, spacing: 0) { content }.frame(maxWidth: .infinity, maxHeight: .infinity).id("E6").callout(6, alignment: .topTrailing)
+          inspector.id("E7").callout(7, alignment: .topTrailing)
         }
         .frame(maxHeight: .infinity)
         Divider()
-        VStack(alignment: .leading, spacing: 0) { terminal }.frame(height: 170).id("E8")
+        VStack(alignment: .leading, spacing: 0) { terminal }.frame(height: 170).id("E8").callout(8, alignment: .topTrailing)
       }
     }
     .frame(width: 1280, height: 800)
@@ -379,7 +399,9 @@ AnatomyWindow() content: {
 - state refresh failed: a project could not be read → a banner under the toolbar names the failed command with Retry and Show log (DLG-CMN-04); the rest of the window stays usable
 - state read-only app view: the item belongs to an app that is not installed → the content shows the item read-only with the terminal command that does the work (UC-NAV-11)
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
@@ -391,6 +413,8 @@ AnatomyWindow() content: {
 | Content | the selected view of this app, with a breadcrumb and at most one primary action (UXR-GEN-009) | the Inbox is the home view; each view is designed by its area |
 | Inspector | the selected item's status, trace and decisions (SCR-SHELL-04) | read-only; overlays the content between 960 and 1279 points |
 | Agent dock | one tab per agent session of the workspace (SCR-SESS-01) | hidden until a session exists; ⌃` shows or hides; resizable |
+
+</div>
 
 **Entry and exit.**
 
@@ -412,44 +436,51 @@ import SwiftUI
 import "sio/shell"
 @Screen(title: "Sidebar", id: "SCR-SHELL-02", device: .fit, chrome: "none")
 
-HStack(alignment: .top, spacing: 24) {
-VStack(alignment: .leading, spacing: 10) {
-  Label("Inbox", systemImage: "tray").badge(3).id("E1")
-  Label("Activity", systemImage: "bell").badge(4).id("E2")
-  VStack(alignment: .leading, spacing: 4) {
-    Text("PRODUCTS").font(.caption).foregroundStyle(.secondary)
-    Label("CallSheet", systemImage: "shippingbox")
-    Label("  Definition 0.4.0", systemImage: "doc.text").badge(1)
-    Label("  Design 0.3.1", systemImage: "square.on.square")
-    Label("  Specification 1.2.0", systemImage: "list.bullet.rectangle")
-    Label("  CallSheet-macOS · pin 1.2.0", systemImage: "hammer").badge(2)
-  }.id("E3")
-  VStack(alignment: .leading, spacing: 4) {
-    Text("PROTOTYPES").font(.caption).foregroundStyle(.secondary)
-    Label("ShotList-Prototype", systemImage: "bolt.horizontal").badge(1)
-    Label("RunOfShow-Prototype", systemImage: "bolt.horizontal")
-  }.id("E4")
-  VStack(alignment: .leading, spacing: 4) {
-    Text("AGENTS").font(.caption).foregroundStyle(.secondary)
-    SessionRow(name: "Implementer · working", task: "#41", state: "working")
-    SessionRow(name: "Run · waiting for you", task: "needs answer", state: "waiting")
-    SessionRow(name: "Reviewer · idle", task: "", state: "idle")
-  }.id("E5")
-  VStack(alignment: .leading, spacing: 4) {
-    Text("LIBRARY").font(.caption).foregroundStyle(.secondary)
-    Label("Docs", systemImage: "book")
-    Label("Vault", systemImage: "lightbulb")
-    Label("Reports", systemImage: "chart.bar")
-  }.id("E6")
+HStack(alignment: .top, spacing: 32) {
+  List(selection: "Inbox") {
+    Section("Workspace") {
+      Label("Inbox", systemImage: "tray").badge(3).id("E1").callout(1)
+      Label("Activity", systemImage: "bell").badge(4).id("E2").callout(2)
+    }
+    Section("Products") {
+      Label("CallSheet", systemImage: "shippingbox").id("E3").callout(3)
+      Label("  Definition 0.4.0", systemImage: "doc.text").badge(1)
+      Label("  Design 0.3.1", systemImage: "square.on.square")
+      Label("  Specification 1.2.0", systemImage: "list.bullet.rectangle")
+      Label("  CallSheet-macOS · pin 1.2.0", systemImage: "hammer").badge(2)
+    }
+    Section("Prototypes") {
+      Label("ShotList-Prototype", systemImage: "bolt.horizontal").badge(1).id("E4").callout(4)
+      Label("RunOfShow-Prototype", systemImage: "bolt.horizontal")
+    }
+    Section("Agents") {
+      SessionRow(name: "Implementer · working", task: "#41", state: "working").id("E5").callout(5)
+      SessionRow(name: "Run · waiting for you", task: "needs answer", state: "waiting")
+      SessionRow(name: "Reviewer · idle", task: "", state: "idle")
+    }
+    Section("Library") {
+      Label("Docs", systemImage: "book").id("E6").callout(6)
+      Label("Vault", systemImage: "lightbulb")
+      Label("Reports", systemImage: "chart.bar")
+    }
+  }
+  .listStyle(.sidebar)
+  .frame(width: 280)
+  VStack(alignment: .leading, spacing: 8) {
+    Text("In BuildItOut the same sidebar dims what the app does not work on").font(.caption).foregroundStyle(.secondary)
+    List {
+      Section("Products") {
+        Label("CallSheet-macOS", systemImage: "hammer").badge(2)
+      }
+      Section("Prototypes") {
+        Label("ShotList-Prototype · Open in VibeItOut", systemImage: "bolt.horizontal").foregroundStyle(.secondary)
+      }
+    }
+    .listStyle(.sidebar)
+  }
+  .frame(width: 300)
 }
-.padding(12).frame(width: 260)
-VStack(alignment: .leading, spacing: 10) {
-  Text("In BuildItOut the same sidebar dims what the app does not work on").font(.caption).foregroundStyle(.secondary)
-  Label("CallSheet-macOS", systemImage: "hammer").badge(2)
-  Label("ShotList-Prototype · Open in VibeItOut", systemImage: "bolt.horizontal").foregroundStyle(.secondary)
-}
-.padding(12).frame(width: 300)
-}
+.padding(12)
 ```
 
 **States.**
@@ -458,7 +489,9 @@ VStack(alignment: .leading, spacing: 10) {
 - state not applicable: this app does not work on a project's kind (BuildItOut and a prototype, VibeItOut and a product) → the row is shown dimmed and its context menu offers Open in <App> (UC-NAV-11)
 - state collapsed: window narrower than 960 points → the sidebar is hidden and opens as a popover from the toolbar
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
@@ -468,6 +501,8 @@ VStack(alignment: .leading, spacing: 10) {
 | Prototypes | each VibeItOut project of the workspace | rows with a badge for questions waiting; selecting sets the context; a prototype is never shown under a product |
 | Agents | every running agent session of the workspace: state dot, name and task | click attaches the session in the dock (SCR-SESS-01); a session waiting for a person flashes amber and counts in the Inbox; double-click opens SCR-SESS-02 |
 | Library | Docs, Vault, Reports | selecting opens the documentation viewer (SCR-DOC-01), the vault and the reports; apps that do not own one show it read-only or open the owning app (UC-NAV-11) |
+
+</div>
 
 **Entry and exit.**
 
@@ -487,11 +522,15 @@ VStack(alignment: .leading, spacing: 10) {
 
 - state empty: the project has no items yet → "No items" and the command that creates the first
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
 | Item tree | the features, requirements, screens and pages of the selected project, grouped by page | selecting an item opens it in the content; chips as in PAT-4 |
+
+</div>
 
 **Entry and exit.**
 
@@ -512,27 +551,27 @@ import "sio/shell"
 
 VStack(alignment: .leading, spacing: 10) {
   HStack { IDChip(id: "F-12"); Text("Call times per department").font(.headline) }
-  HStack(spacing: 6) { Pill(text: "ready", tint: "#f08c00"); Pill(text: "1 suspect", tint: "#e8590c") }.id("E1")
+  HStack(spacing: 6) { Pill(text: "ready", tint: "#f08c00"); Pill(text: "1 suspect", tint: "#e8590c") }.id("E1").callout(1, alignment: .topTrailing)
   Divider()
   VStack(alignment: .leading, spacing: 4) {
     Text("Trace").font(.subheadline)
     HStack(spacing: 4) { Text("Upstream").font(.caption).foregroundStyle(.secondary); IDChip(id: "SRC-2") }
     HStack(spacing: 4) { Text("Downstream").font(.caption).foregroundStyle(.secondary); IDChip(id: "UC-DEF-05"); IDChip(id: "R-CAL-004"); IDChip(id: "#41") }
     Text("AC3 has no covering test").font(.caption).foregroundStyle("#e8590c")
-  }.id("E2")
+  }.id("E2").callout(2, alignment: .topTrailing)
   Divider()
   VStack(alignment: .leading, spacing: 4) {
     Text("Decisions").font(.subheadline)
     Text("Request changes · ben as Product Owner · 5 days ago").font(.caption)
     Text("Resubmitted by agent definition-author · 4 days ago").font(.caption)
-  }.id("E3")
+  }.id("E3").callout(3, alignment: .topTrailing)
   Divider()
   VStack(alignment: .leading, spacing: 4) {
     Text("Evidence").font(.subheadline)
     Text("Review report · 4 checks passed").font(.caption)
     Button("Diff against 0.4.0  ⌘D", systemImage: "plus.forwardslash.minus")
-  }.id("E4")
-  Button("Decide…  ⌘↩").buttonStyle(.borderedProminent).id("E5")
+  }.id("E4").callout(4, alignment: .topTrailing)
+  Button("Decide…  ⌘↩").buttonStyle(.borderedProminent).id("E5").callout(5, alignment: .top)
 }
 .padding(12).frame(width: 320)
 ```
@@ -544,7 +583,9 @@ VStack(alignment: .leading, spacing: 10) {
 - state stale: the item changed since it was read → a strip "Changed meanwhile · Refresh" (PAT-9)
 - state read failed: a client command failed → a line naming the command with Retry and Show log (DLG-CMN-04)
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
@@ -553,6 +594,8 @@ VStack(alignment: .leading, spacing: 10) {
 | Decisions | every decision taken on the item: what was decided, by whom (alias), in which role, when; a reversal is a new row | read-only; a row opens the comment it carries |
 | Evidence | the report, checks and diff the next decision rests on, with the base the diff is against | ⌘D opens the diff; the diff opens in an external tool on request (UXR-GEN-016) |
 | Primary action | the one action this item offers the acting role: Decide…, or Open in <App> when another app owns the work | ⌘↩ for Decide…; hidden when the role has none (UXR-GEN-013) |
+
+</div>
 
 **Entry and exit.**
 
@@ -571,12 +614,12 @@ VStack(alignment: .leading, spacing: 10) {
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Inbox — SpecItOut", id: "SCR-SHELL-06", device: .desktop, chrome: "none")
+@Screen(title: "Inbox — SpecItOut", id: "SCR-SHELL-06", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "SpecItOut", views: ["Define", "Specify", "Release", "Trace"], view: "Define", role: "Product Owner", selection: "Inbox", context: "CallSheet") content: {
   VStack(alignment: .leading, spacing: 8) {
-    HStack { Text("Waiting on you as Product Owner").font(.title2); Text("3 decisions").font(.callout).foregroundStyle(.secondary); Spacer(); Button("All my roles", systemImage: "chevron.up.down") }.id("E1")
-    Text("Ran while you were away: 3 sessions, 11 checks passed, 2 decisions now wait").font(.caption).padding(6).border(.separator).cornerRadius(6).id("E4")
+    HStack { Text("Waiting on you as Product Owner").font(.title2); Text("3 decisions").font(.callout).foregroundStyle(.secondary); Spacer(); Button("All my roles", systemImage: "chevron.up.down") }.id("E1").callout(1, alignment: .topTrailing)
+    Text("Ran while you were away: 3 sessions, 11 checks passed, 2 decisions now wait").font(.caption).padding(6).border(.separator).cornerRadius(6).id("E4").callout(4, alignment: .topTrailing)
     List {
       Section("CallSheet definition") {
         Row("Approve · F-12 Call times per department", subtitle: "feature · waiting 2 days · chain of 2", detail: "SpecItOut").selected()
@@ -584,9 +627,9 @@ SIOWindow(app: "SpecItOut", views: ["Define", "Specify", "Release", "Trace"], vi
       }
       Section("CallSheet-macOS") {
         Row("Answer · #57 Which time zone for call times?", subtitle: "needs-clarification · waiting 3 h", detail: "BuildItOut")
-      }.id("E3")
+      }.id("E3").callout(3, alignment: .topTrailing)
     }
-    .id("E2")
+    .id("E2").callout(2, alignment: .topTrailing)
     .ref("F-NAV-1.AC1")
   }
   .padding(12)
@@ -596,9 +639,9 @@ SIOWindow(app: "SpecItOut", views: ["Define", "Specify", "Release", "Trace"], vi
     HStack { IDChip(id: "F-12"); Pill(text: "ready", tint: "#f08c00") }
     Text("Definition review: 4 checks passed. Approving makes F-12 defined and raises 2 suspects on designs.").font(.caption)
     Button("Diff against 0.4.0  ⌘D")
-    Button("Decide…  ⌘↩").buttonStyle(.borderedProminent).id("E6")
+    Button("Decide…  ⌘↩").buttonStyle(.borderedProminent).id("E6").callout(6, alignment: .top)
   }
-  .padding(10).frame(width: 300).id("E5")
+  .padding(10).frame(width: 300).id("E5").callout(5, alignment: .topTrailing)
 } terminal: {
   AgentDock(tabs: ["Definition-author · F-14", "Terminal"], lines: ["⏺ Reading feature F-14", "  ✓ 3 requirements drafted"])
 }
@@ -612,7 +655,9 @@ SIOWindow(app: "SpecItOut", views: ["Define", "Specify", "Release", "Trace"], vi
 - state changed meanwhile: a listed item changed → the row is marked "Changed"; the sheet will ask for a fresh review (PAT-9)
 - state agents: an agent waits on a person → the row shows the question's first line and the button Answer… (SCR-SESS-01)
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
@@ -622,6 +667,8 @@ SIOWindow(app: "SpecItOut", views: ["Define", "Specify", "Release", "Trace"], vi
 | Digest | after an unattended run: what ran, which checks passed, what waits (V2) | a collapsible strip above the list; absent when nothing ran unattended |
 | Evidence inspector | the selected row's item, its diff or report, checks and what deciding changes (SCR-SHELL-04) | read-only; the primary action is Decide… or Open in <App> |
 | Primary action | Decide… for a decision this app owns | ⌘↩ opens the gate sheet (DLG-GATE-01); the row leaves the list when the decision is recorded |
+
+</div>
 
 **Entry and exit.**
 

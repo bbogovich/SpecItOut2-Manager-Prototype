@@ -593,13 +593,13 @@ import SwiftUI
 VStack(alignment: .leading, spacing: 12) {
   Text("New workspace").font(.title3)
   Form {
-    TextField("Name", text: "CallSheet").id("E1")
+    TextField("Name", text: "CallSheet").id("E1").callout(1, alignment: .topTrailing)
     LabeledContent("Projects folder") {
       HStack { Text("~/Projects/CallSheet").font(.callout); Spacer(); Button("Choose…") }
-    }.id("E2")
+    }.id("E2").callout(2, alignment: .topTrailing)
   }
-  Text("4 projects found below this folder. They are listed for you to choose next.").font(.caption).foregroundStyle(.secondary).id("E3")
-  HStack { Spacer(); Button("Cancel"); Button("Create").buttonStyle(.borderedProminent).id("E4") }
+  Text("4 projects found below this folder. They are listed for you to choose next.").font(.caption).foregroundStyle(.secondary).id("E3").callout(3, alignment: .topTrailing)
+  HStack { Spacer(); Button("Cancel"); Button("Create").buttonStyle(.borderedProminent).id("E4").callout(4, alignment: .top) }
 }
 .padding(16)
 .frame(width: 520)
@@ -609,7 +609,9 @@ VStack(alignment: .leading, spacing: 12) {
 
 - state name taken: the name exists → Create is disabled and the field says so
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
@@ -617,6 +619,8 @@ VStack(alignment: .leading, spacing: 12) {
 | Projects folder | a folder chosen with the system panel | optional |
 | Found count | a scan of the chosen folder for `.specitout/sdd.json` | informational; the list itself is chosen next (DLG-SET-02) |
 | Create | name and folder | creates the workspace and, if a folder was chosen, opens Add projects |
+
+</div>
 
 **Entry and exit.**
 
@@ -657,7 +661,7 @@ struct FoundRow: View {
 
 VStack(alignment: .leading, spacing: 10) {
   Text("Add projects").font(.title3)
-  HStack { Text("~/Projects").font(.callout); Spacer(); Button("Choose another folder…"); Button("Rescan", systemImage: "arrow.clockwise") }.id("E1")
+  HStack { Text("~/Projects").font(.callout); Spacer(); Button("Choose another folder…"); Button("Rescan", systemImage: "arrow.clockwise") }.id("E1").callout(1, alignment: .topTrailing)
   Text("Found 5 repositories with .specitout/sdd.json").font(.caption).foregroundStyle(.secondary)
   List {
     FoundRow(name: "CallSheet-Definition", kind: "definition", plugin: "specitout ok")
@@ -666,14 +670,13 @@ VStack(alignment: .leading, spacing: 10) {
     FoundRow(name: "ShotList-Prototype", kind: "prototype", plugin: "vibeitout ok")
     FoundRow(name: "RunOfShow-Prototype", kind: "prototype", plugin: "wrong plugin", tint: "#e03131", pin: "enables specitout")
   }
-  .frame(height: 210)
-  .id("E2")
+  .id("E2").callout(2, alignment: .topTrailing)
   .ref("F-SET-2.AC2")
   HStack {
     Text("1 project needs its plugin fixed.").font(.caption).foregroundStyle("#e03131")
-    Button("Fix…").id("E3")
+    Button("Fix…").id("E3").callout(3, alignment: .top)
     Spacer()
-    Button("Cancel"); Button("Add 5 projects").buttonStyle(.borderedProminent).id("E4")
+    Button("Cancel"); Button("Add 5 projects").buttonStyle(.borderedProminent).id("E4").callout(4, alignment: .top)
   }
 }
 .padding(16)
@@ -685,7 +688,9 @@ VStack(alignment: .leading, spacing: 10) {
 - state empty: nothing found → 'No SpecItOut projects below this folder' with Choose another folder… and Initialize…
 - state scanning: the scan runs → rows appear as found
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
@@ -693,6 +698,8 @@ VStack(alignment: .leading, spacing: 10) {
 | Scan result | every repository with `.specitout/sdd.json` | a table: tick box, name, kind, plugin state, pin; unreadable manifests are listed with the reason and cannot be ticked; repositories already in the workspace are ticked and disabled |
 | Fix… | the selected rows that carry a plugin flag | opens Enable plugin for project (DLG-SET-03) |
 | Add | the ticked rows | adds them to the workspace and closes the sheet |
+
+</div>
 
 **Entry and exit.**
 
@@ -716,12 +723,12 @@ VStack(alignment: .leading, spacing: 10) {
     Text("This project is a prototype (kind: prototype), so it must use vibeitout@specitout-plugins and not specitout@specitout-plugins.").font(.callout)
     Text("Today it enables: specitout@specitout-plugins.").font(.caption).foregroundStyle(.secondary)
   }
-  .id("E1")
+  .id("E1").callout(1, alignment: .topTrailing)
   Text("Change to .claude/settings.json").font(.headline)
-  CodeBlock("  \"enabledPlugins\": {\n-   \"specitout@specitout-plugins\": true\n+   \"vibeitout@specitout-plugins\": true\n  }").id("E2").ref("F-SET-2.AC5")
-  Text("Takes effect in a new agent session. Sessions already running keep their plugin.").font(.caption).foregroundStyle(.secondary).id("E3")
-  Checkbox("I agree to this change", isOn: true).id("E4")
-  HStack { Spacer(); Button("Cancel"); Button("Apply").buttonStyle(.borderedProminent).id("E5") }
+  CodeBlock("  \"enabledPlugins\": {\n-   \"specitout@specitout-plugins\": true\n+   \"vibeitout@specitout-plugins\": true\n  }").id("E2").callout(2, alignment: .topTrailing).ref("F-SET-2.AC5")
+  Text("Takes effect in a new agent session. Sessions already running keep their plugin.").font(.caption).foregroundStyle(.secondary).id("E3").callout(3, alignment: .topTrailing)
+  Checkbox("I agree to this change", isOn: true).id("E4").callout(4, alignment: .topTrailing)
+  HStack { Spacer(); Button("Cancel"); Button("Apply").buttonStyle(.borderedProminent).id("E5").callout(5, alignment: .top) }
 }
 .padding(16)
 .frame(width: 560)
@@ -732,7 +739,9 @@ VStack(alignment: .leading, spacing: 10) {
 - state mixed kind: `kind` mixes prototype with another kind → no change is offered; the sheet explains why
 - state write failed: the file cannot be written → the error with Show file (DLG-CMN-04)
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
@@ -741,6 +750,8 @@ VStack(alignment: .leading, spacing: 10) {
 | Effect note | the project's running sessions | says the change takes effect in a new session; running sessions are listed |
 | Agreement | a tick box | Apply stays disabled until it is ticked |
 | Apply | the diff | writes the file(s); declining leaves them untouched |
+
+</div>
 
 **Entry and exit.**
 
@@ -757,7 +768,7 @@ VStack(alignment: .leading, spacing: 10) {
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Welcome and setup checklist", id: "SCR-SET-01", device: .fit, chrome: "none")
+@Screen(title: "Welcome and setup checklist", id: "SCR-SET-01", device: .fit, chrome: "macos")
 
 struct PrereqRow: View {
   var name: String
@@ -798,8 +809,7 @@ VStack(alignment: .leading, spacing: 12) {
     PrereqRow(name: "Vault", detail: "~/.claude/specitout.json names no vault", state: "not set", tint: "#f08c00", fix: "Fix…")
     PrereqRow(name: "Plugin scope", detail: "No plugin is enabled at user level", state: "ok")
   }
-  .frame(height: 300)
-  .id("E1")
+  .id("E1").callout(1, alignment: .topTrailing)
   .ref("F-SET-1.AC1")
   VStack(alignment: .leading, spacing: 4) {
     Text("Fix SIO-Vault plugin").font(.headline)
@@ -807,13 +817,13 @@ VStack(alignment: .leading, spacing: 12) {
     HStack { Text("Runs on this Mac, in ~/.specitout. Nothing runs until you click Run.").font(.caption).foregroundStyle(.secondary); Spacer(); Button("Cancel"); Button("Run").buttonStyle(.borderedProminent) }
   }
   .padding(8).border(.separator).cornerRadius(6)
-  .id("E2")
+  .id("E2").callout(2, alignment: .topTrailing)
   .ref("F-SET-1.AC2")
   HStack {
-    Button("Check again", systemImage: "arrow.clockwise").id("E3")
+    Button("Check again", systemImage: "arrow.clockwise").id("E3").callout(3, alignment: .top)
     Text("5 of 8 ok · vault functions are unavailable until the vault is set").font(.caption).foregroundStyle(.secondary)
     Spacer()
-    Button("Continue").buttonStyle(.borderedProminent).id("E4")
+    Button("Continue").buttonStyle(.borderedProminent).id("E4").callout(4, alignment: .top)
   }
 }
 .padding(16)
@@ -827,7 +837,9 @@ VStack(alignment: .leading, spacing: 12) {
 - state failed: a command failed → the row stays red with the failing command, its output, Retry and Show log (PAT-5, DLG-CMN-04)
 - state all ok: every row is ok → the window says 'The suite is ready' and Continue is the default button
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
@@ -835,6 +847,8 @@ VStack(alignment: .leading, spacing: 12) {
 | Fix panel | the exact command or settings change that fixes the selected row | shows where it runs; Run executes it and streams the output; Cancel closes the panel; nothing runs before Run |
 | Check again | all checks | repeats every check; also runs on its own after each fix |
 | Continue | the workspace step | enabled when no required row is open; names what is unavailable when rows are left open |
+
+</div>
 
 **Entry and exit.**
 
@@ -853,7 +867,7 @@ VStack(alignment: .leading, spacing: 12) {
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Workspace manager", id: "SCR-SET-02", device: .fit, chrome: "none")
+@Screen(title: "Workspace manager", id: "SCR-SET-02", device: .fit, chrome: "macos")
 
 struct ProjRow: View {
   var name: String
@@ -880,9 +894,9 @@ HStack(alignment: .top, spacing: 0) {
       Label("CallSheet", systemImage: "square.stack").badge(5)
       Label("Side projects", systemImage: "square.stack").badge(2)
     }
-    .id("E1")
+    .id("E1").callout(1, alignment: .topTrailing)
     .ref("F-SET-2.AC1")
-    HStack { Button("New workspace…", systemImage: "plus").id("E3"); Spacer(); Button("Close") }
+    HStack { Button("New workspace…", systemImage: "plus").id("E3").callout(3, alignment: .top); Spacer(); Button("Close") }
   }
   .padding(12).frame(width: 240)
   Divider()
@@ -891,7 +905,7 @@ HStack(alignment: .top, spacing: 0) {
       Text("CallSheet").font(.title3)
       Text("~/Projects/CallSheet · opened by SpecItOut, BuildItOut, MockItOut").font(.caption).foregroundStyle(.secondary)
       Spacer()
-      Button("Add projects…", systemImage: "folder.badge.plus").id("E4")
+      Button("Add projects…", systemImage: "folder.badge.plus").id("E4").callout(4, alignment: .top)
       Button("Initialize…", systemImage: "wand.and.stars")
     }
     List {
@@ -901,13 +915,13 @@ HStack(alignment: .top, spacing: 0) {
       ProjRow(name: "ShotList-Prototype", kind: "prototype", tint: "#7048e8", plugin: "vibeitout ✓")
       ProjRow(name: "RunOfShow-Prototype", kind: "prototype", tint: "#7048e8", plugin: "specitout ✗", flag: "Fix plugin…")
     }
-    .id("E2")
+    .id("E2").callout(2, alignment: .topTrailing)
     .ref("F-SET-2.AC4")
     HStack {
       Text("CallSheet-macOS · pin: CallSheet-Spec 1.2.0 · forge: github ana-films/CallSheet-macOS").font(.caption).foregroundStyle(.secondary)
       Spacer()
       Button("Project settings…")
-      Button("Remove from workspace").id("E5")
+      Button("Remove from workspace").id("E5").callout(5, alignment: .top)
     }
   }
   .padding(12).frame(width: 640)
@@ -921,7 +935,9 @@ HStack(alignment: .top, spacing: 0) {
 - state flagged: a project has a plugin flag → its row shows the flag and the sidebar shows a badge on the project
 - state missing folder: a project's folder no longer exists → the row is dimmed with 'Folder not found' and Locate… and Remove
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
@@ -930,6 +946,8 @@ HStack(alignment: .top, spacing: 0) {
 | New workspace | the name and folder | opens the New workspace sheet (DLG-SET-01) |
 | Add projects and Initialize | a folder, or the wizard | Add projects opens DLG-SET-02; Initialize opens the wizard (SCR-INIT-01) |
 | Remove from workspace | the selected project | asks for confirmation (DLG-CMN-03); the repository is not touched |
+
+</div>
 
 **Entry and exit.**
 
@@ -947,36 +965,36 @@ HStack(alignment: .top, spacing: 0) {
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Settings — Agents and models", id: "SCR-SET-03", device: .fit, chrome: "none")
+@Screen(title: "Settings — Agents and models", id: "SCR-SET-03", device: .fit, chrome: "macos")
 
 VStack(alignment: .leading, spacing: 12) {
   Picker("Tab", selection: "Agents and models") {
     Text("General"); Text("Accounts and forges"); Text("Agents and models"); Text("Notifications"); Text("Terminal"); Text("Pricing")
-  }.pickerStyle(.segmented).id("E1")
+  }.pickerStyle(.segmented).id("E1").callout(1, alignment: .topTrailing)
   Text("Agent hosts").font(.headline)
   List {
     HStack { Text("Claude Code 2.4").frame(width: 180, alignment: .leading); Text("claude").font(.caption).monospaced().frame(width: 120, alignment: .leading); Pill(text: "default", tint: "#2f9e44"); Spacer(); Text("3 projects").font(.caption).foregroundStyle(.secondary) }
     HStack { Text("Qwen Code 0.9").frame(width: 180, alignment: .leading); Text("qwen").font(.caption).monospaced().frame(width: 120, alignment: .leading); Spacer(); Text("0 projects").font(.caption).foregroundStyle(.secondary) }
     HStack { Text("OpenCode").frame(width: 180, alignment: .leading); Text("not found").font(.caption).foregroundStyle("#e03131"); Spacer(); Button("How to install") }
   }
-  .frame(height: 90).id("E2")
+  .id("E2").callout(2, alignment: .topTrailing)
   Text("Project host and start folder").font(.headline)
   Form {
-    LabeledContent("CallSheet-macOS") { HStack { Picker("Host", selection: "Claude Code") { Text("Claude Code") }; Text("starts in ~/Projects/CallSheet/CallSheet-macOS").font(.caption).foregroundStyle(.secondary); Pill(text: "trusted", tint: "#2f9e44") } }
-    LabeledContent("ShotList-Prototype") { HStack { Picker("Host", selection: "Claude Code") { Text("Claude Code") }; Text("starts in ~/Projects/ShotList-Prototype").font(.caption).foregroundStyle(.secondary); Pill(text: "waiting for you", tint: "#f08c00") } }
+    LabeledContent("CallSheet-macOS") { HStack { Picker("Host", selection: "Claude Code") { Text("Claude Code") }.labelsHidden(); Text("starts in ~/Projects/CallSheet/CallSheet-macOS").font(.caption).foregroundStyle(.secondary); Pill(text: "trusted", tint: "#2f9e44") } }
+    LabeledContent("ShotList-Prototype") { HStack { Picker("Host", selection: "Claude Code") { Text("Claude Code") }.labelsHidden(); Text("starts in ~/Projects/ShotList-Prototype").font(.caption).foregroundStyle(.secondary); Pill(text: "waiting for you", tint: "#f08c00") } }
   }
-  .id("E3").ref("F-SET-5.AC2")
+  .id("E3").callout(3, alignment: .topTrailing).ref("F-SET-5.AC2")
   Text("Models and delegation").font(.headline)
   List {
-    HStack { Text("implementer").frame(width: 160, alignment: .leading); Picker("Model", selection: "sonnet") { Text("sonnet") }; Spacer(); Toggle("Delegated", isOn: false) }
-    HStack { Text("issue-reviewer").frame(width: 160, alignment: .leading); Picker("Model", selection: "opus") { Text("opus") }; Spacer(); Toggle("Delegated", isOn: true) }
-    HStack { Text("vault-scribe").frame(width: 160, alignment: .leading); Picker("Model", selection: "haiku") { Text("haiku") }; Spacer(); Toggle("Delegated", isOn: true) }
+    HStack { Text("implementer").frame(width: 160, alignment: .leading); Picker("Model", selection: "sonnet") { Text("sonnet") }.labelsHidden(); Spacer(); Toggle("Delegated", isOn: false) }
+    HStack { Text("issue-reviewer").frame(width: 160, alignment: .leading); Picker("Model", selection: "opus") { Text("opus") }.labelsHidden(); Spacer(); Toggle("Delegated", isOn: true) }
+    HStack { Text("vault-scribe").frame(width: 160, alignment: .leading); Picker("Model", selection: "haiku") { Text("haiku") }.labelsHidden(); Spacer(); Toggle("Delegated", isOn: true) }
   }
-  .frame(height: 120).id("E4").ref("F-SET-5.AC3")
-  HStack { Text("Sessions never start in your home folder.").font(.caption).foregroundStyle(.secondary); Spacer(); Button("Revert"); Button("Apply").buttonStyle(.borderedProminent).id("E5") }
+  .id("E4").callout(4, alignment: .topTrailing).ref("F-SET-5.AC3")
+  HStack { Text("Sessions never start in your home folder.").font(.caption).foregroundStyle(.secondary); Spacer(); Button("Revert"); Button("Apply").buttonStyle(.borderedProminent).id("E5").callout(5, alignment: .top) }
 }
 .padding(16)
-.frame(width: 780)
+.frame(width: 960)
 ```
 
 **States.**
@@ -985,7 +1003,9 @@ VStack(alignment: .leading, spacing: 12) {
 - state trust wait: a project folder is not trusted yet → the project row shows 'waiting for you' and Show terminal
 - state unsaved: a row was changed → Apply is enabled and the tab title shows a dot
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
@@ -994,6 +1014,8 @@ VStack(alignment: .leading, spacing: 12) {
 | Project host and start folder | each project of the workspace | a host picker, the folder in which sessions start (always the project folder or `~/.specitout`, never the home folder) and a trust state; 'waiting for you' means the agent CLI is showing its trust prompt in the terminal and the app sends nothing (UXR-SET-002) |
 | Models and delegation | `sio config show` and `sio-delegate list` | a model picker per agent and a Delegated toggle per function; the model list is what the host offers |
 | Apply | the changed rows | writes the changes through `sio config` and `sio-delegate`; Revert discards them; General, Notifications and Terminal apply at once |
+
+</div>
 
 **Entry and exit.**
 
@@ -1038,19 +1060,19 @@ VStack(alignment: .leading, spacing: 10) {
     RoleRow(role: "Reviewer", handles: ["ben"])
     RoleRow(role: "QA", handles: ["dee"])
   }
-  .frame(height: 150).id("E1").ref("F-SET-4.AC1")
+  .id("E1").callout(1, alignment: .topTrailing).ref("F-SET-4.AC1")
   Text("Handles are aliases. Real names and emails stay in the organization's private data.").font(.caption).foregroundStyle(.secondary)
   Text("Pins").font(.headline)
   List {
     HStack { Text("Specification").frame(width: 140, alignment: .leading); IDChip(id: "CallSheet-Spec"); Text("pinned 1.2.0").font(.caption); Pill(text: "1.3.0 available", tint: "#f08c00"); Spacer(); Button("Move pin…") }
   }
-  .frame(height: 44).id("E2").ref("F-INIT-2.AC3")
-  Text("Moving to 1.3.0 changes 4 items; 6 of this project's items would become suspect.").font(.caption).id("E3").ref("F-INIT-2.AC4")
+  .id("E2").callout(2, alignment: .topTrailing).ref("F-INIT-2.AC3")
+  Text("Moving to 1.3.0 changes 4 items; 6 of this project's items would become suspect.").font(.caption).id("E3").callout(3, alignment: .topTrailing).ref("F-INIT-2.AC4")
   Text("Documentation site").font(.headline)
-  HStack { Picker("Audience", selection: "internal") { Text("internal") }; Text("public is refused: the repository is private").font(.caption).foregroundStyle(.secondary) }.id("E4")
+  HStack { Picker("Audience", selection: "internal") { Text("internal") }; Text("public is refused: the repository is private").font(.caption).foregroundStyle(.secondary) }.id("E4").callout(4, alignment: .topTrailing)
   Text("Change to .specitout/sdd.json").font(.headline)
-  CodeBlock("  \"roles\": {\n    \"developer\": [\"ana\", \"ben\"],\n+   \"qa\": [\"dee\"]\n  }").id("E5").ref("F-SET-4.AC3")
-  HStack { Spacer(); Button("Cancel"); Button("Save and commit").buttonStyle(.borderedProminent).id("E6") }
+  CodeBlock("  \"roles\": {\n    \"developer\": [\"ana\", \"ben\"],\n+   \"qa\": [\"dee\"]\n  }").id("E5").callout(5, alignment: .topTrailing).ref("F-SET-4.AC3")
+  HStack { Spacer(); Button("Cancel"); Button("Save and commit").buttonStyle(.borderedProminent).id("E6").callout(6, alignment: .top) }
 }
 .padding(16)
 .frame(width: 640)
@@ -1062,7 +1084,9 @@ VStack(alignment: .leading, spacing: 10) {
 - state backwards pin: the chosen version is older than the pin → the effect line warns and Move pin asks to confirm
 - state dirty tree: the project has uncommitted changes → Save explains and does not write
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
@@ -1072,6 +1096,8 @@ VStack(alignment: .leading, spacing: 10) {
 | Documentation audience | `docs` audience of the project | public, internal or public-site; public is refused for a private repository with the reason |
 | Change preview | the diff of `sdd.json` | read-only; updates as the controls change; this is what Save writes |
 | Save and commit | the diff | writes `sdd.json` and commits with the acting alias; Cancel discards |
+
+</div>
 
 **Entry and exit.**
 
@@ -1088,11 +1114,15 @@ VStack(alignment: .leading, spacing: 10) {
 
 **States.** _Empty · loading · populated · error · read-only._
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
 | Gate table | each gate with its required or automatic setting and the preset | to be designed in the BuildItOut and SpecItOut round |
+
+</div>
 
 **Entry and exit.**
 
@@ -1108,11 +1138,15 @@ VStack(alignment: .leading, spacing: 10) {
 
 **States.** _Empty · loading · populated · error · read-only._
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
 | People table | alias, global roles, per-project overrides, token references; no real names are shown in repositories | to be designed (UC-SET-13) |
+
+</div>
 
 **Entry and exit.**
 

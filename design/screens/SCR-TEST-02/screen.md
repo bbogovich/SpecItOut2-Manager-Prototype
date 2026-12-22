@@ -2,8 +2,8 @@
 id: SCR-TEST-02
 title: Item run
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 2
 maturity: draft
 area: TEST
 kind: View
@@ -11,8 +11,9 @@ serves: [F-TEST-1, F-TEST-2]
 satisfies: [F-TEST-1.AC1, F-TEST-1.AC2]
 uses: [PAT-2, PAT-4, APP-2]
 source: [SRC-2#SCR-TEST-02]
-hash: 70c228d876fb
+hash: 0e6c65292167
 pins: [definition@0.2.0]
+refs: [DLG-SESS-01, DLG-TEST-01, SCR-TEST-01]
 ---
 
 E1: Item header | the verification item: ID, title, work item, requirement, test case and state | the build under test is shown with its commit

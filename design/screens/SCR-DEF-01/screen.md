@@ -2,8 +2,8 @@
 id: SCR-DEF-01
 title: Feature board
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 2
 maturity: draft
 area: DEF
 kind: View
@@ -11,8 +11,9 @@ serves: [F-DEF-3]
 satisfies: [F-DEF-3.AC1, F-DEF-3.AC2, F-DEF-3.AC3, F-DEF-3.AC4]
 uses: [APP-1, APP-6, ST-1, PAT-4]
 source: [SRC-2#SCR-DEF-01, SRC-2#UXD-19]
-hash: b4f2926d105d
+hash: 0acce36d9e0e
 pins: [definition@0.2.0]
+refs: [DLG-DEF-01, DLG-DEF-02, DLG-DEF-03, F-10, SCR-DEF-02, UXR-DEF-001]
 ---
 
 E1: Toolbar | New feature…, search by ID or title, filters for priority, release and overlay | New feature… opens the New feature sheet (DLG-DEF-01); filters narrow the cards without changing any state

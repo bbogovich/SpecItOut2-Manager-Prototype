@@ -51,7 +51,7 @@ In three steps you find the pushed batch for F-12, read what it holds and start 
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Inbox — SpecItOut", device: .desktop, chrome: "none")
+@Screen(title: "Inbox — SpecItOut", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["Define", "Specify", "Release", "Trace"], view: "Specify", role: "Specification Maintainer", selection: "Inbox", inbox: 2) content: {
   VStack(alignment: .leading, spacing: 8) {
@@ -91,7 +91,7 @@ AgentDock(tabs: ["Terminal"], lines: ["⏺ Waiting for a request"])
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Incoming batches — SpecItOut", device: .desktop, chrome: "none")
+@Screen(title: "Incoming batches — SpecItOut", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["Define", "Specify", "Release", "Trace"], view: "Specify", role: "Specification Maintainer", selection: "  Specification 1.2.0", inbox: 2) content: {
   VStack(alignment: .leading, spacing: 8) {
@@ -116,7 +116,7 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["De
     Text("R-CAL-009 default call time (new)").font(.caption)
     Text("R-CAL-010 night shoot call time (new)").font(.caption)
     Text("R-CAL-011 call time copy (new)").font(.caption)
-    Button("Take into drafting").buttonStyle(.borderedProminent).callout(3)
+    Button("Take into drafting").buttonStyle(.borderedProminent).callout(3, alignment: .top)
   }
   .padding(10).frame(width: 280)
 } terminal: {
@@ -146,13 +146,13 @@ import "sio/shell"
 VStack(alignment: .leading, spacing: 10) {
   Text("Start agent session").font(.title3).bold()
   HStack { Text("Item").frame(width: 110); IDChip(id: "F-12"); Text("Call times per department · 4 requirements").font(.callout) }
-  HStack { Text("Skill").frame(width: 110); Picker("Skill", selection: "sdd-specify") { Text("sdd-specify"); Text("sdd-revise") }; Text("from the item's stage").font(.caption).foregroundStyle(.secondary) }
+  HStack { Text("Skill").frame(width: 110); Picker("Skill", selection: "sdd-specify") { Text("sdd-specify"); Text("sdd-revise") }.labelsHidden(); Text("from the item's stage").font(.caption).foregroundStyle(.secondary) }
   HStack { Text("Project folder").frame(width: 110); Text("~/Projects/CallSheet/CallSheet-Spec").font(.callout).monospaced() }
-  HStack { Text("Permission mode").frame(width: 110); Picker("Mode", selection: "Ask") { Text("Ask"); Text("Accept edits"); Text("Plan") } }
-  HStack { Text("Model").frame(width: 110); Picker("Model", selection: "sonnet") { Text("sonnet"); Text("opus"); Text("haiku") } }
+  HStack { Text("Permission mode").frame(width: 110); Picker("Mode", selection: "Ask") { Text("Ask"); Text("Accept edits"); Text("Plan") }.labelsHidden() }
+  HStack { Text("Model").frame(width: 110); Picker("Model", selection: "sonnet") { Text("sonnet"); Text("opus"); Text("haiku") }.labelsHidden() }
   HStack(spacing: 6) { Text("Trust").frame(width: 110); Icon(name: "checkmark.circle.fill").foregroundStyle("#2f9e44"); Text("Folder trusted by Claude · plugin specitout enabled").font(.callout) }
-  Button("Review prompt…", systemImage: "doc.text").callout(1)
-  HStack { Spacer(); Button("Cancel"); Button("Start").buttonStyle(.borderedProminent).callout(2) }
+  Button("Review prompt…", systemImage: "doc.text").callout(1, alignment: .top)
+  HStack { Spacer(); Button("Cancel"); Button("Start").buttonStyle(.borderedProminent).callout(2, alignment: .top) }
 }
 .padding(16).frame(width: 560)
 ```
@@ -177,7 +177,7 @@ In three steps you answer the agent when it waits for you, read each draft again
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Agent dock — SpecItOut", device: .desktop, chrome: "none")
+@Screen(title: "Agent dock — SpecItOut", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["Define", "Specify", "Release", "Trace"], view: "Specify", role: "Specification Maintainer", selection: "  Specification 1.2.0", inbox: 3) content: {
   VStack(alignment: .leading, spacing: 8) {
@@ -204,7 +204,7 @@ VStack(alignment: .leading, spacing: 4) {
     Text("⌃`").font(.caption).foregroundStyle(.secondary)
   }
   HStack(spacing: 8) { Icon(name: "exclamationmark.triangle.fill").foregroundStyle("#f08c00"); Text("Waiting for you. Claude asks for permission to run a command; answer in the terminal below.").font(.caption) }.padding(4).background("#fff4e0")
-  Terminal(lines: ["⏺ sio change start 62 R-CAL-004 --new R-CAL-009=… --new R-CAL-010=… --new R-CAL-011=…", "  Do you want to run this command?", "  ❯ 1. Yes   2. Yes, and don't ask again   3. No"]).callout(2)
+  TerminalPane(lines: ["⏺ sio change start 62 R-CAL-004 --new R-CAL-009=… --new R-CAL-010=… --new R-CAL-011=…", "  Do you want to run this command?", "  ❯ 1. Yes   2. Yes, and don't ask again   3. No"]).callout(2)
 }
 .padding(6)
 }
@@ -226,7 +226,7 @@ VStack(alignment: .leading, spacing: 4) {
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Change set review — SpecItOut", device: .desktop, chrome: "none")
+@Screen(title: "Change set review — SpecItOut", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["Define", "Specify", "Release", "Trace"], view: "Specify", role: "Specification Maintainer", selection: "  Specification 1.2.0", inbox: 2) content: {
   VStack(alignment: .leading, spacing: 8) {
@@ -295,7 +295,7 @@ VStack(alignment: .leading, spacing: 8) {
   TextEditor(text: "C3 must name the condition: the call time is copied only when the day has a default. Please add it and a test case.").frame(height: 54).callout(1)
   HStack {
     SegmentedControl(items: ["Feedback to agent", "Comment"], selected: 0).callout(2)
-    Spacer(); Button("Cancel"); Button("Send  ⌘↩").buttonStyle(.borderedProminent).callout(3)
+    Spacer(); Button("Cancel"); Button("Send  ⌘↩").buttonStyle(.borderedProminent).callout(3, alignment: .top)
   }
 }
 .padding(12).frame(width: 440)
@@ -322,7 +322,7 @@ In three steps you select the phrase that bothers you in the rendered specificat
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Specification document — SpecItOut", device: .desktop, chrome: "none")
+@Screen(title: "Specification document — SpecItOut", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["Define", "Specify", "Release", "Trace"], view: "Specify", role: "Specification Maintainer", selection: "  Specification 1.2.0", inbox: 2) content: {
   VStack(alignment: .leading, spacing: 8) {
@@ -336,7 +336,7 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["De
       HStack { IDChip(id: "R-CAL-004"); Text("Call time per department").font(.title3) }
       Text("The calendar stores one call time for each department on a shoot day.").font(.callout)
       Text("Changing a call time notifies the department within five seconds.").font(.callout).background("#fff3bf").callout(1)
-      HStack { Button("Annotate  ⇧⌘A").buttonStyle(.borderedProminent).callout(2); Text("on the selection").font(.caption).foregroundStyle(.secondary) }
+      HStack { Button("Annotate  ⇧⌘A").buttonStyle(.borderedProminent).callout(2, alignment: .top); Text("on the selection").font(.caption).foregroundStyle(.secondary) }
       Text("TC-CAL-011  A department with no call time inherits the day's default.").font(.caption).foregroundStyle(.secondary)
     }.padding(10).border(.separator).cornerRadius(6)
     Text("Rendered from the specification site. Select text to annotate.").font(.caption).foregroundStyle(.secondary)
@@ -378,10 +378,10 @@ VStack(alignment: .leading, spacing: 10) {
     Text("Specification 1.3.0 draft · calendar/call-times · R-CAL-004 C4").font(.caption).foregroundStyle(.secondary)
     Text("“Changing a call time notifies the department within five seconds.”").font(.callout).padding(8).background("#fff4e0").cornerRadius(6)
   }
-  HStack { Text("Kind").frame(width: 90); Picker("Kind", selection: "Clarification") { Text("Comment"); Text("Clarification"); Text("Change request"); Text("Page note"); Text("Prompt for an agent") }.callout(1) }
-  HStack { Text("Project").frame(width: 90); Picker("Project", selection: "CallSheet-Spec") { Text("CallSheet-Spec"); Text("CallSheet Definition") } }
+  HStack { Text("Kind").frame(width: 90); Picker("Kind", selection: "Clarification") { Text("Comment"); Text("Clarification"); Text("Change request"); Text("Page note"); Text("Prompt for an agent") }.labelsHidden().callout(1) }
+  HStack { Text("Project").frame(width: 90); Picker("Project", selection: "CallSheet-Spec") { Text("CallSheet-Spec"); Text("CallSheet Definition") }.labelsHidden() }
   VStack(alignment: .leading, spacing: 2) { Text("Comment"); TextEditor(text: "Five seconds from what: the edit, or the save? And on every device, or only those online?").frame(height: 80).callout(2) }
-  HStack { Button("Delete").foregroundStyle("#e03131"); Spacer(); Button("Cancel"); Button("Save draft").callout(3); Button("File…").buttonStyle(.borderedProminent) }
+  HStack { Button("Delete").foregroundStyle("#e03131"); Spacer(); Button("Cancel"); Button("Save draft").callout(3, alignment: .top); Button("File…").buttonStyle(.borderedProminent) }
 }
 .padding(16).frame(width: 560)
 ```
@@ -403,7 +403,7 @@ VStack(alignment: .leading, spacing: 10) {
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Specification document — SpecItOut", device: .desktop, chrome: "none")
+@Screen(title: "Specification document — SpecItOut", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["Define", "Specify", "Release", "Trace"], view: "Specify", role: "Specification Maintainer", selection: "  Specification 1.2.0", inbox: 2) content: {
   VStack(alignment: .leading, spacing: 8) {
@@ -427,7 +427,7 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["De
     VStack(alignment: .leading, spacing: 4) {
       HStack { Pill(text: "unfiled", tint: "#f08c00"); Text("gus").font(.caption) }
       Text("\"within five seconds\" — five seconds from what: the edit, or the save?").font(.caption)
-      Button("File as clarification").buttonStyle(.borderedProminent).callout(1)
+      Button("File as clarification").buttonStyle(.borderedProminent).callout(1, alignment: .top)
     }.padding(8).border(.separator).cornerRadius(6)
   }
   .padding(10).frame(width: 280)
@@ -455,7 +455,7 @@ In four steps you mark the drafts ready, watch the architect's approval and the 
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Change set review — SpecItOut", device: .desktop, chrome: "none")
+@Screen(title: "Change set review — SpecItOut", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["Define", "Specify", "Release", "Trace"], view: "Specify", role: "Specification Maintainer", selection: "  Specification 1.2.0", inbox: 2) content: {
   VStack(alignment: .leading, spacing: 8) {
@@ -476,7 +476,7 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["De
         HStack { IDChip(id: "R-CAL-011"); Text("Base 1.2.0 → draft").font(.caption).foregroundStyle(.secondary) }
         Text("+ C3: The calendar copies a call time to a day that has none only when the day has a default.").font(.caption).foregroundStyle("#2f9e44")
         Text("+ TC-CAL-012: A day with no default keeps its call times empty.").font(.caption).foregroundStyle("#2f9e44")
-        HStack { Button("Edit"); Button("Comment…"); Spacer(); Button("Mark ready").buttonStyle(.borderedProminent).callout(2) }
+        HStack { Button("Edit"); Button("Comment…"); Spacer(); Button("Mark ready").buttonStyle(.borderedProminent).callout(2, alignment: .top) }
       }.frame(maxWidth: .infinity, alignment: .topLeading).padding(8).border(.separator).cornerRadius(6)
     }
   }
@@ -510,7 +510,7 @@ AgentDock(tabs: ["Spec author · F-12", "Terminal"], lines: ["⏺ sio change val
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Change set review — SpecItOut", device: .desktop, chrome: "none")
+@Screen(title: "Change set review — SpecItOut", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["Define", "Specify", "Release", "Trace"], view: "Specify", role: "Specification Maintainer", selection: "  Specification 1.2.0", inbox: 1) content: {
   VStack(alignment: .leading, spacing: 8) {
@@ -559,7 +559,7 @@ AgentDock(tabs: ["Apply · F-12", "Terminal"], lines: ["⏺ sdd-apply F-12", "  
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Gaps and suspects — SpecItOut", device: .desktop, chrome: "none")
+@Screen(title: "Gaps and suspects — SpecItOut", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["Define", "Specify", "Release", "Trace"], view: "Trace", role: "Specification Maintainer", selection: "Trace", inbox: 2) content: {
   VStack(alignment: .leading, spacing: 8) {
@@ -576,7 +576,7 @@ SIOWindow(app: "SpecItOut", context: "CallSheet ▸ CallSheet-Spec", views: ["De
     IDChip(id: "R-CAL-004")
     Text("C2 changed: one call time per shoot day → one per department on a shoot day").font(.callout).callout(3)
     Text("TC-MAC-30 cites R-CAL-004 C3, which is unchanged.").font(.caption).foregroundStyle(.secondary)
-    HStack { Button("Confirm…").buttonStyle(.borderedProminent).callout(4); Button("Revise…") }
+    HStack { Button("Confirm…").buttonStyle(.borderedProminent).callout(4, alignment: .top); Button("Revise…") }
   }
   .padding(10).frame(width: 300)
 } terminal: {
@@ -609,7 +609,7 @@ VStack(alignment: .leading, spacing: 10) {
   HStack { IDChip(id: "TC-MAC-30"); Text("cites"); IDChip(id: "R-CAL-004"); Text("changed in specification 1.3.0").font(.caption).foregroundStyle(.secondary) }
   VStack(alignment: .leading, spacing: 2) { Text("Why nothing needs to change"); TextEditor(text: "The test checks department order in the list, which is clause C3 of R-CAL-004; only C2 and the new C4 changed.").frame(height: 70).callout(1) }
   Text("This repins TC-MAC-30 to specification 1.3.0 and posts the reason on issue #57, as Specification Maintainer (gus).").font(.caption).foregroundStyle(.secondary).callout(2)
-  HStack { Spacer(); Button("Cancel"); Button("Confirm").buttonStyle(.borderedProminent).callout(3) }
+  HStack { Spacer(); Button("Cancel"); Button("Confirm").buttonStyle(.borderedProminent).callout(3, alignment: .top) }
 }
 .padding(16).frame(width: 520)
 ```

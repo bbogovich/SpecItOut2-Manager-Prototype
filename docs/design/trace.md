@@ -255,10 +255,10 @@ import "sio/shell"
 
 VStack(alignment: .leading, spacing: 10) {
   Text("Confirm that UC-DEF-05 still holds").font(.title3).bold()
-  HStack { IDChip(id: "UC-DEF-05"); Text("cites"); IDChip(id: "F-12.AC2"); Text("changed in definition 0.4.0").font(.caption).foregroundStyle(.secondary) }.id("E1")
-  VStack(alignment: .leading, spacing: 2) { Text("Why nothing needs to change"); TextEditor(text: "The use case does not state the notification time; the AC change is within its wording.").frame(height: 70) }.id("E2")
-  Text("This repins UC-DEF-05 to definition 0.4.0 and posts the reason on issue #44, as Product Owner (ana).").font(.caption).foregroundStyle(.secondary).id("E3")
-  HStack { Spacer(); Button("Cancel"); Button("Confirm").buttonStyle(.borderedProminent).id("E4") }
+  HStack { IDChip(id: "UC-DEF-05"); Text("cites"); IDChip(id: "F-12.AC2"); Text("changed in definition 0.4.0").font(.caption).foregroundStyle(.secondary) }.id("E1").callout(1, alignment: .topTrailing)
+  VStack(alignment: .leading, spacing: 2) { Text("Why nothing needs to change"); TextEditor(text: "The use case does not state the notification time; the AC change is within its wording.").frame(height: 70) }.id("E2").callout(2, alignment: .topTrailing)
+  Text("This repins UC-DEF-05 to definition 0.4.0 and posts the reason on issue #44, as Product Owner (ana).").font(.caption).foregroundStyle(.secondary).id("E3").callout(3, alignment: .topTrailing)
+  HStack { Spacer(); Button("Cancel"); Button("Confirm").buttonStyle(.borderedProminent).id("E4").callout(4, alignment: .top) }
 }
 .padding(16).frame(width: 520)
 ```
@@ -267,7 +267,9 @@ VStack(alignment: .leading, spacing: 10) {
 
 - state failed: the plugin command failed → the sheet stays with the error (DLG-CMN-04)
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
@@ -275,6 +277,8 @@ VStack(alignment: .leading, spacing: 10) {
 | Reason | the person's sentence | required; becomes the comment on the item's issue |
 | Effect | the repin that will run and where the reason is posted | read-only text naming the acting role and alias |
 | Confirm | reason and effect | runs the repin and posts the reason; disabled until the reason is not empty |
+
+</div>
 
 **Entry and exit.**
 
@@ -292,16 +296,16 @@ VStack(alignment: .leading, spacing: 10) {
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Forward and backward trace — SpecItOut", id: "SCR-TRC-01", device: .desktop, chrome: "none")
+@Screen(title: "Forward and backward trace — SpecItOut", id: "SCR-TRC-01", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "SpecItOut", views: ["Define", "Specify", "Release", "Trace"], view: "Trace", role: "Architect", selection: "Trace") content: {
   VStack(alignment: .leading, spacing: 8) {
-    HStack { Text("Trace").font(.title2); TextField("ID, file or symbol", text: "R-CAL-004").frame(width: 220); Toggle("Cost", isOn: false); Spacer(); Picker("Direction", selection: "Both") { Text("Back"); Text("Both"); Text("Forward") }.pickerStyle(.segmented) }.id("E1")
+    HStack { Text("Trace").font(.title2); TextField("ID, file or symbol", text: "R-CAL-004").frame(width: 220); Toggle("Cost", isOn: false); Spacer(); Picker("Direction", selection: "Both") { Text("Back"); Text("Both"); Text("Forward") }.pickerStyle(.segmented) }.id("E1").callout(1, alignment: .topTrailing)
     HStack(alignment: .top, spacing: 14) {
-      VStack(alignment: .leading, spacing: 4) { Text("Feature").font(.caption).foregroundStyle(.secondary); IDChip(id: "F-12"); Text("Call times").font(.caption); Text("Design").font(.caption).foregroundStyle(.secondary); IDChip(id: "UC-DEF-05"); IDChip(id: "SCR-DEF-03") }.id("E2")
-      VStack(alignment: .leading, spacing: 4) { Text("Requirement").font(.caption).foregroundStyle(.secondary); IDChip(id: "R-CAL-004").background("#e7f5ff"); Text("v1.2.0").font(.caption) }.id("E3")
-      VStack(alignment: .leading, spacing: 4) { Text("Issue").font(.caption).foregroundStyle(.secondary); IDChip(id: "#41"); Pill(text: "verified", tint: "#2f9e44"); IDChip(id: "#57"); Pill(text: "in-review", tint: "#1c7ed6") }.id("E4")
-      VStack(alignment: .leading, spacing: 4) { Text("Commit · test · docs").font(.caption).foregroundStyle(.secondary); Text("a1b2c3d Spec-Ref R-CAL-004").font(.caption).monospaced(); IDChip(id: "TC-12"); Text("TC-13 — not found").font(.caption).foregroundStyle("#e03131") }.id("E5")
+      VStack(alignment: .leading, spacing: 4) { Text("Feature").font(.caption).foregroundStyle(.secondary); IDChip(id: "F-12"); Text("Call times").font(.caption); Text("Design").font(.caption).foregroundStyle(.secondary); IDChip(id: "UC-DEF-05"); IDChip(id: "SCR-DEF-03") }.id("E2").callout(2, alignment: .topTrailing)
+      VStack(alignment: .leading, spacing: 4) { Text("Requirement").font(.caption).foregroundStyle(.secondary); IDChip(id: "R-CAL-004").background("#e7f5ff"); Text("v1.2.0").font(.caption) }.id("E3").callout(3, alignment: .topTrailing)
+      VStack(alignment: .leading, spacing: 4) { Text("Issue").font(.caption).foregroundStyle(.secondary); IDChip(id: "#41"); Pill(text: "verified", tint: "#2f9e44"); IDChip(id: "#57"); Pill(text: "in-review", tint: "#1c7ed6") }.id("E4").callout(4, alignment: .topTrailing)
+      VStack(alignment: .leading, spacing: 4) { Text("Commit · test · docs").font(.caption).foregroundStyle(.secondary); Text("a1b2c3d Spec-Ref R-CAL-004").font(.caption).monospaced(); IDChip(id: "TC-12"); Text("TC-13 — not found").font(.caption).foregroundStyle("#e03131") }.id("E5").callout(5, alignment: .topTrailing)
       VStack(alignment: .leading, spacing: 4) { Text("Release").font(.caption).foregroundStyle(.secondary); Pill(text: "1.3.0 planned", tint: "#868e96") }
     }
     .padding(8).border(.separator)
@@ -309,7 +313,7 @@ SIOWindow(app: "SpecItOut", views: ["Define", "Specify", "Release", "Trace"], vi
   .padding(12)
 } inspector: {
   VStack(alignment: .leading, spacing: 6) { Text("R-CAL-004").font(.headline); Text("Notify members within one minute of a call-time change.").font(.callout); Text("Cited at 1.1.0, now 1.2.0").font(.caption).foregroundStyle("#f08c00"); Button("Open in SpecItOut").buttonStyle(.borderedProminent) }
-  .padding(10).frame(width: 300).id("E6")
+  .padding(10).frame(width: 300).id("E6").callout(6, alignment: .topTrailing)
 } terminal: {
   AgentDock()
 }
@@ -321,7 +325,9 @@ SIOWindow(app: "SpecItOut", views: ["Define", "Specify", "Release", "Trace"], vi
 - state outside: a link into a project not in the workspace → the item shown with its qualified ID and Add project…
 - state loading: the chain is being composed from the issue and doc clients → progress per source; partial results show
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
@@ -331,6 +337,8 @@ SIOWindow(app: "SpecItOut", views: ["Define", "Specify", "Release", "Trace"], vi
 | Downstream issues | issues that cite this item through `--spec-ref` or links | chip, state pill and version |
 | Evidence | commits, test cases and documentation | commit hash with its trailers; a missing item drawn dashed with "not found" |
 | Inspector | the selected item | its wording at the cited and the current version; Open in <app> goes to its owning app (APP-7) |
+
+</div>
 
 **Entry and exit.**
 
@@ -348,27 +356,27 @@ SIOWindow(app: "SpecItOut", views: ["Define", "Specify", "Release", "Trace"], vi
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Gaps and suspects — SpecItOut", id: "SCR-TRC-02", device: .desktop, chrome: "none")
+@Screen(title: "Gaps and suspects — SpecItOut", id: "SCR-TRC-02", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "SpecItOut", views: ["Define", "Specify", "Release", "Trace"], view: "Trace", role: "Product Owner", selection: "Trace") content: {
   VStack(alignment: .leading, spacing: 8) {
-    HStack { Text("Gaps and suspects").font(.title2); Spacer(); Picker("Show", selection: "Suspects") { Text("Suspects (2)"); Text("Gaps (5)") }.pickerStyle(.segmented) }.id("E1")
+    HStack { Text("Gaps and suspects").font(.title2); Spacer(); Picker("Show", selection: "Suspects") { Text("Suspects (2)"); Text("Gaps (5)") }.pickerStyle(.segmented) }.id("E1").callout(1, alignment: .topTrailing)
     List {
       Row("UC-DEF-05 · Add a call time", subtitle: "cites F-12 pinned 0.3.0, now 0.4.0", detail: "Product Owner").selected()
       Row("SCR-DEF-03 · Call-time grid", subtitle: "cites UC-DEF-05 pinned 0.3.0, now 0.4.0", detail: "UX Designer")
     }
-    .id("E2")
+    .id("E2").callout(2, alignment: .topTrailing)
     Text("Gaps").font(.headline)
     List {
       Row("R-CAL-009 · no test case", subtitle: "CallSheet-Spec · 4 days", detail: "Spec Maintainer")
       Row("F-15 · no design item", subtitle: "CallSheet Definition", detail: "Product Owner")
     }
-    .id("E3")
+    .id("E3").callout(3, alignment: .topTrailing)
   }
   .padding(12)
 } inspector: {
   VStack(alignment: .leading, spacing: 6) { Text("Upstream change").font(.headline); IDChip(id: "F-12"); Text("AC2 changed: 1 minute → 30 seconds").font(.callout); Text("UC-DEF-05 cites F-12.AC2").font(.caption).foregroundStyle(.secondary); HStack { Button("Confirm…").buttonStyle(.borderedProminent); Button("Revise…") } }
-  .padding(10).frame(width: 300).id("E4")
+  .padding(10).frame(width: 300).id("E4").callout(4, alignment: .topTrailing)
 } terminal: {
   AgentDock()
 }
@@ -379,7 +387,9 @@ SIOWindow(app: "SpecItOut", views: ["Define", "Specify", "Release", "Trace"], vi
 - state none: no suspects or gaps → "Nothing is suspect" or "Every requirement has a test case" with the date checked
 - state stale: the check failed → banner with the failed command, Retry and Show log (DLG-CMN-04)
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
@@ -387,6 +397,8 @@ SIOWindow(app: "SpecItOut", views: ["Define", "Specify", "Release", "Trace"], vi
 | Suspect list | the plugin's suspects | each row shows the item, the upstream item that changed, versions pinned and now, and the owner; selecting shows the comparison in the inspector |
 | Gap list | requirements without tests, features without designs, issues without a governing requirement | each row shows the item, the lack, the owner and age; Accept gap records a reason |
 | Inspector | the selected row's upstream change | Confirm… opens DLG-TRC-01; Revise… opens the item in its owning app (APP-7) |
+
+</div>
 
 **Entry and exit.**
 
@@ -405,11 +417,15 @@ SIOWindow(app: "SpecItOut", views: ["Define", "Specify", "Release", "Trace"], vi
 
 - state empty: no released changes → "No changes recorded yet"
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
 | Change log | the change records of a tier | one row per change: ID, version, kind, IDs touched, approver; a row opens the comparison |
+
+</div>
 
 **Entry and exit.**
 
@@ -425,11 +441,15 @@ SIOWindow(app: "SpecItOut", views: ["Define", "Specify", "Release", "Trace"], vi
 
 **States.** _Empty · loading · populated · error · read-only._
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
 | Domain report | a feature's components | per component: specification version, built, reviewed, verified, released |
+
+</div>
 
 **Entry and exit.**
 

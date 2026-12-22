@@ -2,8 +2,8 @@
 id: SCR-VIBE-03
 title: As-built site with changes
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 3
 maturity: draft
 area: VIBE
 kind: View
@@ -11,8 +11,9 @@ serves: [F-VIBE-5]
 satisfies: [F-VIBE-5.AC1, F-VIBE-5.AC2, F-VIBE-5.AC3, F-VIBE-5.AC4]
 uses: [APP-3, SCR-DOC-01, PAT-6, PAT-9]
 source: [SRC-4#16, SRC-10#annotations]
-hash: 58dabbbf2bb0
+hash: 4a4500b65500
 pins: [definition@0.2.0]
+refs: [DLG-VIBE-03, R-SHOT-004, UXR-VIBE-001, UXR-VIBE-002]
 ---
 
 E1: Site page | the built page of the chosen tier at the current version | scrolls; blocks and clauses are selectable; changed blocks are highlighted

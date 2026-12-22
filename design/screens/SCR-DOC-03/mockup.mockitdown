@@ -1,11 +1,11 @@
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Draft review — SpecItOut", id: "SCR-DOC-03", device: .desktop, chrome: "none")
+@Screen(title: "Draft review — SpecItOut", id: "SCR-DOC-03", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "SpecItOut", views: ["Define", "Specify", "Release", "Trace"], view: "Specify", role: "Spec Maintainer", selection: "Docs") content: {
   VStack(alignment: .leading, spacing: 8) {
     HStack { Text("Draft for 2 annotations · round 1").font(.title3); Pill(text: "drafted", tint: "#1c7ed6"); Spacer(); Text("call-times.md").font(.callout).monospaced() }
-    Text("Summary: adds a 30-minute grace window; changes one paragraph and adds one.").font(.callout).foregroundStyle(.secondary).id("E1")
+    Text("Summary: adds a 30-minute grace window; changes one paragraph and adds one.").font(.callout).foregroundStyle(.secondary).id("E1").callout(1, alignment: .topTrailing)
     HStack(alignment: .top, spacing: 12) {
       VStack(alignment: .leading, spacing: 4) {
         Text("Current page").font(.caption).foregroundStyle(.secondary)
@@ -21,9 +21,9 @@ SIOWindow(app: "SpecItOut", views: ["Define", "Specify", "Release", "Trace"], vi
       }
       .frame(maxWidth: .infinity)
     }
-    .padding(8).border(.separator).id("E2")
-    HStack { Button("Discard").foregroundStyle("#e03131"); Button("Revise…"); Spacer(); Button("Accept — file as issue").buttonStyle(.borderedProminent) }.id("E3")
-    Text("Accept files a change request with this diff. No page is edited.").font(.caption).foregroundStyle(.secondary).id("E4")
+    .padding(8).border(.separator).id("E2").callout(2, alignment: .topTrailing)
+    HStack { Button("Discard").foregroundStyle("#e03131"); Button("Revise…"); Spacer(); Button("Accept — file as issue").buttonStyle(.borderedProminent) }.id("E3").callout(3, alignment: .topTrailing)
+    Text("Accept files a change request with this diff. No page is edited.").font(.caption).foregroundStyle(.secondary).id("E4").callout(4, alignment: .topTrailing)
   }
   .padding(12)
 } inspector: {

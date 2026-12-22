@@ -3,7 +3,7 @@ import "sio/shell"
 @Screen(title: "Quick open and search", id: "DLG-SHELL-01", device: .fit, chrome: "none")
 
 VStack(alignment: .leading, spacing: 8) {
-  HStack { SearchField("Open or search…").id("E1"); Button("All projects", systemImage: "chevron.up.down").id("E2") }
+  HStack { SearchField("Open or search…").id("E1").callout(1, alignment: .topTrailing); Button("All projects", systemImage: "chevron.up.down").id("E2").callout(2, alignment: .top) }
   HStack(alignment: .top, spacing: 0) {
     VStack(alignment: .leading, spacing: 6) {
       Text("ITEMS").font(.caption).foregroundStyle(.secondary)
@@ -15,13 +15,13 @@ VStack(alignment: .leading, spacing: 8) {
       List {
         Row("#41 · Round call times to 5 minutes", subtitle: "CallSheet-macOS · implemented", detail: "Opens in BuildItOut")
       }
-    }.frame(width: 380).id("E3")
+    }.frame(width: 380).id("E3").callout(3, alignment: .topTrailing)
     Divider()
     VStack(alignment: .leading, spacing: 4) {
       IDChip(id: "R-CAL-004")
       Text("Call times are rounded to the nearest five minutes.").font(.caption)
       Pill(text: "applied", tint: "#2f9e44")
-    }.padding(10).frame(width: 240).id("E4")
+    }.padding(10).frame(width: 240).id("E4").callout(4, alignment: .topTrailing)
   }
   Text("↩ open   ⌥↩ new window   ⎋ close").font(.caption).foregroundStyle(.secondary)
 }

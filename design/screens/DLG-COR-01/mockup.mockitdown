@@ -13,19 +13,19 @@ VStack(alignment: .leading, spacing: 10) {
       RadioButton("Design")
       RadioButton("Definition")
     }
-  }.id("E1")
+  }.id("E1").callout(1, alignment: .topTrailing)
   VStack(alignment: .leading, spacing: 4) {
     HStack { Text("Analysis").font(.subheadline); Spacer(); Button("Suggest", systemImage: "sparkles") }
     TextField("Analysis", text: "CallTimeGrid.rowFor(department:) drops a nil call time when the show is decoded; R-CAL-004 requires a call time to survive reopening.").frame(height: 64)
-  }.id("E2")
+  }.id("E2").callout(2, alignment: .topTrailing)
   VStack(alignment: .leading, spacing: 4) {
     Text("Requirements involved").font(.subheadline)
     HStack { IDChip(id: "R-CAL-004"); IDChip(id: "TC-CAL-004.2"); Button("Add…") }
-  }.id("E3")
+  }.id("E3").callout(3, alignment: .topTrailing)
   HStack {
     Spacer()
     Button("Cancel")
-    Button("Record diagnosis").buttonStyle(.borderedProminent).id("E4")
+    Button("Record diagnosis").buttonStyle(.borderedProminent).id("E4").callout(4, alignment: .top)
   }
 }
 .padding(16).frame(width: 560)

@@ -1,6 +1,6 @@
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Prototype window: Run view", id: "SCR-VIBE-01", device: .desktop, chrome: "none")
+@Screen(title: "Prototype window: Run view", id: "SCR-VIBE-01", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Run", "Site", "Health"], view: "Run", role: "Prototyper", selection: "ShotList-Prototype", inbox: 1) content: {
   VStack(alignment: .leading, spacing: 8) {
@@ -13,8 +13,8 @@ SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Ru
         Button("Play", systemImage: "play.fill")
         Button("Pause", systemImage: "pause.fill")
         Button("Stop", systemImage: "stop.fill")
-      }.id("E2")
-      Pill(text: "code: yellow", tint: "#f08c00").id("E3")
+      }.id("E2").callout(2, alignment: .topTrailing)
+      Pill(text: "code: yellow", tint: "#f08c00").id("E3").callout(3, alignment: .topTrailing)
     }
     List {
       Row("#41 Shot list sorted by scene", subtitle: "S1: Core list · implementer working", detail: "in-progress").selected()
@@ -23,12 +23,12 @@ SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Ru
       Row("#40 Empty state for a new list", subtitle: "S1: Core list · finished 13:48", detail: "done")
       Row("#44 Filter by crew member", subtitle: "S2: Export · needs an answer", detail: "failed")
     }
-    .id("E1")
+    .id("E1").callout(1, alignment: .topTrailing)
     VStack(alignment: .leading, spacing: 4) {
       Text("Held back while code health is red").font(.headline)
       Text("None now. Features wait here with the reason when code health turns red; refactor issues still run.").font(.caption).foregroundStyle(.secondary)
     }
-    .padding(8).border(.separator).cornerRadius(6).id("E4")
+    .padding(8).border(.separator).cornerRadius(6).id("E4").callout(4, alignment: .topTrailing)
   }
   .padding(12)
 } inspector: {
@@ -39,7 +39,7 @@ SIOWindow(app: "VibeItOut", context: "ShotList-Prototype", views: ["Prompt", "Ru
     Text("Floors: tests · docs check · commit trailers").font(.caption).foregroundStyle(.secondary)
     Button("Open the runner").buttonStyle(.borderedProminent)
   }
-  .padding(10).frame(width: 280).id("E5")
+  .padding(10).frame(width: 280).id("E5").callout(5, alignment: .topTrailing)
 } terminal: {
   AgentDock(tabs: ["Chat", "Runner · #41", "Terminal"], lines: ["⏺ vio run next  → #41 handed to a fresh prototype-implementer", "⏺ swift test --filter ShotListTests", "  ✓ 9 passed", "⏺ vio commit 41 --summary \"Sort shots by scene\""])
 }

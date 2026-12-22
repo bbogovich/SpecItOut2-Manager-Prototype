@@ -2,8 +2,8 @@
 id: SCR-COR-01
 title: Bug triage and diagnosis
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 3
 maturity: draft
 area: COR
 kind: View
@@ -11,8 +11,9 @@ serves: [F-COR-1, F-COR-2, F-TEST-2]
 satisfies: [F-COR-1.AC1, F-COR-1.AC2, F-COR-1.AC3, F-COR-2.AC1]
 uses: [PAT-4, PAT-9, APP-2]
 source: [SRC-2#SCR-COR-01]
-hash: 2403a5640a57
+hash: fd9bf8e83a43
 pins: [definition@0.2.0]
+refs: [DLG-COR-01, DLG-GATE-01]
 ---
 
 E1: Bug list | bugs of the project grouped by label: triage, diagnosed, spec-gap, ready | row shows number, title, priority, age and the item that found it; the bug that needs the person is first

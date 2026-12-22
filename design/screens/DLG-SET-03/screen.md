@@ -2,8 +2,8 @@
 id: DLG-SET-03
 title: Enable plugin for project
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 3
 maturity: draft
 area: SET
 kind: Sheet
@@ -12,8 +12,9 @@ satisfies: [F-SET-2.AC4, F-SET-2.AC5]
 uses: [PAT-5]
 over: SCR-SET-02
 source: [SRC-2#DLG-SET-03]
-hash: e1619c9f9273
+hash: 6272fe307931
 pins: [definition@0.2.0]
+refs: [DLG-CMN-04]
 ---
 
 E1: Finding | the project's `kind` and its `enabledPlugins` | names the plugin required and what is enabled now

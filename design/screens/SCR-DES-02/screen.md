@@ -2,8 +2,8 @@
 id: SCR-DES-02
 title: Revision compare
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 3
 maturity: draft
 area: DES
 kind: View
@@ -11,8 +11,9 @@ serves: [F-DES-2]
 satisfies: [F-DES-2.AC1, F-DES-2.AC2, F-DES-2.AC3, F-DES-2.AC4]
 uses: [APP-4, PAT-3, PAT-9]
 source: [SRC-2#SCR-DES-02]
-hash: d1ba4e599c29
+hash: 876025912a84
 pins: [definition@0.2.0]
+refs: [DLG-CMN-04]
 ---
 
 E1: Mode | side by side, overlay or text difference | one at a time; the choice is remembered

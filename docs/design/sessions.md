@@ -288,14 +288,14 @@ import "sio/shell"
 
 VStack(alignment: .leading, spacing: 10) {
   Text("Start agent session").font(.title3).bold()
-  HStack { Text("Item").frame(width: 110); IDChip(id: "#41"); Text("Add call-time grid to the CallSheet view").font(.callout) }.id("E1")
-  HStack { Text("Skill").frame(width: 110); Picker("Skill", selection: "implement") { Text("implement"); Text("review"); Text("diagnose") }; Text("from the item's stage").font(.caption).foregroundStyle(.secondary) }.id("E2")
-  HStack { Text("Project folder").frame(width: 110); Text("~/Projects/CallSheet/CallSheet-macOS").font(.callout).monospaced() }.id("E3")
-  HStack { Text("Permission mode").frame(width: 110); Picker("Mode", selection: "Ask") { Text("Ask"); Text("Accept edits"); Text("Plan") } }.id("E4")
-  HStack { Text("Model").frame(width: 110); Picker("Model", selection: "sonnet") { Text("sonnet"); Text("opus"); Text("haiku") } }.id("E5")
-  HStack(spacing: 6) { Text("Trust").frame(width: 110); Icon(name: "checkmark.circle.fill").foregroundStyle("#2f9e44"); Text("Folder trusted by Claude · plugin specitout enabled").font(.callout) }.id("E6")
-  Button("Review prompt…", systemImage: "doc.text").id("E7")
-  HStack { Spacer(); Button("Cancel"); Button("Start").buttonStyle(.borderedProminent).id("E8") }
+  HStack { Text("Item").frame(width: 110); IDChip(id: "#41"); Text("Add call-time grid to the CallSheet view").font(.callout) }.id("E1").callout(1, alignment: .topTrailing)
+  HStack { Text("Skill").frame(width: 110); Picker("Skill", selection: "implement") { Text("implement"); Text("review"); Text("diagnose") }.labelsHidden(); Text("from the item's stage").font(.caption).foregroundStyle(.secondary) }.id("E2").callout(2, alignment: .topTrailing)
+  HStack { Text("Project folder").frame(width: 110); Text("~/Projects/CallSheet/CallSheet-macOS").font(.callout).monospaced() }.id("E3").callout(3, alignment: .topTrailing)
+  HStack { Text("Permission mode").frame(width: 110); Picker("Mode", selection: "Ask") { Text("Ask"); Text("Accept edits"); Text("Plan") }.labelsHidden() }.id("E4").callout(4, alignment: .topTrailing)
+  HStack { Text("Model").frame(width: 110); Picker("Model", selection: "sonnet") { Text("sonnet"); Text("opus"); Text("haiku") }.labelsHidden() }.id("E5").callout(5, alignment: .topTrailing)
+  HStack(spacing: 6) { Text("Trust").frame(width: 110); Icon(name: "checkmark.circle.fill").foregroundStyle("#2f9e44"); Text("Folder trusted by Claude · plugin specitout enabled").font(.callout) }.id("E6").callout(6, alignment: .topTrailing)
+  Button("Review prompt…", systemImage: "doc.text").id("E7").callout(7, alignment: .top)
+  HStack { Spacer(); Button("Cancel"); Button("Start").buttonStyle(.borderedProminent).id("E8").callout(8, alignment: .top) }
 }
 .padding(16).frame(width: 560)
 ```
@@ -306,7 +306,9 @@ VStack(alignment: .leading, spacing: 10) {
 - state untrusted: the folder is not yet trusted → Start is allowed; the session will wait for the person (FL-SESS-01)
 - state running: a session for the same item is already running → "Already running" with Show instead of Start
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
@@ -318,6 +320,8 @@ VStack(alignment: .leading, spacing: 10) {
 | Trust and plugin check | `hasTrustDialogAccepted` of the folder (read only) and the project's `.claude/settings.json` | trusted and the right plugin → ticks; not trusted → "Claude will ask you in the terminal"; wrong plugin → red text with the exact settings change and Start disabled |
 | Review prompt | the prompt file that will be written | opens it read-only beside the sheet |
 | Start | the choices above | writes the prompt file, starts the session, closes the sheet, opens the dock on it |
+
+</div>
 
 **Entry and exit.**
 
@@ -339,11 +343,11 @@ import "sio/shell"
 
 VStack(alignment: .leading, spacing: 8) {
   HStack(spacing: 6) { Icon(name: "lock.fill").foregroundStyle("#f08c00"); Text("Implementer asks to run a tool").font(.headline) }
-  HStack { Text("Tool").frame(width: 70).foregroundStyle(.secondary); Text("Bash").font(.callout).monospaced() }.id("E1")
-  Text("swift test --filter IssueQueueTests").font(.callout).monospaced().padding(8).background("#f1f3f5").cornerRadius(6).id("E2")
+  HStack { Text("Tool").frame(width: 70).foregroundStyle(.secondary); Text("Bash").font(.callout).monospaced() }.id("E1").callout(1, alignment: .topTrailing)
+  Text("swift test --filter IssueQueueTests").font(.callout).monospaced().padding(8).background("#f1f3f5").cornerRadius(6).id("E2").callout(2, alignment: .topTrailing)
   Text("In ~/Projects/CallSheet/CallSheet-macOS · for issue #41").font(.caption).foregroundStyle(.secondary)
-  HStack { Button("Allow once").buttonStyle(.borderedProminent); Button("Allow always"); Button("Deny") }.id("E3")
-  Text("Chat transport only. In a terminal session this prompt stays in the terminal.").font(.caption).foregroundStyle(.secondary).id("E4")
+  HStack { Button("Allow once").buttonStyle(.borderedProminent); Button("Allow always"); Button("Deny") }.id("E3").callout(3, alignment: .topTrailing)
+  Text("Chat transport only. In a terminal session this prompt stays in the terminal.").font(.caption).foregroundStyle(.secondary).id("E4").callout(4, alignment: .topTrailing)
 }
 .padding(14).frame(width: 520).border("#f08c00").cornerRadius(8)
 ```
@@ -354,7 +358,9 @@ VStack(alignment: .leading, spacing: 8) {
 - state decided: the person chose → the card shows the choice and the time
 - state expired: the session ended before the decision → the card is grayed with "Session ended"
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
@@ -362,6 +368,8 @@ VStack(alignment: .leading, spacing: 8) {
 | Command | the exact command or arguments in the request | read-only, monospaced; never truncated, scrolls if long |
 | Decision | the person's choice | Allow once answers this request; Allow always answers it and the matching rule; Deny refuses; each is one click and nothing else is sent |
 | Transport note | the session's transport | "Chat transport only"; in a terminal session this card does not exist and the prompt stays in the terminal (UXR-SESS-001) |
+
+</div>
 
 **Entry and exit.**
 
@@ -392,7 +400,7 @@ VStack(alignment: .leading, spacing: 0) {
     Text("⌃`").font(.caption).foregroundStyle(.secondary)
   }
   .padding(6)
-  .id("E1")
+  .id("E1").callout(1, alignment: .topTrailing)
   Divider()
   HStack(spacing: 8) {
     Text("Run · ShotList").font(.headline)
@@ -405,16 +413,16 @@ VStack(alignment: .leading, spacing: 0) {
     Button("Stop", systemImage: "stop.fill")
   }
   .padding(8)
-  .id("E2")
+  .id("E2").callout(2, alignment: .topTrailing)
   HStack(spacing: 8) {
     Icon(name: "exclamationmark.triangle.fill").foregroundStyle("#f08c00")
     Text("Waiting for you. Claude asks for permission to run a command; answer in the terminal below.").font(.callout)
     Spacer()
   }
   .padding(8).background("#fff4e0")
-  .id("E4")
-  Terminal(lines: ["⏺ vio run play --issue 12", "  Do you want to run this command?", "  │ vio commit 12 --summary \"Add shot grid\"", "  ❯ 1. Yes   2. Yes, and don't ask again   3. No", "", "  (answer here — the app never types into this prompt)"])
-    .id("E3")
+  .id("E4").callout(4, alignment: .topTrailing)
+  TerminalPane(lines: ["⏺ vio run play --issue 12", "  Do you want to run this command?", "  │ vio commit 12 --summary \"Add shot grid\"", "  ❯ 1. Yes   2. Yes, and don't ask again   3. No", "", "  (answer here — the app never types into this prompt)"])
+    .id("E3").callout(3, alignment: .topTrailing)
 }
 .frame(width: 900)
 ```
@@ -428,7 +436,9 @@ VStack(alignment: .leading, spacing: 0) {
 - state trust pending: the folder is not trusted → "Waiting for you to answer Claude's trust question in the terminal"; no prompt is sent to it
 - state stalled: working but silent for the stall time → warning mark and "no activity for 12 min"
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
@@ -437,6 +447,8 @@ VStack(alignment: .leading, spacing: 0) {
 | Terminal | the agent's own terminal, `claude` running in the project folder | all keyboard input goes to the process; the app sends nothing but the person's typing; prompts of trust and permission stay here |
 | Waiting banner | the session's hook state | shown only while the state is waiting: "Waiting for you. Answer in the terminal below" (or trust, or question); clears when the session works again |
 | New session | the project of the current view | opens Start agent session (DLG-SESS-01) |
+
+</div>
 
 **Entry and exit.**
 
@@ -456,7 +468,7 @@ VStack(alignment: .leading, spacing: 0) {
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Agents and session detail — SpecItOut", id: "SCR-SESS-02", device: .desktop, chrome: "none")
+@Screen(title: "Agents and session detail — SpecItOut", id: "SCR-SESS-02", device: .desktop, chrome: "macos")
 
 SIOWindow(app: "SpecItOut", views: ["Define", "Specify", "Release", "Trace"], view: "Define", role: "Solo", selection: "Agents") content: {
   VStack(alignment: .leading, spacing: 8) {
@@ -468,9 +480,9 @@ SIOWindow(app: "SpecItOut", views: ["Define", "Specify", "Release", "Trace"], vi
       TableRow { SessionRow(name: "Idle", state: "idle"); Text("SpecItOut"); Text("CallSheet Definition"); Text("Reviewer · F-12"); Text("6 min"); Text("31k") }
       TableRow { SessionRow(name: "Failed", state: "failed"); Text("SpecItOut"); Text("CallSheet-Spec"); Text("Spec author · F-14"); Text("1 h"); Text("57k") }
     }
-    .id("E1")
+    .id("E1").callout(1, alignment: .topTrailing)
     HStack { Button("Show", systemImage: "arrow.right").buttonStyle(.borderedProminent); Button("Stop", systemImage: "stop.fill"); Button("Transcript", systemImage: "doc.text"); Spacer(); Text("Hosted by VibeItOut · started 14:02 · hooks reporting").font(.caption).foregroundStyle(.secondary) }
-    .id("E3")
+    .id("E3").callout(3, alignment: .topTrailing)
   }
   .padding(12)
 } inspector: {
@@ -482,7 +494,7 @@ SIOWindow(app: "SpecItOut", views: ["Define", "Specify", "Release", "Trace"], vi
     Text("14:19 Notification permission_prompt").font(.caption).monospaced()
     Text("Model opus · 84k tokens · $1.42").font(.caption).foregroundStyle(.secondary)
   }
-  .padding(10).frame(width: 300).id("E2")
+  .padding(10).frame(width: 300).id("E2").callout(2, alignment: .topTrailing)
 } terminal: {
   AgentDock(tabs: ["Run · ShotList", "Implementer · #41"], lines: ["⏺ Waiting for permission to run: vio commit 12 …"])
 }
@@ -495,7 +507,9 @@ SIOWindow(app: "SpecItOut", views: ["Define", "Specify", "Release", "Trace"], vi
 - state host gone: the app that hosts a session quit while it keeps running → the row says "Running without a window" (UXQ-2)
 - state stale: the registry cannot be read → banner naming the failed command with Retry and Show log (DLG-CMN-04)
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
@@ -503,6 +517,8 @@ SIOWindow(app: "SpecItOut", views: ["Define", "Specify", "Release", "Trace"], vi
 | Session inspector | the selected session's last hook events, model, tokens and cost, transcript path | read-only; events are the hook reports, not screen text |
 | Actions | the selected session | Show attaches the dock to it (UC-SESS-04); Stop ends it after a confirmation (UC-SESS-05); Transcript opens it read-only (UC-SESS-06) |
 | State filter | the four states and "Waiting for you" | narrows the table; "Waiting for you" is remembered with the acting role |
+
+</div>
 
 **Entry and exit.**
 

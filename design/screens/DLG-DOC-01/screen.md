@@ -2,8 +2,8 @@
 id: DLG-DOC-01
 title: Annotation composer
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 3
 maturity: draft
 area: DOC
 kind: Sheet
@@ -12,8 +12,9 @@ satisfies: [F-DOC-2.AC2, F-DOC-3.AC1, F-DOC-3.AC2]
 uses: [PAT-6, ST-8]
 over: SCR-DOC-01
 source: [SRC-2#PAT-6, SRC-10#annotations]
-hash: 98e735f6c39e
+hash: 2c7ef81e3951
 pins: [definition@0.2.0]
+refs: [DLG-CMN-04, UC-DOC-02]
 ---
 
 E1: Anchor quote | the marked text with its page, source file and line, and the site version | read-only; shows "block" or "selection"; the quote is kept with the annotation whatever happens to the page

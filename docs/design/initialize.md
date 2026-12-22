@@ -342,11 +342,15 @@ flowchart TD
 
 **States.** _Empty · loading · populated · error · read-only._
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
 | Prototype and target | the graduated prototype and the SpecItOut repositories created at graduation | to be designed (UC-INIT-07) |
+
+</div>
 
 **Entry and exit.**
 
@@ -367,18 +371,18 @@ import SwiftUI
 VStack(alignment: .leading, spacing: 10) {
   Text("New prototype").font(.title3)
   Form {
-    TextField("Name", text: "ShotList-Prototype").id("E1")
-    LabeledContent("Folder") { HStack { Text("~/Projects/ShotList-Prototype").font(.callout); Spacer(); Button("Choose…") } }.id("E2")
+    TextField("Name", text: "ShotList-Prototype").id("E1").callout(1, alignment: .topTrailing)
+    LabeledContent("Folder") { HStack { Text("~/Projects/ShotList-Prototype").font(.callout); Spacer(); Button("Choose…") } }.id("E2").callout(2, alignment: .topTrailing)
     Picker("Kind", selection: "app") { Text("app"); Text("library"); Text("cli"); Text("service") }
-    HStack { Picker("Language", selection: "swift") { Text("swift") }; Picker("Platform", selection: "macos") { Text("macos") }; Picker("Template", selection: "swift-app") { Text("swift-app") } }.id("E3")
+    HStack { Picker("Language", selection: "swift") { Text("swift") }; Picker("Platform", selection: "macos") { Text("macos") }; Picker("Template", selection: "swift-app") { Text("swift-app") } }.id("E3").callout(3, alignment: .topTrailing)
   }
   Text("Describe the idea").font(.headline)
-  TextEditor(text: "A shot list for a film shoot: scenes, shots, takes and status. A script supervisor ticks off takes on an iPad on set and sees which shots remain.").frame(height: 90).id("E4").ref("F-INIT-3.AC1")
+  TextEditor(text: "A shot list for a film shoot: scenes, shots, takes and status. A script supervisor ticks off takes on an iPad on set and sees which shots remain.").frame(height: 90).id("E4").callout(4, alignment: .topTrailing).ref("F-INIT-3.AC1")
   Text("Stored word for word as the prototype's first source, SRC-1.").font(.caption).foregroundStyle(.secondary)
   Text("Forge").font(.headline)
-  RadioGroup("Forge", selection: "github") { RadioButton("Create a GitHub repository (ana-films/ShotList-Prototype, private)"); RadioButton("Stay local") }.id("E5")
-  Text("Plan: repository, ShotList-Prototype.docs worktree on branch docs, branch issues, CLAUDE.md, .claude/settings.json enabling vibeitout").font(.caption).foregroundStyle(.secondary).id("E6").ref("F-INIT-3.AC2")
-  HStack { Spacer(); Button("Cancel"); Button("Create and open in VibeItOut").buttonStyle(.borderedProminent).id("E7") }
+  RadioGroup("Forge", selection: "github") { RadioButton("Create a GitHub repository (ana-films/ShotList-Prototype, private)"); RadioButton("Stay local") }.id("E5").callout(5, alignment: .topTrailing)
+  Text("Plan: repository, ShotList-Prototype.docs worktree on branch docs, branch issues, CLAUDE.md, .claude/settings.json enabling vibeitout").font(.caption).foregroundStyle(.secondary).id("E6").callout(6, alignment: .topTrailing).ref("F-INIT-3.AC2")
+  HStack { Spacer(); Button("Cancel"); Button("Create and open in VibeItOut").buttonStyle(.borderedProminent).id("E7").callout(7, alignment: .top) }
 }
 .padding(16)
 .frame(width: 600)
@@ -389,7 +393,9 @@ VStack(alignment: .leading, spacing: 10) {
 - state empty description: no description → Create is disabled and the field says what it is for
 - state existing repository: the folder holds a repository → the sheet offers Adopt this repository (`--existing`) if it is clean
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
@@ -400,6 +406,8 @@ VStack(alignment: .leading, spacing: 10) {
 | Forge | GitHub account and visibility | Create a GitHub repository (owner, name and visibility shown) or Stay local; without an account the first choice offers Add account |
 | Plan line | the dry run of `vio init` | the repository, worktree and branches; Show full dry run lists every file |
 | Create and open in VibeItOut | the answers | creates the prototype, adds it to the workspace and opens `vibeitout://open` (APP-7); when VibeItOut is not installed the prototype opens read-only here with the command that continues |
+
+</div>
 
 **Entry and exit.**
 
@@ -416,7 +424,7 @@ VStack(alignment: .leading, spacing: 10) {
 ```mockitdown
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Initialize wizard and dry run", id: "SCR-INIT-01", device: .fit, chrome: "none")
+@Screen(title: "Initialize wizard and dry run", id: "SCR-INIT-01", device: .fit, chrome: "macos")
 
 struct PlanRepo: View {
   var name: String
@@ -440,17 +448,17 @@ HStack(alignment: .top, spacing: 0) {
     Label("4  Plan", systemImage: "circle.fill").foregroundStyle("#1c7ed6")
     Label("5  Forge", systemImage: "circle")
   }
-  .padding(14).frame(width: 230).id("E1")
+  .padding(14).frame(width: 230).id("E1").callout(1, alignment: .topTrailing)
   Divider()
   VStack(alignment: .leading, spacing: 10) {
     Text("Plan: nothing is written until you confirm").font(.title3)
     Form {
       LabeledContent("Product") { Text("CallSheet") }
-      LabeledContent("Layout") { Picker("Layout", selection: "federated") { Text("federated") } }
-      LabeledContent("Design tier") { Picker("Design", selection: "yes") { Text("yes") } }
+      LabeledContent("Layout") { Picker("Layout", selection: "federated") { Text("federated") }.labelsHidden() }
+      LabeledContent("Design tier") { Picker("Design", selection: "yes") { Text("yes") }.labelsHidden() }
       LabeledContent("Implementation") { Text("app · swift · macos · template swift-app") }
     }
-    .id("E2").ref("F-INIT-1.AC3")
+    .id("E2").callout(2, alignment: .topTrailing).ref("F-INIT-1.AC3")
     Text("sio init --name CallSheet --layout federated --dir ~/Projects/CallSheet --design yes --impl-kind app --lang swift --platform macos --template swift-app").font(.caption).monospaced().foregroundStyle(.secondary)
     Banner(title: "1 warning", message: "~/Projects/CallSheet exists and is empty; it will be used.")
     List {
@@ -459,17 +467,17 @@ HStack(alignment: .top, spacing: 0) {
       PlanRepo(name: "CallSheet-Spec", branches: "main · issues", files: [".specitout/sdd.json", "specification/areas.md"])
       PlanRepo(name: "CallSheet-macOS", branches: "main · issues", files: [".specitout/sdd.json", "Package.swift", ".claude/settings.json"])
     }
-    .frame(height: 220).id("E3").ref("F-INIT-1.AC2")
+    .id("E3").callout(3, alignment: .topTrailing).ref("F-INIT-1.AC2")
     HStack {
       Text("4 repositories · 14 files · 7 branches").font(.caption).foregroundStyle(.secondary)
       Spacer()
-      Button("Back").id("E4")
-      Button("Confirm and apply…").buttonStyle(.borderedProminent).id("E5").ref("F-INIT-1.AC1")
+      Button("Back").id("E4").callout(4, alignment: .top)
+      Button("Confirm and apply…").buttonStyle(.borderedProminent).id("E5").callout(5, alignment: .top).ref("F-INIT-1.AC1")
     }
   }
   .padding(14).frame(width: 650)
 }
-.frame(width: 880)
+.frame(width: 920)
 ```
 
 **States.**
@@ -480,7 +488,9 @@ HStack(alignment: .top, spacing: 0) {
 - state failed: a step failed → what was created and what not, Retry from this step and Show log (DLG-CMN-04)
 - state done: all created → 'CallSheet is ready' with Open definition, Open the implementation project and Close; the forge step follows (UC-SET-05)
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
@@ -489,6 +499,8 @@ HStack(alignment: .top, spacing: 0) {
 | Plan | the dry run of `sio init` | repositories as groups with branches and the files to be created; warnings first; a warning that is an error disables Confirm |
 | Back | the previous step | recomputes the plan after the answers change |
 | Confirm and apply… | the plan | opens the gate sheet with the plan as evidence (DLG-GATE-01); after the decision the apply runs and shows each repository as it is created |
+
+</div>
 
 **Entry and exit.**
 
@@ -505,11 +517,15 @@ HStack(alignment: .top, spacing: 0) {
 
 **States.** _Empty · loading · populated · error · read-only._
 
-**Elements.**
+**Elements.** The numbers are the markers in the mockup.
+
+<div class="sio-elements" markdown>
 
 | Element | Content source | Behaviour |
 |---|---|---|
 | Registry | the domain project's codes, components, consumers and roles by alias | to be designed (UC-INIT-04, UC-INIT-05) |
+
+</div>
 
 **Entry and exit.**
 

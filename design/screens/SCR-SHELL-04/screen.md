@@ -2,8 +2,8 @@
 id: SCR-SHELL-04
 title: "Inspector: trace and decisions"
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 3
 maturity: draft
 area: SHELL
 kind: Pane
@@ -11,8 +11,9 @@ serves: [F-SHELL-1]
 satisfies: [F-SHELL-1.AC3]
 uses: [APP-6, PAT-1, PAT-4]
 source: [SRC-2#SCR-SHELL-04]
-hash: bf6faac34587
+hash: 3f67797dd376
 pins: [definition@0.2.0]
+refs: [DLG-CMN-04, DLG-GATE-01, F-12, R-CAL-004, SCR-SHELL-01, SCR-TRC-01, UC-NAV-11, UXR-GEN-004, UXR-GEN-013, UXR-GEN-015, UXR-GEN-016]
 ---
 
 E1: Status | the item's derived status and overlays (ST-1, ST-2, ST-3) | read-only pills with text; never editable (UXR-GEN-004)

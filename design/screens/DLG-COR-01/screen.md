@@ -2,8 +2,8 @@
 id: DLG-COR-01
 title: Diagnosis
 status: active
-version: 0.1.0
-rev: 0
+version: 0.1.2
+rev: 3
 maturity: draft
 area: COR
 kind: Sheet
@@ -12,8 +12,9 @@ satisfies: [F-COR-1.AC2, F-COR-1.AC3]
 uses: [PAT-1, PAT-4, APP-2]
 source: [SRC-2#DLG-COR-01]
 over: SCR-COR-01
-hash: f75353f7839f
+hash: edda0f678248
 pins: [definition@0.2.0]
+refs: [SCR-COR-01]
 ---
 
 E1: Layer at fault | five choices: code, specification, architecture, design, definition | exactly one; a layer the project has no tier for is disabled with the reason

@@ -1,6 +1,6 @@
 import SwiftUI
 import "sio/shell"
-@Screen(title: "Welcome and setup checklist", id: "SCR-SET-01", device: .fit, chrome: "none")
+@Screen(title: "Welcome and setup checklist", id: "SCR-SET-01", device: .fit, chrome: "macos")
 
 struct PrereqRow: View {
   var name: String
@@ -41,8 +41,7 @@ VStack(alignment: .leading, spacing: 12) {
     PrereqRow(name: "Vault", detail: "~/.claude/specitout.json names no vault", state: "not set", tint: "#f08c00", fix: "Fix…")
     PrereqRow(name: "Plugin scope", detail: "No plugin is enabled at user level", state: "ok")
   }
-  .frame(height: 300)
-  .id("E1")
+  .id("E1").callout(1, alignment: .topTrailing)
   .ref("F-SET-1.AC1")
   VStack(alignment: .leading, spacing: 4) {
     Text("Fix SIO-Vault plugin").font(.headline)
@@ -50,13 +49,13 @@ VStack(alignment: .leading, spacing: 12) {
     HStack { Text("Runs on this Mac, in ~/.specitout. Nothing runs until you click Run.").font(.caption).foregroundStyle(.secondary); Spacer(); Button("Cancel"); Button("Run").buttonStyle(.borderedProminent) }
   }
   .padding(8).border(.separator).cornerRadius(6)
-  .id("E2")
+  .id("E2").callout(2, alignment: .topTrailing)
   .ref("F-SET-1.AC2")
   HStack {
-    Button("Check again", systemImage: "arrow.clockwise").id("E3")
+    Button("Check again", systemImage: "arrow.clockwise").id("E3").callout(3, alignment: .top)
     Text("5 of 8 ok · vault functions are unavailable until the vault is set").font(.caption).foregroundStyle(.secondary)
     Spacer()
-    Button("Continue").buttonStyle(.borderedProminent).id("E4")
+    Button("Continue").buttonStyle(.borderedProminent).id("E4").callout(4, alignment: .top)
   }
 }
 .padding(16)
